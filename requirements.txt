@@ -7,3 +7,5 @@ soundfile
 numpy
 scipy
 matplotlib
+pillow
+requests

@@ -4,12 +4,12 @@ engine "auto" uses ElevenLabs when a key answers, otherwise Kokoro (local, Apach
 The key comes from ELEVENLABS_API_KEY or from a cloud "network secret" for
 api.elevenlabs.io, which the proxy adds to the request; it is never printed or stored.
 """
-import hashlib, json, os, sys, urllib.error, urllib.request
+import hashlib, json, math, os, sys, urllib.error, urllib.request
 
 import numpy as np
 import soundfile as sf
 
-from common import MODELS, load, project
+from common import MODELS, ROOT, load, project
 from g2p_ms import phonemes
 
 API = "https://api.elevenlabs.io/v1"
@@ -63,11 +63,15 @@ def main(slug):
     if engine == "auto":
         engine = "elevenlabs" if eleven_ready() else "kokoro"
     k = None
+    auto, clock = "scenes" in p, 0.35  # scene films: lines follow each other, "gap" is the pause before a line
     info = {"engine": engine, "lines": []}
     for i, l in enumerate(p["lines"]):
         key = hashlib.sha1(json.dumps([engine, v[engine], l["text"], p.get("pronunciations"), 2]).encode()).hexdigest()[:10]
         f = out / f"{l['id']}-{key}.wav"
-        if not f.exists():
+        if "file" in l:  # recorded or generated elsewhere
+            f = out / f"{l['id']}-file.wav"
+            sf.write(f, load(ROOT / l["file"], 44100, False), 44100)
+        elif not f.exists():
             for old in out.glob(f"{l['id']}-*.wav"):
                 old.unlink()
             if engine == "elevenlabs":
@@ -84,8 +88,15 @@ def main(slug):
         a, sr = sf.read(f)
         on = np.flatnonzero(np.abs(a) > 0.01)
         head, tail = max(0, on[0] / sr - 0.02), min(len(a) / sr, on[-1] / sr + 0.06)
+        if auto:
+            l["at"] = round(clock + (l.get("gap", 0.3) if i else 0), 2)
+            clock = l["at"] + tail - head
         info["lines"].append({"id": l["id"], "file": f.name, "head": round(head, 3), "start": l["at"],
                               "end": round(l["at"] + tail - head, 3)})
+    if auto:
+        p["seconds"] = math.ceil(clock + p.get("tail", 1.6))
+        (ROOT / "projects" / slug / "project.json").write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n")
+        print(f"tempoh: {p['seconds']}s")
     bad = [f"{a['id']} tamat {a['end']:.2f}s tetapi {b['id']} bermula {b['start']}s"
            for a, b in zip(info["lines"], info["lines"][1:]) if a["end"] > b["start"]]
     if info["lines"][-1]["end"] > p["seconds"]:

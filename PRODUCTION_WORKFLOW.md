@@ -24,6 +24,8 @@ Muzik dan suara dibuat **sebelum** animasi, kerana gambar mengikut rentak dan pe
 ```bash
 npm run studio -- <slug> new                  # projek baharu
 npm run studio -- <slug> voice align mix      # audio dahulu
+npm run aset -- <slug> cari "octopus"         # gambar berlesen (skill cari-aset)
+npm run studio -- <slug> voice align timeline mix   # filem babak (/faktamenarik)
 npm run studio -- <slug> sheet 0 1.5 4 9.3    # lihat saat-saat ini
 npm run studio -- <slug> draft                # MP4 kecil untuk semak gerakan
 npm run studio -- <slug> render qa deliver    # akhir

@@ -1,0 +1,122 @@
+{
+  "kurita": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/174777618/original.jpg",
+    "title": "Octopus insularis",
+    "by": "Marissa Balfour",
+    "license": "CC0",
+    "page": "https://www.inaturalist.org/observations/104321562",
+    "source": "iNaturalist",
+    "cut": true,
+    "file": "kurita.png",
+    "w": 1348,
+    "h": 1344
+  },
+  "merah": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/125950731/original.jpeg",
+    "title": "Enteroctopus dofleini",
+    "by": "Erin McKittrick",
+    "license": "CC BY 4.0",
+    "page": "https://www.inaturalist.org/observations/77131870",
+    "source": "iNaturalist",
+    "cut": true,
+    "file": "merah.png",
+    "w": 1348,
+    "h": 931
+  },
+  "kembang": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/59737507/original.jpg",
+    "title": "Octopus insularis",
+    "by": "Don Loarie",
+    "license": "CC BY 4.0",
+    "page": "https://www.inaturalist.org/observations/37654081",
+    "source": "iNaturalist",
+    "cut": true,
+    "file": "kembang.png",
+    "w": 1348,
+    "h": 1040
+  },
+  "sisi": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/260686058/original.jpeg",
+    "title": "Octopus cyanea",
+    "by": "Rohan Arthur",
+    "license": "CC BY 4.0",
+    "page": "https://www.inaturalist.org/observations/151112387",
+    "source": "iNaturalist",
+    "cut": true,
+    "file": "sisi.png",
+    "w": 848,
+    "h": 1348
+  },
+  "lengan": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/195908169/original.jpeg",
+    "title": "Macroctopus maorum",
+    "by": "Christopher Stephens",
+    "license": "CC BY-SA 4.0",
+    "page": "https://www.inaturalist.org/observations/116079717",
+    "source": "iNaturalist",
+    "cut": true,
+    "file": "lengan.png",
+    "w": 1348,
+    "h": 822
+  },
+  "mata": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/183439538/original.jpg",
+    "title": "Octopus vulgaris",
+    "by": "Falk Viczian Solarboot-Projekte gGmbH",
+    "license": "CC BY 4.0",
+    "page": "https://www.inaturalist.org/observations/108899266",
+    "source": "iNaturalist",
+    "cut": false,
+    "file": "mata.jpg",
+    "w": 2000,
+    "h": 1125
+  },
+  "biru": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/540102862/original.gif",
+    "title": "Octopus vulgaris",
+    "by": "Golfopolikayak",
+    "license": "CC BY 4.0",
+    "page": "https://www.inaturalist.org/observations/299781028",
+    "source": "iNaturalist",
+    "cut": false,
+    "file": "biru.png",
+    "w": 350,
+    "h": 280
+  },
+  "balai": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/78439903/original.jpeg",
+    "title": "Enteroctopus dofleini",
+    "by": "Matt Muir",
+    "license": "CC BY 4.0",
+    "page": "https://www.inaturalist.org/observations/49411821",
+    "source": "iNaturalist",
+    "cut": false,
+    "file": "balai.jpg",
+    "w": 2000,
+    "h": 1500
+  },
+  "kuprum": {
+    "url": "https://cdn.stocksnap.io/img-thumbs/960w/abstract-background_ZNNYR5KMER.jpg",
+    "title": "abstract,  background,  copper,   shapes,   curve,   digital,   art,   design,   wave,   f",
+    "by": "StockSnap",
+    "license": "CC0",
+    "page": "https://stocksnap.io/photo/abstract-background-ZNNYR5KMER",
+    "source": "StockSnap",
+    "cut": false,
+    "file": "kuprum.jpg",
+    "w": 960,
+    "h": 640
+  },
+  "arkib": {
+    "url": "https://tile.loc.gov/storage-services/service/pnp/cph/3c00000/3c06000/3c06000/3c06085v.jpg",
+    "title": "Octopus",
+    "by": "Library of Congress",
+    "license": "Domain awam (No known restrictions)",
+    "page": "https://www.loc.gov/item/92513412/",
+    "source": "Library of Congress",
+    "cut": true,
+    "file": "arkib.png",
+    "w": 1348,
+    "h": 1031
+  }
+}

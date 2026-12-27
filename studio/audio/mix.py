@@ -79,6 +79,8 @@ def main(slug):
     y = load(track)
     period, phase = beat_grid(y[:SR * 90].mean(1), m["bpm"])
     start = phase + round((m["start_near"] - phase) / period) * period  # video t=0 is on a beat
+    if "scenes" in p:  # timeline.py places the sounds; project.json may add more
+        p["cues"] = p.get("cues", []) + json.loads((build / "cues.json").read_text())
     credits = []
     lic = json.loads((SFX / "manifest.json").read_text())
     known = {e.get("file"): e for e in lic["bundled"] + lic["default_kit"] if e.get("file")}
@@ -117,6 +119,11 @@ def main(slug):
                                                   "energy": [round(float(x), 3) for x in e / e.max()]}))
     (build / "CREDITS.md").write_text("\n".join(["# Kredit audio", "", f"Muzik: {m['credit']} ({m['license']})", "",
                                                  "SFX:", *sorted(set(credits)), "", f"Suara: {vo['engine']}", ""]))
+    if (build / "image-credits.json").exists():
+        rows = [f"- {a['title']}: {a['by']}, {a['license']}, {a['page']}" + (" (diubah suai: dipotong)" if a["cut"] else "")
+                for a in json.loads((build / "image-credits.json").read_text())]
+        with open(build / "CREDITS.md", "a") as f:
+            f.write("\n".join(["", "# Kredit gambar", "", *rows, ""]))
     over = np.sqrt((voice[np.abs(voice) > .02] ** 2).mean()) / np.sqrt((music[round(1 * SR):] ** 2).mean())
     off = {round(c["t"], 2): round(min(abs(c["t"] - b) for b in beats) * 1000) for c in p["cues"]}
     print(f"rentak {60 / period:.1f} BPM, muzik bermula {start:.2f}s | suara {20 * np.log10(over):+.1f} dB atas muzik")

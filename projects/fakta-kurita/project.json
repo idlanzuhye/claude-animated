@@ -1,0 +1,571 @@
+{
+  "slug": "fakta-kurita",
+  "title": "Haiwan ni ada tiga jantung",
+  "composition": "Fakta",
+  "fps": 30,
+  "seconds": 34,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "kokoro",
+    "kokoro": {
+      "voice": "em_alex",
+      "speed": 1.02
+    },
+    "elevenlabs": {
+      "voice_id": "",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "pronunciations": {
+    "neuron": "nˈjuɾon"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Haiwan ni ada tiga jantung, dan darahnya warna biru.",
+      "at": 0.35
+    },
+    {
+      "id": "l2",
+      "text": "Inilah sotong kurita.",
+      "at": 3.68
+    },
+    {
+      "id": "l3",
+      "text": "Dua jantung pam darah ke insang. Satu lagi, pam ke seluruh badan.",
+      "at": 5.59
+    },
+    {
+      "id": "l4",
+      "text": "Peliknya, bila dia berenang, jantung utama itu berhenti berdegup.",
+      "at": 9.95
+    },
+    {
+      "id": "l5",
+      "text": "Sebab itu dia lebih suka merangkak.",
+      "at": 14.01
+    },
+    {
+      "id": "l6",
+      "text": "Darahnya biru sebab guna kuprum. Darah kita merah sebab guna besi.",
+      "at": 16.42
+    },
+    {
+      "id": "l7",
+      "text": "Dia ada lebih kurang lima ratus juta neuron.",
+      "at": 20.75
+    },
+    {
+      "id": "l8",
+      "text": "Dua pertiga daripadanya ada di lengan, bukan di kepala.",
+      "at": 23.66
+    },
+    {
+      "id": "l9",
+      "text": "Jadi lengannya macam ada akal sendiri.",
+      "at": 27.23
+    },
+    {
+      "id": "l10",
+      "text": "Fakta mana paling pelik? Tulis di komen.",
+      "at": 29.96
+    }
+  ],
+  "music": {
+    "url": "https://assets.mixkit.co/music/140/140.mp3",
+    "credit": "\"Cyberpunk City\" oleh Alejandro Magaña (Mixkit #140)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 100,
+    "start_near": 10,
+    "db": -13,
+    "duck_db": -7,
+    "fade_out": 1.5
+  },
+  "cover_at": 2.6,
+  "scenes": [
+    {
+      "lines": "l1",
+      "bg": "navy",
+      "latar": {
+        "src": "mata"
+      },
+      "kertas": {
+        "c": "red",
+        "y": 1330
+      },
+      "title": [
+        {
+          "text": "HAIWAN NI ADA"
+        },
+        {
+          "text": "*TIGA*",
+          "on": "tiga",
+          "max": 330
+        },
+        {
+          "text": "JANTUNG",
+          "on": "jantung",
+          "max": 200
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "merah",
+          "on": -0.6,
+          "x": 560,
+          "y": 1190,
+          "w": 1040,
+          "sway": 2
+        },
+        {
+          "type": "tag",
+          "text": "FAKTA MENARIK",
+          "bg": "yellow",
+          "on": 1.2,
+          "x": 60,
+          "y": 1290
+        }
+      ]
+    },
+    {
+      "lines": "l2",
+      "bg": "cream",
+      "enter": "up",
+      "kertas": {
+        "c": "red"
+      },
+      "title": [
+        {
+          "text": "SOTONG"
+        },
+        {
+          "text": "*KURITA*",
+          "on": "kurita",
+          "max": 220
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "src": "mata",
+          "on": 0.35,
+          "y": 930,
+          "w": 900,
+          "h": 720,
+          "label": "Octopus vulgaris"
+        },
+        {
+          "type": "mark",
+          "shape": "bulat",
+          "on": "kurita",
+          "x": 480,
+          "y": 850,
+          "w": 330,
+          "h": 250
+        }
+      ]
+    },
+    {
+      "lines": "l3",
+      "bg": "cream",
+      "enter": "right",
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "2 UNTUK INSANG",
+          "on": "dua"
+        },
+        {
+          "text": "*1 UNTUK BADAN*",
+          "on": "satu"
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "arkib",
+          "on": 0.3,
+          "back": true,
+          "y": 1090,
+          "w": 900,
+          "bw": true,
+          "from": "kanan"
+        },
+        {
+          "type": "grid",
+          "y": 640,
+          "w": 940,
+          "cols": 3,
+          "ch": 330,
+          "on": "dua",
+          "list": [
+            {
+              "ikon": "jantung",
+              "pulse": 1.6,
+              "label": "INSANG",
+              "bg": "sky",
+              "on": "dua"
+            },
+            {
+              "ikon": "jantung",
+              "pulse": 1.6,
+              "label": "INSANG",
+              "bg": "sky",
+              "on": "jantung"
+            },
+            {
+              "ikon": "jantung",
+              "pulse": 1.6,
+              "label": "SELURUH BADAN",
+              "bg": "yellow",
+              "on": "satu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": "l4",
+      "bg": "navy",
+      "enter": "double",
+      "latar": {
+        "src": "mata",
+        "opacity": 0.25
+      },
+      "title": [
+        {
+          "text": "BILA BERENANG,",
+          "on": "bila"
+        },
+        {
+          "text": "JANTUNG"
+        },
+        {
+          "text": "*BERHENTI*",
+          "on": "berhenti",
+          "max": 190
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "sisi",
+          "on": 0.4,
+          "y": 1000,
+          "w": 520,
+          "rot": 62,
+          "from": "kiri",
+          "swim": [
+            14,
+            -6
+          ],
+          "sway": 3,
+          "x": 440
+        },
+        {
+          "type": "ikon",
+          "ikon": "jantung",
+          "pulse": 1.8,
+          "stop": {
+            "on": "berhenti"
+          },
+          "on": 0.6,
+          "x": 850,
+          "y": 1130,
+          "w": 290
+        },
+        {
+          "type": "mark",
+          "shape": "silang",
+          "on": "berhenti",
+          "x": 850,
+          "y": 1130,
+          "w": 260,
+          "h": 260,
+          "stroke": 26
+        }
+      ]
+    },
+    {
+      "lines": "l5",
+      "bg": "yellow",
+      "enter": "left",
+      "kertas": {
+        "c": "cream",
+        "y": 1330
+      },
+      "title": [
+        {
+          "text": "LEBIH SUKA"
+        },
+        {
+          "text": "*MERANGKAK*",
+          "on": "merangkak"
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "kembang",
+          "on": 0.3,
+          "y": 1000,
+          "w": 920,
+          "from": "kiri",
+          "swim": [
+            26,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "lines": "l6",
+      "bg": "cream",
+      "enter": "up",
+      "panorama": {
+        "src": "kuprum",
+        "y": 520
+      },
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "[KENAPA] [BIRU?]"
+        }
+      ],
+      "titleY": 330,
+      "items": [
+        {
+          "type": "panel",
+          "y": 690,
+          "rowH": 112,
+          "size": 46,
+          "headSize": 54,
+          "list": [
+            {
+              "head": "KURITA",
+              "bg": "navy",
+              "on": 0.6,
+              "rows": [
+                {
+                  "text": "Guna kuprum",
+                  "on": "kuprum"
+                },
+                {
+                  "text": "Darah biru",
+                  "on": "kuprum"
+                }
+              ]
+            },
+            {
+              "head": "KITA",
+              "bg": "red",
+              "on": "darah",
+              "rows": [
+                {
+                  "text": "Guna besi",
+                  "on": "besi"
+                },
+                {
+                  "text": "Darah merah",
+                  "on": "merah"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ikon",
+          "ikon": "titis",
+          "c": "#2F6FE0",
+          "on": "biru",
+          "x": 300,
+          "y": 1210,
+          "w": 230,
+          "pulse": 1
+        },
+        {
+          "type": "ikon",
+          "ikon": "titis",
+          "c": "red",
+          "on": "merah",
+          "x": 780,
+          "y": 1210,
+          "w": 230,
+          "pulse": 1
+        }
+      ]
+    },
+    {
+      "lines": "l7",
+      "bg": "navy",
+      "enter": "right",
+      "latar": {
+        "src": "balai"
+      },
+      "title": [
+        {
+          "text": "LEBIH KURANG"
+        }
+      ],
+      "items": [
+        {
+          "type": "big",
+          "text": "#",
+          "count": [
+            0,
+            500
+          ],
+          "dur": 0.9,
+          "on": "lima",
+          "y": 620,
+          "size": 430,
+          "c": "yellow"
+        },
+        {
+          "type": "big",
+          "text": "JUTA NEURON",
+          "on": "juta",
+          "y": 880,
+          "size": 125
+        },
+        {
+          "type": "cutout",
+          "src": "merah",
+          "on": 0.5,
+          "y": 1230,
+          "w": 800
+        }
+      ]
+    },
+    {
+      "lines": "l8",
+      "bg": "cream",
+      "enter": "double",
+      "kertas": {
+        "c": "red"
+      },
+      "title": [
+        {
+          "text": "*2/3* DI LENGAN",
+          "on": "dua"
+        },
+        {
+          "text": "BUKAN DI KEPALA",
+          "on": "bukan",
+          "max": 100
+        }
+      ],
+      "items": [
+        {
+          "type": "dots",
+          "n": 120,
+          "cols": 12,
+          "w": 880,
+          "y": 890,
+          "r": 25,
+          "on": 0.4,
+          "hi": {
+            "n": 80,
+            "on": "lengan"
+          }
+        }
+      ],
+      "nota": "Ilustrasi nisbah, bukan bilangan sebenar."
+    },
+    {
+      "lines": "l9",
+      "bg": "yellow",
+      "enter": "left",
+      "kertas": {
+        "c": "cream",
+        "y": 1330
+      },
+      "title": [
+        {
+          "text": "LENGAN MACAM"
+        },
+        {
+          "text": "ADA *AKAL*",
+          "on": "akal"
+        },
+        {
+          "text": "SENDIRI",
+          "on": "sendiri"
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "kurita",
+          "on": 0.3,
+          "y": 1030,
+          "w": 880,
+          "from": "kanan",
+          "sway": 4
+        }
+      ]
+    },
+    {
+      "lines": "l10",
+      "bg": "navy",
+      "enter": "up",
+      "latar": {
+        "src": "mata"
+      },
+      "kertas": {
+        "c": "red",
+        "y": 1330
+      },
+      "capY": 1440,
+      "title": [
+        {
+          "text": "MANA PALING"
+        },
+        {
+          "text": "*PELIK?*",
+          "on": "pelik",
+          "max": 260
+        }
+      ],
+      "items": [
+        {
+          "type": "grid",
+          "y": 960,
+          "w": 940,
+          "cols": 3,
+          "ch": 330,
+          "on": 0.6,
+          "list": [
+            {
+              "ikon": "jantung",
+              "label": "3 JANTUNG",
+              "bg": "sky",
+              "pulse": 1.6
+            },
+            {
+              "ikon": "titis",
+              "c": "#2F6FE0",
+              "label": "DARAH BIRU",
+              "bg": "white",
+              "pulse": 1.2
+            },
+            {
+              "src": "arkib",
+              "label": "LENGAN",
+              "bg": "yellow",
+              "fit": "contain",
+              "bw": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

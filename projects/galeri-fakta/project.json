@@ -1,0 +1,273 @@
+{
+  "slug": "galeri-fakta",
+  "title": "Galeri susun atur /faktamenarik",
+  "composition": "Fakta",
+  "fps": 30,
+  "seconds": 19,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "kokoro",
+    "kokoro": {
+      "voice": "em_alex",
+      "speed": 1.02
+    },
+    "elevenlabs": {
+      "voice_id": "",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "pronunciations": {
+    "neuron": "nˈjuɾon"
+  },
+  "lines": [
+    {
+      "id": "g1",
+      "text": "Kajian itu menyebut haiwan ini sangat bijak.",
+      "at": 0.35
+    },
+    {
+      "id": "g2",
+      "text": "Pertama makan, kedua tidur, ketiga main.",
+      "at": 3.46
+    },
+    {
+      "id": "g3",
+      "text": "Kenapa boleh jadi begitu?",
+      "at": 6.47
+    },
+    {
+      "id": "g4",
+      "text": "Soalannya mudah sahaja.",
+      "at": 8.71
+    },
+    {
+      "id": "g5",
+      "text": "Berat otak lawan berat badan.",
+      "at": 10.64
+    },
+    {
+      "id": "g6",
+      "text": "Dari Januari sampai Disember.",
+      "at": 12.95
+    },
+    {
+      "id": "g7",
+      "text": "Tempatnya di dasar laut.",
+      "at": 15.36
+    }
+  ],
+  "music": {
+    "url": "https://assets.mixkit.co/music/140/140.mp3",
+    "credit": "\"Cyberpunk City\" oleh Alejandro Magaña (Mixkit #140)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 100,
+    "start_near": 10,
+    "db": -13,
+    "duck_db": -7,
+    "fade_out": 1.5
+  },
+  "cover_at": 2.6,
+  "scenes": [
+    {
+      "lines": "g1",
+      "bg": "stone",
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "APA KATA"
+        },
+        {
+          "text": "*KAJIAN?*",
+          "on": "kajian"
+        }
+      ],
+      "items": [
+        {
+          "type": "quote",
+          "head": "JUDUL SUMBER",
+          "on": 0,
+          "y": 930,
+          "rows": [
+            "petikan *yang tepat*",
+            "daripada sumber *asal sahaja*"
+          ]
+        }
+      ]
+    },
+    {
+      "lines": "g2",
+      "bg": "cream",
+      "enter": "up",
+      "panorama": {
+        "src": "mata",
+        "y": 480
+      },
+      "kertas": {
+        "c": "navy"
+      },
+      "items": [
+        {
+          "type": "strips",
+          "y": 660,
+          "gap": 170,
+          "list": [
+            {
+              "text": "MAKAN",
+              "on": "makan"
+            },
+            {
+              "text": "TIDUR",
+              "on": "tidur"
+            },
+            {
+              "text": "MAIN",
+              "on": "main"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": "g3",
+      "bg": "red",
+      "enter": "right",
+      "items": [
+        {
+          "type": "echo",
+          "text": "KENAPA?",
+          "on": 0.3
+        }
+      ]
+    },
+    {
+      "lines": "g4",
+      "bg": "navy",
+      "enter": "cut",
+      "items": [
+        {
+          "type": "type",
+          "text": "Soalan yang\nkau kena jawab.",
+          "on": 0.2,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "lines": "g5",
+      "bg": "cream",
+      "enter": "left",
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "[MANA LEBIH]"
+        },
+        {
+          "text": "[BERAT?]"
+        }
+      ],
+      "items": [
+        {
+          "type": "scale",
+          "y": 960,
+          "on": 0.3,
+          "left": "OTAK",
+          "right": "BADAN",
+          "tilt": 7
+        }
+      ]
+    },
+    {
+      "lines": "g6",
+      "bg": "cream",
+      "enter": "up",
+      "kertas": {
+        "c": "yellow"
+      },
+      "title": [
+        {
+          "text": "*SETAHUN*"
+        }
+      ],
+      "items": [
+        {
+          "type": "calendar",
+          "on": 0.3,
+          "x": 400,
+          "y": 800,
+          "pages": [
+            "JAN",
+            "MEI",
+            "SEP",
+            "DIS"
+          ]
+        },
+        {
+          "type": "mark",
+          "shape": "anak-panah",
+          "on": "sampai",
+          "x": 850,
+          "y": 950,
+          "w": 240,
+          "h": 240
+        },
+        {
+          "type": "dots",
+          "arc": true,
+          "n": 100,
+          "on": 0.5,
+          "x": 540,
+          "y": 1250,
+          "w": 300,
+          "r": 6,
+          "hi": {
+            "n": 30,
+            "on": "disember"
+          }
+        }
+      ]
+    },
+    {
+      "lines": "g7",
+      "bg": "red",
+      "enter": "down",
+      "panorama": {
+        "src": "mata",
+        "sisi": "bawah",
+        "y": 560
+      },
+      "title": [
+        {
+          "text": "DI *DASAR* LAUT"
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "on": 0.4,
+          "y": 1000,
+          "w": 700,
+          "h": 520,
+          "list": [
+            {
+              "src": "balai",
+              "label": "PERTAMA",
+              "on": 0.4
+            },
+            {
+              "src": "mata",
+              "label": "KEDUA",
+              "on": "laut"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cues": []
+}

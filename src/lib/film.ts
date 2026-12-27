@@ -8,6 +8,8 @@ export type FilmProps = {
   project: { fps: number; seconds: number; width: number; height: number; lines: { id: string; caption?: boolean }[] };
   words: Line[];
   music: { period: number; beats: number[]; energy: number[] };
+  /** only for scene films such as Fakta: written by studio/audio/timeline.py */
+  scenes?: unknown[];
 };
 
 export const FONT = "'Bricolage Grotesque Variable', sans-serif";
@@ -50,15 +52,15 @@ export const useTime = (music: FilmProps["music"]) => {
 };
 
 /** Holds the render until the font can be drawn, on canvas textures as well. */
-export const useFont = () => {
+export const useFont = (font = FONT) => {
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender("font"));
   useEffect(() => {
-    document.fonts.load(`800 100px ${FONT}`).then(() => {
+    document.fonts.load(`800 100px ${font}`).then(() => {
       setReady(true);
       continueRender(handle);
     });
-  }, [handle]);
+  }, [handle, font]);
   return ready;
 };
 

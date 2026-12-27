@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Automated production pipeline. Usage:
-//   npm run studio -- <slug>                 everything: voice -> align -> mix -> render -> qa -> deliver
+//   npm run studio -- <slug>                 everything: voice -> align -> timeline -> mix -> render -> qa -> deliver
 //   npm run studio -- <slug> <step> [step…]  only these steps
 //   npm run studio -- <slug> sheet 1.2 4 9   contact sheet of these seconds (or 12 evenly spaced)
 //   npm run studio -- <slug> new             start a project from the demo's data
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const [slug, ...rest] = process.argv.slice(2);
-if (!/^[a-z0-9][a-z0-9-]*$/.test(slug ?? "")) fail("guna: npm run studio -- <slug> [voice|align|mix|sheet|draft|render|qa|deliver|new]");
+if (!/^[a-z0-9][a-z0-9-]*$/.test(slug ?? "")) fail("guna: npm run studio -- <slug> [voice|align|timeline|mix|sheet|draft|render|qa|deliver|new]");
 const build = path.join(root, "build", slug);
 const projectFile = path.join(root, "projects", slug, "project.json");
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
@@ -35,8 +35,13 @@ async function film() {
   for (const f of ["words.json", "music.json"]) if (!existsSync(path.join(build, f))) fail(`${f} tiada. Jalankan langkah voice, align dan mix dahulu`);
   const project = json(projectFile);
   const inputProps = { project, words: json(path.join(build, "words.json")), music: json(path.join(build, "music.json")) };
+  if (project.scenes) {
+    if (!existsSync(path.join(build, "timeline.json"))) fail("timeline.json tiada. Jalankan langkah timeline dahulu");
+    inputProps.scenes = json(path.join(build, "timeline.json"));
+  }
+  const images = path.join(build, "aset");
   writeFileSync(path.join(build, "props.json"), JSON.stringify(inputProps));
-  const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: null });
+  const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: existsSync(images) ? images : null });
   const composition = await selectComposition({ serveUrl, id: project.composition, inputProps, browserExecutable, chromiumOptions });
   return { serveUrl, composition, inputProps, browserExecutable, chromiumOptions };
 }
@@ -94,7 +99,7 @@ function create() {
 }
 
 const STEPS = {
-  new: create, voice: () => py("voice.py"), align: () => py("align.py"), mix: () => py("mix.py"),
+  new: create, voice: () => py("voice.py"), align: () => py("align.py"), timeline: () => py("timeline.py"), mix: () => py("mix.py"),
   draft: () => render(true), render: () => render(false), qa: () => py("qa.py"), deliver,
 };
 if (rest[0] === "new") create();
@@ -102,7 +107,7 @@ else {
   if (!existsSync(projectFile)) fail(`${projectFile} tiada`);
   mkdirSync(build, { recursive: true });
   if (rest[0] === "sheet") await sheet(rest.slice(1).map(Number));
-  else for (const s of rest.length ? rest : ["voice", "align", "mix", "render", "qa", "deliver"]) {
+  else for (const s of rest.length ? rest : ["voice", "align", "timeline", "mix", "render", "qa", "deliver"]) {
     if (!STEPS[s]) fail(`langkah tidak dikenali: ${s}`);
     console.log(`== ${s}`);
     await STEPS[s]();

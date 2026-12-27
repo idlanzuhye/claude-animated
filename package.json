@@ -9,10 +9,12 @@
     "setup": "bash studio/scripts/setup.sh",
     "doctor": "node studio/scripts/doctor.mjs",
     "studio": "node studio/pipeline.mjs",
+    "aset": ".venv/bin/python studio/scripts/aset.py",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "6.0.1",
+    "@fontsource-variable/montserrat": "6.0.1",
     "@react-three/fiber": "9.8.2",
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",

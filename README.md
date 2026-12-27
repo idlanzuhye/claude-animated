@@ -13,6 +13,7 @@ Hantar idea dalam chat, terima video animasi MP4. Semuanya berjalan dalam cloud 
    - *"Buat iklan untuk kedai nasi lemak aku, gaya kelakar."*
    - *"Tukar muzik demo kepada yang lebih tenang."*
    - *"Ni video aku bercakap, potong jadi reel dan letak sari kata."*
+   - **`/faktamenarik kenapa langit biru`** → video fakta gaya kolaj kertas, siap dengan foto sebenar ([contoh](output/fakta-kurita/fakta-kurita.mp4))
 3. Claude memilih skills, membina video, menyemaknya dan menghantar MP4 dalam chat.
 4. Buka fail → **Kongsi** → **Save Video**.
 
