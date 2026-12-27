@@ -3,14 +3,9 @@
 Muzik: "Cyberpunk City" oleh Alejandro Magaña (Mixkit #140) (Mixkit Stock Music Free License)
 
 SFX:
-- `kit/click.ogg` CC0, https://freesound.org/people/adh.dreaming/sounds/671105/
-- `kit/impact.ogg` CC0, https://freesound.org/people/peoplearehappy/sounds/841274/
-- `kit/pop.ogg` CC0, https://freesound.org/people/ethernel0/sounds/776016/
-- `kit/whoosh.ogg` CC0, https://freesound.org/people/qubodup/sounds/60013/
 - `transition/fs-702773-swipe-wav.ogg` CC0, https://freesound.org/people/LilMati/sounds/702773/
-- `transition/kenney-interface-scroll-002.ogg` CC0, https://kenney.nl/assets/interface-sounds
 
-Suara: kokoro
+Suara: elevenlabs
 
 # Kredit gambar
 

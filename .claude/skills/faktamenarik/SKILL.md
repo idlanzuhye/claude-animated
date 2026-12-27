@@ -44,7 +44,7 @@ Peraturan: jangan ulang `bg` yang sama dua babak berturut-turut; jangan ulang je
 - `nota`: nota kecil, cth. "Ilustrasi sahaja". Wajib jika graf atau gambar boleh disalah faham
 - `titleY`, `capY`
 
-Peringkat projek: `"watermark": "@nama"` = nama kecil di penjuru kanan atas setiap babak.
+Peringkat projek: `"watermark": "@nama"` = nama kecil di penjuru kanan atas setiap babak. `"sfx": {"jenis": ["enter"], "db": -9, "jarak": 7}` = bunyi minimum (jenis yang dibenarkan, lebih perlahan, jarak minimum saat). Tukar bunyi sahaja tanpa render semula: `timeline mix mux qa deliver`.
 
 **Tajuk:** `{"text": "ADA *TIGA* JANTUNG", "on": "tiga", "max": 300}`. `*kata*` = warna aksen + zum, `[kata]` = penyerlah kuning, `~kata~` = kecil. Setiap baris dikecilkan sendiri supaya muat.
 

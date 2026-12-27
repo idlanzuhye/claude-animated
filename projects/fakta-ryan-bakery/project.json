@@ -593,5 +593,12 @@
       ]
     }
   ],
+  "sfx": {
+    "jenis": [
+      "enter"
+    ],
+    "db": -9,
+    "jarak": 7
+  },
   "watermark": "@elanzuhye"
 }

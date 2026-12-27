@@ -26,6 +26,7 @@ def main(slug):
     assets = json.loads(mf.read_text()) if mf.exists() else {}
     used, scenes, cues, bad = {}, [], [], []
     raw = p["scenes"]
+    quiet = p.get("sfx", {})  # fewer sounds: {"jenis": ["enter"], "db": -9, "jarak": 7}
     lines = [s["lines"] if isinstance(s["lines"], list) else [s["lines"]] for s in raw]
     if [i for g in lines for i in g] != [l["id"] for l in p["lines"]]:
         sys.exit("setiap baris suara mesti dipakai sekali, mengikut turutan, dalam scenes[].lines")
@@ -80,7 +81,10 @@ def main(slug):
             t = row["t"] + 0.14 * len(row["text"].split())
         scenes.append(n)
 
-        add = lambda t, kind: cues.append({"t": round(max(0, t), 3), "sfx": SFX[kind][0], "db": SFX[kind][1]})
+        def add(t, kind):
+            if kind in quiet.get("jenis", SFX):
+                cues.append({"t": round(max(0, t), 3), "sfx": SFX[kind][0], "db": SFX[kind][1] + quiet.get("db", 0)})
+
         if i:
             add(t0, "enter")
         for row in n.get("title", []):
@@ -96,7 +100,7 @@ def main(slug):
         sys.exit("GAGAL:\n  " + "\n  ".join(bad))
     kept = []
     for c in sorted(cues, key=lambda c: c["t"]):  # never a pile of sounds
-        if not kept or c["t"] - kept[-1]["t"] >= 0.3:
+        if not kept or c["t"] - kept[-1]["t"] >= quiet.get("jarak", 0.3):
             kept.append(c)
     (build / "timeline.json").write_text(json.dumps(scenes, ensure_ascii=False, indent=1))
     (build / "cues.json").write_text(json.dumps(kept, indent=1))

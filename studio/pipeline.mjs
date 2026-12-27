@@ -74,9 +74,15 @@ async function render(draft) {
     pixelFormat: "yuv420p", colorSpace: "bt709", scale: draft ? 0.4 : 1, everyNthFrame: 1, concurrency: 4, muted: true, timeoutInMilliseconds: 120000,
     onProgress: ({ renderedFrames: r }) => { if (r - last >= 90) { last = r; console.log(`  ${r}/${f.composition.durationInFrames} bingkai, ${Math.round((Date.now() - t0) / 1000)}s`); } },
   });
-  const out = path.join(build, draft ? "draft.mp4" : "final.mp4");
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", silent, "-i", path.join(build, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-metadata", `title=${f.inputProps.project.title}`, out]);
-  console.log(`${draft ? "draf" : "render"} siap: ${out} (${(statSync(out).size / 1e6).toFixed(1)} MB, ${Math.round((Date.now() - t0) / 1000)}s)`);
+  mux(draft, f.inputProps.project.title);
+  console.log(`${draft ? "draf" : "render"} siap dalam ${Math.round((Date.now() - t0) / 1000)}s`);
+}
+
+/** Picture + mix. On its own ("mix mux qa deliver") it changes the sound without rendering again; only valid while the voice timing is the same. */
+function mux(draft, title) {
+  const silent = path.join(build, draft ? "draft-silent.mp4" : "silent.mp4"), out = path.join(build, draft ? "draft.mp4" : "final.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", silent, "-i", path.join(build, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-metadata", `title=${title}`, out]);
+  console.log(`${out} (${(statSync(out).size / 1e6).toFixed(1)} MB)`);
 }
 
 function deliver() {
@@ -100,7 +106,7 @@ function create() {
 
 const STEPS = {
   new: create, voice: () => py("voice.py"), align: () => py("align.py"), timeline: () => py("timeline.py"), mix: () => py("mix.py"),
-  draft: () => render(true), render: () => render(false), qa: () => py("qa.py"), deliver,
+  draft: () => render(true), render: () => render(false), mux: () => mux(false, json(projectFile).title), qa: () => py("qa.py"), deliver,
 };
 if (rest[0] === "new") create();
 else {
