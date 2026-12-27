@@ -6,14 +6,15 @@
   python3 vendor/sync.py --ghost     fetch ghost-editor (63 MB, experimental on Linux)
   python3 vendor/sync.py --check     verify that what is on disk is complete; changes nothing
 
-Never touches a directory that it does not own, so the ten custom skills cannot be overwritten.
+Never touches a directory that it does not own, so the custom skills cannot be overwritten.
 """
 import json, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS, LIB = ROOT / ".claude/skills", ROOT / "vendor/library"
 CUSTOM = {"animation-director", "viral-storytelling", "storyboard-artist", "character-designer", "hybrid-animator",
-          "sound-designer", "audio-mixer", "music-director", "video-editor", "short-form-producer"}
+          "sound-designer", "audio-mixer", "music-director", "video-editor", "short-form-producer",
+          "comedystick"}
 MARK = ".vendored.json"
 
 
@@ -65,7 +66,7 @@ def check():
             bad.append(f"{d.name}: name={name}")
     missing = CUSTOM - {d.name for d in SKILLS.iterdir()}
     n = len([d for d in SKILLS.iterdir() if (d / MARK).exists()])
-    print(f"custom {10 - len(missing)}/10 | pihak ketiga aktif {n} | pustaka {len(list(LIB.glob('*/*/SKILL.md')))}")
+    print(f"custom {len(CUSTOM) - len(missing)}/{len(CUSTOM)} | pihak ketiga aktif {n} | pustaka {len(list(LIB.glob('*/*/SKILL.md')))}")
     for b in bad + [f"tiada: {m}" for m in sorted(missing)]:
         print("GAGAL", b)
     return 1 if bad or missing else 0
