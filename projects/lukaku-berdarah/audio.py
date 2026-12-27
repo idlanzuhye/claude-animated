@@ -23,5 +23,6 @@ period, phase = max(((60 / b, p) for b in np.arange(60, 62.5, 0.05) for p in np.
 v = np.convolve(S[:, 16:96].mean(1), np.ones(6) / 6, "same"); lo, hi = np.percentile(v[:5600], [25, 92]); v = np.clip((v - lo) / (hi - lo), 0, 1)
 energy = [round(float(v[min(len(v) - 1, int(i / FPS * 100))]), 3) if i / FPS < 55.5 else 0 for i in range(SECONDS * FPS)]
 (out / "music.json").write_text(json.dumps({"period": float(period), "beats": [round(float(phase + k * period), 3) for k in range(58)], "energy": energy}))
-(out / "words.json").write_text("[]")
+if not (out / "words.json").exists():
+    (out / "words.json").write_text("[]")  # lyric words with times: [{"id","start","end","words":[{"w","s","e"}]}], see src/lukaku-berdarah/lyrics.ts
 print("BPM", round(60 / period, 2), "rentak pertama", phase)

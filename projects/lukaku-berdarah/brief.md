@@ -1,6 +1,6 @@
 # Music video stickman: Kerana Pepatah Lukaku Berdarah (UK's)
 
-Gaya `/stickman` (kepala bulat putih, dakwat hitam, cat air atas kertas lama), dilukis dengan kod atas pilihan pengguna. 57 saat, 9:16, tiada lirik pada skrin.
+Gaya `/stickman` (kepala bulat putih, dakwat hitam, cat air atas kertas lama), dilukis dengan kod atas pilihan pengguna. 57 saat, 9:16, lirik beranimasi di belakang watak (`lyrics.ts`: susun atur sahaja; teks dan masanya dalam `build/lukaku-berdarah/words.json`, tidak di-commit, ambil semula daripada sari kata klip).
 Lagu tidak disimpan di sini (hak cipta, repo awam). Untuk render semula: `.venv/bin/python projects/lukaku-berdarah/audio.py <klip.mp4>`, kemudian `npm run studio -- lukaku-berdarah render`.
 Objek yang dibawa dari awal ke akhir: **hati berbalut** di tangannya.
 

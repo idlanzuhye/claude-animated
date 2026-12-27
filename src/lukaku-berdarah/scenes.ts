@@ -105,7 +105,7 @@ export const SCENES: Scene[] = [
       const flinch = c.hit * 0.05;
       person(g, { x: 540, y: 1560, s: 2.75, tilt: -flinch + c.sway * 0.03, brow: "angry", mouth: "sad", open: c.v, hL: [-104, 10], hR: [lerp(100, 14, easeOut(prog(c.u, 1.6, 2.3))), lerp(10, -96, easeOut(prog(c.u, 1.6, 2.3)))], eR: -1, fL: [-34, 180], fR: [34, 180], hairWind: 0.4 * Math.sin(c.t * 7) });
       // paper speech bubbles with pointed tails
-      [[0.0, 150, 480, 0.5, 1], [0.7, 930, 620, 2.75, 1], [1.4, 170, 1010, -0.12, 1.1], [2.1, 920, 1120, 3.5, 1], [2.8, 560, 330, 1.57, 0.95]].forEach(([d, x, y, a, z], i) => {
+      [[0.0, 150, 600, 0.2, 1], [0.7, 930, 620, 2.75, 1], [1.4, 170, 1010, -0.12, 1.1], [2.1, 920, 1120, 3.5, 1]].forEach(([d, x, y, a, z], i) => {
         const k = c.u - d; if (k < 0) return; const e = easeOut(prog(k, 0, 0.28)), sh = k < 0.7 ? Math.sin(k * 60) * 7 * (1 - k / 0.7) : 0;
         g.save(); g.translate(x - Math.cos(a) * (1 - e) * 900 + sh, y - Math.sin(a) * (1 - e) * 900); g.scale(z, z);
         const tip: P = [Math.cos(a) * 262, Math.sin(a) * 235], n: P = [-Math.sin(a) * 40, Math.cos(a) * 40], m: P = [Math.cos(a) * 70, Math.sin(a) * 40];
