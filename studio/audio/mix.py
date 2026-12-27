@@ -77,7 +77,8 @@ def main(slug):
         req = urllib.request.Request(m["url"], headers={"user-agent": "animation-studio"})
         track.write_bytes(urllib.request.urlopen(req, timeout=60).read())
     y = load(track)
-    period, phase = beat_grid(y[:SR * 90].mean(1), m["bpm"])
+    # "exact": the track was composed for this film, so t=0 and the tempo are already right
+    period, phase = (60 / m["bpm"], 0.0) if m.get("exact") else beat_grid(y[:SR * 90].mean(1), m["bpm"])
     start = phase + round((m["start_near"] - phase) / period) * period  # video t=0 is on a beat
     credits = []
     lic = json.loads((SFX / "manifest.json").read_text())
@@ -91,6 +92,10 @@ def main(slug):
         c["t"] = c["beat"] * period if "beat" in c else c["t"]  # beat numbers follow the music
         put(fx, a, c["t"] - (len(a) / SR if c.get("align") == "end" else 0))
         credits.append(f"- `{c['sfx']}` CC0, {e.get('source_url')}")
+
+    for b in p.get("beds", []):  # original effects made for this film, already placed in time
+        put(fx, load(ROOT / b["file"]) * db(b.get("db", 0)), 0)
+        credits.append(f"- `{b['file']}` {b['credit']}")
 
     seg = y[round(start * SR):round(start * SR) + n]
     seg = seg / np.sqrt((seg ** 2).mean()) * db(-19 + m["db"] + 6)

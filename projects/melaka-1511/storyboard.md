@@ -1,16 +1,16 @@
-# Storyboard: Betul ke Melayu ni lemah? (sekitar 2:00)
+# Storyboard: Betul ke Melayu ni lemah? (2:20)
 
 Rupa: latar 2D pudar macam filem lama, subjek 3D macam patung kayu, bintik filem halus. **Hanya api yang menyala**; beg kuning satu-satunya warna terang lain.
 
-Lukis semula: `sculpt.py` → `subjek.js` (esbuild) → `render.mjs` → `papan.py`. Bingkai ialah gambar pegun; belum ada animasi.
+Lukis semula: `sculpt.py` → `subjek.js` (esbuild) → `render.mjs` → `papan.py`. Animasi: `src/melaka-1511` (`pak.py` → `mesh.bin.gz`, `lapis.mjs` → lapisan latar).
 
-**Font:** Chonburi (teks besar), IM Fell Double Pica Italic (petikan), Alegreya Sans ExtraBold (sari kata, belum dilukis).
+**Font:** Chonburi (teks besar), IM Fell Double Pica Italic (petikan), Alegreya Sans ExtraBold (sari kata).
 
 **Benda yang dibawa:** api (pelita 1 → retak 11 → pelita 12, 14 → kota 15-17 → bara 18-19 → keris 21 → lilin 22) dan keris (utuh, retak, patah, berparut).
 
 **Keganasan:** simbol sahaja. **Kamera:** seolah-olah dipegang tangan.
 
-**Masa:** belum disusun. `at` dalam `project.json` masih untuk suara Kokoro, 1:47 dan 21 syot; susun semula selepas suara Shahrul dijana.
+**Masa:** suara Shahrul (ElevenLabs) atas grid 80 BPM, dari `susun.py`. Mula setiap syot (saat): 1=0, 2=3.75, 3=12.375, 4=15.75, 5=21.75, 6=29.625, 7=34.125, 8=37.5, 9=46.5, 10=52.875, 11=58.5, 12=66, 13=73.125, 14=78, 15=81.375, 16=89.625, 17=94.5, 18=99, 19=105.375, 20=112.875, 21=116.25, 22=124.875, 23=136.875.
 
 ## BABAK 1 · TUDUHAN
 
@@ -28,7 +28,7 @@ Lukis semula: `sculpt.py` → `subjek.js` (esbuild) → `render.mjs` → `papan.
 | 5 | Bayangkan pelabuhan Melaka masa tu. Pedagang Arab, Parsi, Gujarat, Jawa, Cina. | **Pelabuhan.** Pedagang berurus niaga, jong di belakang | berjalan antara orang | matahari kekal, nombor muncul | gong, riuh pasar | - |
 | 6 | Lapan puluh empat bahasa, dalam satu pelabuhan. | **84 bahasa.** Nombor naik 1 ke 84, ucapan pelbagai tulisan | hampir diam | ucapan jadi laluan kapal | bisikan banyak bahasa, gong | 84 BAHASA |
 | 7 | Dan semua orang nak lalu Selat Melaka. | **Selat Melaka.** Laluan dagang bertemu di Melaka yang bercahaya | tolak masuk | laut peta jadi laut sebenar | angin, ombak | SELAT MELAKA |
-| 8 | Sebab tu, tahun seribu lima ratus sebelas, Albuquerque datang. Belasan kapal. Ratusan meriam. | **Armada.** Kapal Portugis keluar dari gelap, makin besar | kapal datang ke kamera | layar menutup skrin | gendang perang, bass trailer | 1511 |
+| 8 | Sebab tu, tahun seribu lima ratus sebelas, Albuquerque datang. Belasan kapal. Lebih seribu askar. | **Armada.** Kapal Portugis keluar dari gelap, makin besar | kapal datang ke kamera | layar menutup skrin | gendang perang, bass trailer | 1511 |
 | 9 | Dua puluh lima Julai, dia serang. Sultan Mahmud sendiri turun, atas gajah perang. | **Gajah perang.** Sultan angkat keris atas gajah | rendah, naik ke wajah | debu menutup skrin | tapak gajah ikut rentak | - |
 | 10 | Dan serangan pertama tu, gagal. Portugis berundur ke kapal. | **Gagal.** Kapal berundur, Sultan memerhati | undur bersama kapal | tolak ke keris Sultan | senyap, satu gong | GAGAL |
 
@@ -37,7 +37,7 @@ Lukis semula: `sculpt.py` → `subjek.js` (esbuild) → `render.mjs` → `papan.
 | # | Suara | Gambar | Kamera | Keluar | Bunyi | Teks |
 |---|---|---|---|---|---|---|
 | 11 | Tapi masalah Melaka bukan di laut saja. Masalahnya dah ada di dalam. | **Dalam bilah.** Retak membara menjalar dalam bilah | makro, ikut retak | retak jadi celah pintu istana | besi berderik | - |
-| 12 | Setahun sebelum tu, Bendahara Tun Mutahir dihukum bunuh oleh Sultan sendiri. | **Bisikan di istana.** Dua orang berbisik, tengkolok jatuh, pelita padam | tolak ke tengkolok | asap pelita jadi bayang | bisikan, pelita padam | - |
+| 12 | Setahun sebelum tu, Sultan termakan fitnah. Bendahara Tun Mutahir, dia hukum bunuh. | **Bisikan di istana.** Dua orang berbisik, tengkolok jatuh, pelita padam | tolak ke tengkolok | asap pelita jadi bayang | bisikan, pelita padam | - |
 | 13 | Menantu Sultan sendiri, Raja Kampar, berpihak pada Portugis. | **Bertukar pihak.** Raja Kampar melangkah ke sebelah gelap, bayangnya tunduk dahulu | gerak sisi | gelap menutup skrin | kayu berlaga | SULTAN, RAJA KAMPAR |
 | 14 | Ada pedagang dalam kota yang bantu musuh. | **Surat.** Surat bertukar tangan di atas pelita | tolak ke meterai | surat terbakar | kertas, api kecil | - |
 | 15 | Bulan Ogos, Portugis serang lagi. Kali ni, Melaka jatuh. | **Melaka jatuh.** Keris patah dua, kota terbakar di belakang | gegar, kemudian diam | asap menipis | besi patah, senyap 1.3s, api | - |

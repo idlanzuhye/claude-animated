@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { DemoEyzii } from "./demo-eyzii/DemoEyzii";
+import { Melaka1511 } from "./melaka-1511/Melaka1511";
 import type { FilmProps } from "./lib/film";
 
 // Real values come from build/<slug>/props.json, written by studio/pipeline.mjs.
@@ -11,6 +12,7 @@ const empty: FilmProps = {
 
 const FILMS: Record<string, React.FC<FilmProps>> = {
   DemoEyzii,
+  Melaka1511,
 };
 
 export const Root: React.FC = () => (

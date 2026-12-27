@@ -1,213 +1,345 @@
 {
-  "slug": "melaka-1511",
-  "title": "Betul ke Melayu ni lemah?",
-  "composition": "Melaka1511",
-  "fps": 30,
-  "seconds": 107,
-  "width": 1080,
-  "height": 1920,
-  "language": "ms",
-  "voice": {
-    "engine": "auto",
-    "kokoro": {
-      "voice": "em_alex",
-      "speed": 1.0
-    },
-    "elevenlabs": {
-      "voice_id": "EXAVITQu4vr4xnSDxMaL",
-      "model": "eleven_multilingual_v2"
-    }
-  },
-  "lines": [
-    {
-      "id": "l01",
-      "at": 0.6,
-      "text": "Betul ke Melayu ni lemah?"
-    },
-    {
-      "id": "l02",
-      "at": 3.15,
-      "text": "Lima ratus tahun dulu, seorang Portugis tulis:"
-    },
-    {
-      "id": "l03",
-      "at": 6.16,
-      "text": "Siapa jadi tuan Melaka, tangannya di leher Venice."
-    },
-    {
-      "id": "l04",
-      "at": 9.7,
-      "text": "Venice. Antara kota terkaya di Eropah."
-    },
-    {
-      "id": "l05",
-      "at": 12.75,
-      "text": "Jadi kalau kita lemah, kenapa Portugis belayar separuh dunia untuk rampas Melaka?"
-    },
-    {
-      "id": "l06",
-      "at": 18.35,
-      "text": "Bayangkan pelabuhan Melaka masa tu."
-    },
-    {
-      "id": "l07",
-      "at": 21.0,
-      "text": "Pedagang Arab, Parsi, Gujarat, Jawa, Cina."
-    },
-    {
-      "id": "l08",
-      "at": 24.1,
-      "text": "Lapan puluh empat bahasa, dalam satu pelabuhan."
-    },
-    {
-      "id": "l09",
-      "at": 27.7,
-      "text": "Dan semua orang nak lalu Selat Melaka."
-    },
-    {
-      "id": "l10",
-      "at": 31.1,
-      "text": "Sebab tu, tahun seribu lima ratus sebelas, Albuquerque datang."
-    },
-    {
-      "id": "l11",
-      "at": 34.85,
-      "text": "Belasan kapal. Ratusan meriam."
-    },
-    {
-      "id": "l12",
-      "at": 37.35,
-      "text": "Dua puluh lima Julai, dia serang."
-    },
-    {
-      "id": "l13",
-      "at": 39.57,
-      "text": "Sultan Mahmud sendiri turun, atas gajah perang."
-    },
-    {
-      "id": "l14",
-      "at": 43.35,
-      "text": "Dan serangan pertama tu, gagal."
-    },
-    {
-      "id": "l15",
-      "at": 45.53,
-      "text": "Portugis berundur ke kapal."
-    },
-    {
-      "id": "l16",
-      "at": 48.15,
-      "text": "Tapi masalah Melaka bukan di laut saja."
-    },
-    {
-      "id": "l17",
-      "at": 50.99,
-      "text": "Masalahnya dah ada di dalam."
-    },
-    {
-      "id": "l18",
-      "at": 53.55,
-      "text": "Setahun sebelum tu, Bendahara Tun Mutahir dihukum bunuh."
-    },
-    {
-      "id": "l19",
-      "at": 57.08,
-      "text": "Menurut Sulalatus Salatin, sebab fitnah."
-    },
-    {
-      "id": "l20",
-      "at": 60.1,
-      "text": "Menantu Sultan sendiri, Raja Kampar, berpihak pada Portugis."
-    },
-    {
-      "id": "l21",
-      "at": 64.3,
-      "text": "Ada pedagang dalam kota yang bantu musuh."
-    },
-    {
-      "id": "l22",
-      "at": 67.35,
-      "text": "Bulan Ogos, Portugis serang lagi."
-    },
-    {
-      "id": "l23",
-      "at": 69.73,
-      "text": "Kali ni, Melaka jatuh."
-    },
-    {
-      "id": "l24",
-      "at": 73.1,
-      "text": "Tapi cerita tak habis di situ."
-    },
-    {
-      "id": "l25",
-      "at": 75.41,
-      "text": "Sultan Mahmud tak menyerah."
-    },
-    {
-      "id": "l26",
-      "at": 77.55,
-      "text": "Dari Bintan, dia terus serang Melaka, bertahun-tahun."
-    },
-    {
-      "id": "l27",
-      "at": 80.98,
-      "text": "Lepas tu, anaknya bangunkan Johor."
-    },
-    {
-      "id": "l28",
-      "at": 83.55,
-      "text": "Jadi, Melayu lemah?"
-    },
-    {
-      "id": "l29",
-      "at": 85.95,
-      "text": "Bangsa yang lemah takkan bina Melaka."
-    },
-    {
-      "id": "l30",
-      "at": 88.37,
-      "text": "Tapi bangsa yang kuat pun boleh jatuh, bila berpecah dari dalam."
-    },
-    {
-      "id": "l31",
-      "at": 93.2,
-      "text": "Yang aku cerita ni, baru permukaan."
-    },
-    {
-      "id": "l32",
-      "at": 95.61,
-      "text": "Kalau kau nak tahu kisah penuh, semua ada dalam buku ni."
-    },
-    {
-      "id": "l33",
-      "at": 99.13,
-      "text": "Seribu Lima Ratus Sebelas. Kejatuhan Empayar Melaka."
-    },
-    {
-      "id": "l34",
-      "at": 102.75,
-      "text": "Tekan beg kuning sekarang."
-    }
-  ],
-  "music": {
-    "bpm": 100,
-    "start_near": 0,
-    "db": -9,
-    "duck_db": -9,
-    "fade_out": 1.6,
-    "credit": "Muzik asli projek (gong, gendang, disintesis)",
-    "license": "milik projek",
-    "file": "build/melaka-1511/music.wav"
-  },
-  "cues": [],
-  "pronunciations": {
-    "venice": "vˈɛnis",
-    "albuquerque": "albukˈɛɾke",
-    "beg": "bˈeɡ",
-    "scroll": "skɾˈol",
-    "melayu": "məlˈaju",
-    "ke": "kˈə",
-    "bunuh": "bˈunuh"
+ "slug": "melaka-1511",
+ "title": "Betul ke Melayu ni lemah?",
+ "composition": "Melaka1511",
+ "fps": 30,
+ "seconds": 140,
+ "width": 1080,
+ "height": 1920,
+ "language": "ms",
+ "voice": {
+  "engine": "fail",
+  "fail": {
+   "folder": "projects/melaka-1511/vo",
+   "note": "Shahrul, ElevenLabs eleven_v4, atempo 1.06, voice_id 3wAdeKitQJn7okqCfJjb"
   }
+ },
+ "lines": [
+  {
+   "id": "l01",
+   "at": 0.45,
+   "text": "Betul ke Melayu ni lemah?"
+  },
+  {
+   "id": "l02",
+   "at": 3.9,
+   "text": "Lima ratus tahun dulu, seorang Portugis tulis:"
+  },
+  {
+   "id": "l03",
+   "at": 7.528,
+   "text": "“Siapa jadi tuan Melaka, tangannya di leher Venice.”"
+  },
+  {
+   "id": "l04",
+   "at": 12.425,
+   "text": "Venice. Antara kota terkaya di Eropah."
+  },
+  {
+   "id": "l05",
+   "at": 15.85,
+   "text": "Jadi kalau kita lemah, kenapa Portugis belayar separuh dunia untuk rampas Melaka?"
+  },
+  {
+   "id": "l06",
+   "at": 22.05,
+   "text": "Bayangkan pelabuhan Melaka masa tu."
+  },
+  {
+   "id": "l07",
+   "at": 24.72,
+   "text": "Pedagang Arab, Parsi, Gujarat, Jawa, Cina."
+  },
+  {
+   "id": "l08",
+   "at": 29.725,
+   "text": "Lapan puluh empat bahasa, dalam satu pelabuhan."
+  },
+  {
+   "id": "l09",
+   "at": 34.225,
+   "text": "Dan semua orang nak lalu Selat Melaka."
+  },
+  {
+   "id": "l10",
+   "at": 37.7,
+   "text": "Sebab tu, tahun seribu lima ratus sebelas, Albuquerque datang."
+  },
+  {
+   "id": "l11",
+   "at": 42.666,
+   "text": "Belasan kapal. Lebih seribu askar."
+  },
+  {
+   "id": "l12",
+   "at": 46.6,
+   "text": "Dua puluh lima Julai, dia serang."
+  },
+  {
+   "id": "l13",
+   "at": 49.079,
+   "text": "Sultan Mahmud sendiri turun, atas gajah perang."
+  },
+  {
+   "id": "l14",
+   "at": 52.975,
+   "text": "Dan serangan pertama tu, gagal."
+  },
+  {
+   "id": "l15",
+   "at": 55.84,
+   "text": "Portugis berundur ke kapal."
+  },
+  {
+   "id": "l16",
+   "at": 58.65,
+   "text": "Tapi masalah Melaka bukan di laut saja."
+  },
+  {
+   "id": "l17",
+   "at": 62.266,
+   "text": "Masalahnya dah ada di dalam."
+  },
+  {
+   "id": "l18",
+   "at": 66.1,
+   "text": "Setahun sebelum tu, Sultan termakan fitnah."
+  },
+  {
+   "id": "l19",
+   "at": 69.501,
+   "text": "Bendahara Tun Mutahir, dia hukum bunuh."
+  },
+  {
+   "id": "l20",
+   "at": 73.275,
+   "text": "Menantu Sultan sendiri, Raja Kampar, berpihak pada Portugis."
+  },
+  {
+   "id": "l21",
+   "at": 78.1,
+   "text": "Ada pedagang dalam kota yang bantu musuh."
+  },
+  {
+   "id": "l22",
+   "at": 81.525,
+   "text": "Bulan Ogos, Portugis serang lagi."
+  },
+  {
+   "id": "l23",
+   "at": 85.838,
+   "text": "Kali ni, Melaka jatuh."
+  },
+  {
+   "id": "l24",
+   "at": 90.125,
+   "text": "Sultan Mahmud tinggalkan kotanya sendiri."
+  },
+  {
+   "id": "l25",
+   "at": 99.5,
+   "text": "Tapi cerita tak habis di situ."
+  },
+  {
+   "id": "l26",
+   "at": 102.653,
+   "text": "Sultan Mahmud tak menyerah."
+  },
+  {
+   "id": "l27",
+   "at": 105.475,
+   "text": "Dari Bintan, dia terus serang Melaka, bertahun-tahun."
+  },
+  {
+   "id": "l28",
+   "at": 109.827,
+   "text": "Lepas tu, anaknya bangunkan Johor."
+  },
+  {
+   "id": "l29",
+   "at": 113.375,
+   "text": "Jadi, Melayu lemah?"
+  },
+  {
+   "id": "l30",
+   "at": 116.55,
+   "text": "Bangsa yang lemah takkan bina Melaka."
+  },
+  {
+   "id": "l31",
+   "at": 119.777,
+   "text": "Tapi bangsa yang kuat pun boleh jatuh, bila berpecah dari dalam."
+  },
+  {
+   "id": "l32",
+   "at": 125.175,
+   "text": "Yang aku cerita ni, baru permukaan."
+  },
+  {
+   "id": "l33",
+   "at": 128.158,
+   "text": "Kalau kau nak tahu kisah penuh, semua ada dalam buku ni."
+  },
+  {
+   "id": "l34",
+   "at": 132.021,
+   "text": "Seribu Lima Ratus Sebelas. Kejatuhan Empayar Melaka."
+  },
+  {
+   "id": "l35",
+   "at": 137.025,
+   "text": "Tekan beg kuning sekarang."
+  }
+ ],
+ "music": {
+  "bpm": 80,
+  "start_near": 0,
+  "db": -7,
+  "duck_db": -7,
+  "fade_out": 1.2,
+  "credit": "Muzik asli projek (gong, gendang, saron, rebab; disintesis oleh muzik.py)",
+  "license": "milik projek",
+  "file": "build/melaka-1511/music.wav",
+  "exact": true
+ },
+ "cues": [
+  {
+   "t": 0.36,
+   "sfx": "impact/fs-177242-cinematic-impact.ogg",
+   "db": -9
+  },
+  {
+   "t": 3.6,
+   "sfx": "transition/fs-683096-woosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 12.225,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 15.6,
+   "sfx": "transition/fs-683096-woosh.ogg",
+   "db": -15
+  },
+  {
+   "t": 21.6,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 31.4,
+   "sfx": "kit/impact.ogg",
+   "db": -15
+  },
+  {
+   "t": 33.975,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 37.35,
+   "sfx": "transition/fs-683096-woosh.ogg",
+   "db": -13
+  },
+  {
+   "t": 54.327,
+   "sfx": "kit/impact.ogg",
+   "db": -8
+  },
+  {
+   "t": 58.35,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -15
+  },
+  {
+   "t": 71.93,
+   "sfx": "kit/impact.ogg",
+   "db": -15
+  },
+  {
+   "t": 72.975,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 77.85,
+   "sfx": "transition/fs-683096-woosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 87.356,
+   "sfx": "impact/fs-222517-dramatic-hit.ogg",
+   "db": -6
+  },
+  {
+   "t": 94.35,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -17
+  },
+  {
+   "t": 105.225,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -16
+  },
+  {
+   "t": 116.1,
+   "sfx": "whoosh/fs-169867-swoosh.ogg",
+   "db": -15
+  },
+  {
+   "t": 116.4,
+   "sfx": "impact/fs-177242-cinematic-impact.ogg",
+   "db": -12
+  },
+  {
+   "t": 125.2,
+   "sfx": "kit/impact.ogg",
+   "db": -9
+  },
+  {
+   "t": 136.995,
+   "sfx": "kit/pop.ogg",
+   "db": -10
+  },
+  {
+   "t": 137.37,
+   "sfx": "kit/click.ogg",
+   "db": -12
+  }
+ ],
+ "shots": [
+  0.0,
+  3.75,
+  12.375,
+  15.75,
+  21.75,
+  29.625,
+  34.125,
+  37.5,
+  46.5,
+  52.875,
+  58.5,
+  66.0,
+  73.125,
+  78.0,
+  81.375,
+  89.625,
+  94.5,
+  99.0,
+  105.375,
+  112.875,
+  116.25,
+  124.875,
+  136.875
+ ],
+ "cover_at": 2.4,
+ "beds": [
+  {
+   "file": "build/melaka-1511/bunyi.wav",
+   "db": -4,
+   "credit": "bunyi asli projek (api, laut, angin, besi; disintesis)"
+  }
+ ]
 }

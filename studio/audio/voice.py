@@ -1,5 +1,6 @@
 """Voice-over: one file per script line -> build/<slug>/vo/<id>.wav + vo.json
 
+engine "fail" uses finished recordings from voice.fail.folder.
 engine "auto" uses ElevenLabs when a key answers, otherwise Kokoro (local, Apache-2.0).
 The key comes from ELEVENLABS_API_KEY or from a cloud "network secret" for
 api.elevenlabs.io, which the proxy adds to the request; it is never printed or stored.
@@ -9,7 +10,7 @@ import hashlib, json, os, sys, urllib.error, urllib.request
 import numpy as np
 import soundfile as sf
 
-from common import MODELS, load, project
+from common import MODELS, ROOT, load, project
 from g2p_ms import phonemes
 
 API = "https://api.elevenlabs.io/v1"
@@ -77,6 +78,9 @@ def main(slug):
                 tmp.write_bytes(mp3)
                 sf.write(f, load(tmp, 44100, False), 44100)
                 tmp.unlink()
+            elif engine == "fail":  # rakaman siap: <folder>/<id>.ogg|mp3|wav
+                src = next((ROOT / v["fail"]["folder"]).glob(f"{l['id']}.*"), None) or sys.exit(f"fail suara {l['id']} tiada")
+                sf.write(f, load(src, 44100, False), 44100)
             else:
                 k = k or Kokoro(v["kokoro"]["voice"], v["kokoro"]["speed"], p["language"], p.get("pronunciations"))
                 k(l["text"], f)
