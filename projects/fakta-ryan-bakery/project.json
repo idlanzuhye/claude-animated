@@ -3,19 +3,19 @@
   "title": "Manchester United guna suara lelaki Perak ni",
   "composition": "Fakta",
   "fps": 30,
-  "seconds": 40,
+  "seconds": 42,
   "width": 1080,
   "height": 1920,
   "language": "ms",
   "voice": {
-    "engine": "kokoro",
+    "engine": "elevenlabs",
     "kokoro": {
       "voice": "em_alex",
       "speed": 1.02
     },
     "elevenlabs": {
-      "voice_id": "",
-      "model": "eleven_multilingual_v2"
+      "voice_id": "1uDSnuWUOvbosqTWAzfW",
+      "model": "eleven_v4"
     }
   },
   "pronunciations": {
@@ -34,62 +34,82 @@
     {
       "id": "l1",
       "text": "Manchester United pernah guna suara lelaki Perak ini.",
+      "file": "projects/fakta-ryan-bakery/vo/l1.mp3",
       "at": 0.35
     },
     {
       "id": "l2",
       "text": "Namanya Ryan Bakery.",
-      "at": 3.91
+      "file": "projects/fakta-ryan-bakery/vo/l2.mp3",
+      "at": 4.07
     },
     {
       "id": "l3",
       "text": "Dulu, dia kerja kargo di lapangan terbang.",
-      "at": 5.67
+      "file": "projects/fakta-ryan-bakery/vo/l3.mp3",
+      "at": 6.25
     },
     {
       "id": "l4",
       "text": "Bila pandemik melanda, dia hilang kerja.",
-      "at": 8.43
+      "file": "projects/fakta-ryan-bakery/vo/l4.mp3",
+      "at": 9.15
     },
     {
       "id": "l5",
       "text": "Dia balik kampung. Jual kuih, jual ikan laga.",
-      "at": 11.19
+      "file": "projects/fakta-ryan-bakery/vo/l5.mp3",
+      "at": 12.04
     },
     {
       "id": "l6",
       "text": "Lepas itu, dia sapu bedak di muka, dan buat parodi zaman budak-budak.",
-      "at": 14.18
+      "file": "projects/fakta-ryan-bakery/vo/l6.mp3",
+      "at": 15.44
     },
     {
       "id": "l7",
       "text": "Ideanya datang daripada budak yang mak dia asuh.",
-      "at": 18.67
+      "file": "projects/fakta-ryan-bakery/vo/l7.mp3",
+      "at": 20.25
     },
     {
       "id": "l8",
       "text": "Kemudian, Sancho jaringkan gol lawan Liverpool.",
-      "at": 21.86
+      "file": "projects/fakta-ryan-bakery/vo/l8.mp3",
+      "at": 23.36
     },
     {
       "id": "l9",
-      "text": "TikTok rasmi United guna bunyi dia. Smart woo!",
-      "at": 24.85
+      "text": "TikTok rasmi United guna bunyi dia!",
+      "file": "projects/fakta-ryan-bakery/vo/l9.mp3",
+      "at": 26.69
+    },
+    {
+      "id": "l9b",
+      "text": "Smart woo!",
+      "gap": 0.15,
+      "file": "build/fakta-ryan-bakery/vo-luar/smart.wav",
+      "at": 29.21
     },
     {
       "id": "l10",
       "text": "Setahun kemudian, dia menang di TikTok Awards Malaysia.",
-      "at": 28.34
+      "file": "projects/fakta-ryan-bakery/vo/l10.mp3",
+      "gap": 0.45,
+      "at": 30.57
     },
     {
       "id": "l11",
       "text": "Sekarang, pengikutnya lebih empat juta.",
-      "at": 32.0
+      "file": "projects/fakta-ryan-bakery/vo/l11.mp3",
+      "at": 34.21
     },
     {
       "id": "l12",
       "text": "Video dia yang mana paling kena dengan kau? Tulis di komen.",
-      "at": 34.71
+      "file": "projects/fakta-ryan-bakery/vo/l12.mp3",
+      "at": 37.38
     }
   ],
   "music": {
@@ -425,7 +445,11 @@
       ]
     },
     {
-      "lines": "l9",
+      "lines": [
+        "l9",
+        "l9b"
+      ],
+      "nota": "Bunyi asal: @ryanbakery",
       "bg": "red",
       "enter": "up",
       "kertas": {
@@ -568,5 +592,6 @@
         }
       ]
     }
-  ]
+  ],
+  "watermark": "@elanzuhye"
 }

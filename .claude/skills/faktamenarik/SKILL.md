@@ -44,6 +44,8 @@ Peraturan: jangan ulang `bg` yang sama dua babak berturut-turut; jangan ulang je
 - `nota`: nota kecil, cth. "Ilustrasi sahaja". Wajib jika graf atau gambar boleh disalah faham
 - `titleY`, `capY`
 
+Peringkat projek: `"watermark": "@nama"` = nama kecil di penjuru kanan atas setiap babak.
+
 **Tajuk:** `{"text": "ADA *TIGA* JANTUNG", "on": "tiga", "max": 300}`. `*kata*` = warna aksen + zum, `[kata]` = penyerlah kuning, `~kata~` = kecil. Setiap baris dikecilkan sendiri supaya muat.
 
 **`on`** = saat selepas babak bermula, **atau perkataan yang disebut** (`"kuprum"`, `"jantung#2"` untuk sebutan kedua). Utamakan perkataan. Perkataan mesti ada dalam baris babak itu.

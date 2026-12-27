@@ -101,7 +101,7 @@ const Halftone: React.FC<{ s: Scene; t: number }> = ({ s, t }) => {
   );
 };
 
-const View: React.FC<{ s: Scene; n: number; t: number }> = ({ s, n, t }) => {
+const View: React.FC<{ s: Scene; n: number; t: number; mark?: string }> = ({ s, n, t, mark }) => {
   const bg = col(s.bg, "cream"), dark = isDark(s.bg), life = t - s.t0;
   const pan = s.panorama, top = pan?.sisi !== "bawah", py = pan?.y ?? (top ? 560 : 620);
   const items = (s.items ?? []).filter((i) => t >= (i.t ?? s.t0)).map((i): Item => ({ ...i, t: i.t ?? s.t0 + 0.3 }));
@@ -122,6 +122,7 @@ const View: React.FC<{ s: Scene; n: number; t: number }> = ({ s, n, t }) => {
       {paper && <Sheet color={col(paper.c)} seed={n * 3 + 1} style={{ left: 0, top: (paper.y ?? 1690) + (1 - pop(t, s.t0 + 0.1, 1.2, 7)) * 120 }} />}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 45%" }}>{draw(false)}</AbsoluteFill>
       <Title s={s} t={t} />
+      {mark && <div style={{ position: "absolute", right: 60, top: 128, fontFamily: MONT, fontWeight: 700, fontSize: 26, lineHeight: 1, color: pan && top ? "#fff" : dark ? "#fff" : C.navy, opacity: 0.7, textShadow: pan && top ? "0 1px 6px rgba(0,0,0,.7)" : undefined }}>{mark}</div>}
       {s.credit && <div style={{ position: "absolute", left: 60, top: Math.max(1580, (s.capY ?? 0) + 175), maxWidth: 800, fontFamily: MONT, fontWeight: 600, fontSize: 21, lineHeight: 1.25, padding: "4px 8px", color: dark ? "#fff" : C.navy, background: dark ? "rgba(14,23,38,.55)" : "rgba(239,236,225,.82)" }}>{s.credit}</div>}
     </AbsoluteFill>
   );
@@ -131,7 +132,7 @@ const View: React.FC<{ s: Scene; n: number; t: number }> = ({ s, n, t }) => {
 export const Fakta: React.FC<FilmProps> = ({ project, words, scenes }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps;
   const ready = useFont(MONT);
-  const list = scenes as Scene[];
+  const list = scenes as Scene[], mark = (project as { watermark?: string }).watermark;
   if (!ready || !list?.length) return null;
   const n = Math.max(0, list.findLastIndex((s) => t >= s.t0)), prev = t < list[n].t0 + 0.7 ? list[n - 1] : undefined;
   const line = words.findLast((l) => t >= l.start - 0.12);
@@ -140,9 +141,9 @@ export const Fakta: React.FC<FilmProps> = ({ project, words, scenes }) => {
   const show = line && !hide && t < Math.min(line.end + 0.45, next ? next.start - 0.12 : Infinity) ? line : undefined;
   return (
     <AbsoluteFill style={{ background: C.navy }}>
-      {prev && <View s={prev} n={n - 1} t={t} />}
+      {prev && <View s={prev} n={n - 1} t={t} mark={mark} />}
       <TearIn t={t} t0={list[n].t0} from={n ? list[n].enter ?? ["up", "right", "double", "left"][n % 4] : "cut"} color={col(list[n].bg, "cream")} seed={n * 2 + 1}>
-        <View s={list[n]} n={n} t={t} />
+        <View s={list[n]} n={n} t={t} mark={mark} />
       </TearIn>
       <Captions line={show} t={t} y={list[n].capY ?? 1385} />
     </AbsoluteFill>
