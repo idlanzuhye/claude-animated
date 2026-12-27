@@ -1,0 +1,53 @@
+{
+  "slug": "demo-eyzii",
+  "title": "Idea kau, terus hidup",
+  "composition": "DemoEyzii",
+  "fps": 30,
+  "seconds": 30,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "auto",
+    "kokoro": { "voice": "ef_dora", "speed": 0.95 },
+    "elevenlabs": { "voice_id": "EXAVITQu4vr4xnSDxMaL", "model": "eleven_multilingual_v2" }
+  },
+  "lines": [
+    { "id": "l1", "at": 0.5, "text": "Satu idea. Satu telefon.", "caption": false },
+    { "id": "l2", "at": 3.0, "text": "Nak jadi animasi?", "caption": false },
+    { "id": "l3", "at": 5.2, "text": "Ini Eyzii. Lakaran kau, terus hidup." },
+    { "id": "l4", "at": 9.6, "text": "Dari kertas, terbang masuk dunia tiga dimensi." },
+    { "id": "l5", "at": 15.0, "text": "Tambah gerak." },
+    { "id": "l6", "at": 16.2, "text": "Tambah bunyi." },
+    { "id": "l7", "at": 17.35, "text": "Tambah muzik." },
+    { "id": "l8", "at": 19.2, "text": "Semuanya dalam cloud, terus dari iPhone kau." },
+    { "id": "l9", "at": 23.6, "text": "Eyzii Studio. Hantar idea, terima video." }
+  ],
+  "music": {
+    "url": "https://assets.mixkit.co/music/1168/1168.mp3",
+    "credit": "\"Coffee or Tea\" oleh Michael Ramir C. (Mixkit #1168)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 103.4,
+    "start_near": 10.0,
+    "db": -9,
+    "duck_db": -9,
+    "fade_out": 1.6
+  },
+  "cues": [
+    { "beat": 1, "sfx": "kit/pop.ogg", "db": -8 },
+    { "beat": 3, "sfx": "kit/click.ogg", "db": -8 },
+    { "beat": 8, "sfx": "kit/riser.ogg", "db": -14, "align": "end" },
+    { "beat": 8, "sfx": "kit/whoosh.ogg", "db": -7 },
+    { "beat": 13, "sfx": "kit/pop.ogg", "db": -6 },
+    { "beat": 16, "sfx": "kit/whoosh.ogg", "db": -4 },
+    { "beat": 17, "sfx": "kit/impact.ogg", "db": -8 },
+    { "beat": 24, "sfx": "kit/whoosh.ogg", "db": -7 },
+    { "beat": 26, "sfx": "kit/pop.ogg", "db": -6 },
+    { "beat": 28, "sfx": "kit/pop.ogg", "db": -6 },
+    { "beat": 30, "sfx": "kit/pop.ogg", "db": -6 },
+    { "beat": 33, "sfx": "kit/whoosh.ogg", "db": -4 },
+    { "beat": 39, "sfx": "kit/impact.ogg", "db": -6 },
+    { "beat": 41, "sfx": "kit/pop.ogg", "db": -9 },
+    { "beat": 45, "sfx": "kit/click.ogg", "db": -6 }
+  ]
+}

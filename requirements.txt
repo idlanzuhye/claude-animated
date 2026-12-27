@@ -1,0 +1,9 @@
+faster-whisper==1.2.1
+onnxruntime==1.32.0
+phonemizer==3.6.0
+espeakng-loader==0.2.4
+librosa==1.1.0
+soundfile
+numpy
+scipy
+matplotlib

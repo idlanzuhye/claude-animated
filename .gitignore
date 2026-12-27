@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+.venv
+build/
+.env
+*.env
+__pycache__/
+# tiada lesen / terlalu besar: dipasang oleh vendor/sync.py, jangan commit
+.claude/skills/motion-video-director/
+.claude/skills/ghost-editor/
+.claude/settings.local.json

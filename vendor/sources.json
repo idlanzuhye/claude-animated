@@ -1,0 +1,146 @@
+{
+ "_": "Sumber pihak ketiga, dipin kepada commit yang telah diaudit. Naik taraf = audit semula dahulu, kemudian tukar commit.",
+ "sources": [
+  {
+   "id": "openaec-threejs",
+   "repo": "OpenAEC-Foundation/Three.js-Claude-Skill-Package",
+   "license": "MIT",
+   "active": [
+    "skills/source/threejs-core/threejs-core-math",
+    "skills/source/threejs-impl/threejs-impl-drei",
+    "skills/source/threejs-impl/threejs-impl-shadows",
+    "skills/source/threejs-impl/threejs-impl-ifc-viewer",
+    "skills/source/threejs-errors/threejs-errors-rendering",
+    "skills/source/threejs-errors/threejs-errors-performance",
+    "skills/source/threejs-agents/threejs-agents-scene-builder",
+    "skills/source/threejs-agents/threejs-agents-model-optimizer"
+   ],
+   "library": [
+    "skills/source/threejs-core/threejs-core-scene-graph",
+    "skills/source/threejs-core/threejs-core-renderer",
+    "skills/source/threejs-core/threejs-core-raycaster",
+    "skills/source/threejs-syntax/threejs-syntax-controls",
+    "skills/source/threejs-syntax/threejs-syntax-materials",
+    "skills/source/threejs-syntax/threejs-syntax-loaders",
+    "skills/source/threejs-syntax/threejs-syntax-shaders",
+    "skills/source/threejs-syntax/threejs-syntax-geometries",
+    "skills/source/threejs-impl/threejs-impl-animation",
+    "skills/source/threejs-impl/threejs-impl-physics",
+    "skills/source/threejs-impl/threejs-impl-audio",
+    "skills/source/threejs-impl/threejs-impl-post-processing",
+    "skills/source/threejs-impl/threejs-impl-lighting",
+    "skills/source/threejs-impl/threejs-impl-xr",
+    "skills/source/threejs-impl/threejs-impl-react-three-fiber",
+    "skills/source/threejs-impl/threejs-impl-webgpu"
+   ],
+   "commit": "6c190f0db95d6e4b77d7843d181c6d3325c09d0e"
+  },
+  {
+   "id": "iart-motion-skills",
+   "repo": "iart-ai/motion-skills",
+   "license": "MIT",
+   "active": [
+    "skills/*"
+   ],
+   "library": [],
+   "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1"
+  },
+  {
+   "id": "bart-motion-graphics",
+   "repo": "Barty-Bart/motion-graphics",
+   "license": "MIT (kod), CC0 (SFX), OFL (Geist)",
+   "active": [
+    "skills/explainer-default",
+    "skills/explainer-engaging",
+    "skills/explainer-high-energy",
+    "skills/motion-broll",
+    "skills/sound-effects"
+   ],
+   "library": [
+    "skills/object-separation"
+   ],
+   "commit": "3d83d987d658601d8a1269eb691622bdcd427335"
+  },
+  {
+   "id": "mattypark-motion",
+   "repo": "mattypark/Motion-graphics-skill",
+   "license": "TIADA",
+   "active": [],
+   "library": [],
+   "external": ".claude/skills/motion-video-director",
+   "external_path": "skills/motion-video-director",
+   "commit": "5db5896235cb2894dab70a94e89d004dfc28d444"
+  },
+  {
+   "id": "motionclone",
+   "repo": "LPengYang/MotionClone",
+   "license": "TIADA",
+   "active": [],
+   "library": [],
+   "commit": "8b3d937f005a90c2950c2ec96332fa5c34190c70"
+  },
+  {
+   "id": "awesome-video-skills",
+   "repo": "zhuyansen/awesome-claude-video-skills",
+   "license": "CC0-1.0 (senarai)",
+   "active": [],
+   "library": [],
+   "files": [
+    "README.md",
+    "data"
+   ],
+   "commit": "9250ecee8a58be9f21bffb0f92aac06035aac529"
+  },
+  {
+   "id": "cloudai-threejs",
+   "repo": "CloudAI-X/threejs-skills",
+   "license": "MIT",
+   "active": [
+    "skills/*"
+   ],
+   "library": [],
+   "commit": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6"
+  },
+  {
+   "id": "ghost-editor",
+   "repo": "kurbaitaev/ghost-editor",
+   "license": "MIT",
+   "active": [],
+   "library": [
+    "skills/zernio"
+   ],
+   "external": ".claude/skills/ghost-editor",
+   "external_path": ".",
+   "commit": "daff16f62155f4d21877700dcc69c5b0bfb5a48f"
+  },
+  {
+   "id": "ychoi-ffmpeg",
+   "repo": "ychoi-kr/claude-ffmpeg-skill",
+   "license": "MIT",
+   "active": [
+    {
+     "from": ".",
+     "as": "ffmpeg-usage",
+     "only": [
+      "SKILL.md",
+      "LICENSE",
+      "examples"
+     ]
+    }
+   ],
+   "library": [],
+   "commit": "b88cb5ce08337ab55c66c67674100b8de29cf232"
+  },
+  {
+   "id": "kajisho-ffmpeg",
+   "repo": "kajisho5/ffmpeg-skill",
+   "license": "MIT",
+   "active": [
+    "skills/ffmpeg-skill"
+   ],
+   "library": [],
+   "npm": "ffmpeg-skill@5.5.1",
+   "commit": "026e68268e1c157906bfe4746bb7ca6c4d580de0"
+  }
+ ]
+}
