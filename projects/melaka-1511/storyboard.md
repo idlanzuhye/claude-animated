@@ -1,6 +1,8 @@
 # Storyboard: Betul ke Melayu ni lemah? (100 BPM, 1 rentak = 0.6s, 177 rentak, 1:46)
 
-Gaya: wayang kulit atas kelir, dengan peta, kapal dan keris 3D. Masa daripada suara Kokoro `em_alex`; jika suara ditukar, susun semula `at`.
+Gaya: latar 2D (kelir, rumah, laut, peta) dan semua subjek 3D, dengan bayang subjek jatuh atas kelir. Gambar babak-*.jpg menunjukkan komposisi sahaja; rupa sebenar ikut `ujian-3d.jpg`. Masa daripada suara Kokoro `em_alex`; jika suara ditukar, susun semula `at`.
+
+**Font:** Chonburi (teks besar, tanpa garis tepi), IM Fell Double Pica Italic (petikan Portugis), Alegreya Sans ExtraBold (sari kata).
 
 **Benda yang dibawa:** keris. Utuh (1), retak (11), patah (15), bercantum dengan emas (19), atas buku (20).
 
