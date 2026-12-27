@@ -2,8 +2,7 @@
 
 Muzik: "Cyberpunk City" oleh Alejandro Magaña (Mixkit #140) (Mixkit Stock Music Free License)
 
-SFX:
-- `transition/fs-702773-swipe-wav.ogg` CC0, https://freesound.org/people/LilMati/sounds/702773/
+SFX: tiada
 
 Suara: elevenlabs
 

@@ -118,8 +118,8 @@
     "license": "Mixkit Stock Music Free License",
     "bpm": 100,
     "start_near": 10,
-    "db": -13,
-    "duck_db": -7,
+    "db": -18,
+    "duck_db": -8,
     "fade_out": 1.5
   },
   "cover_at": 2.8,
@@ -594,11 +594,7 @@
     }
   ],
   "sfx": {
-    "jenis": [
-      "enter"
-    ],
-    "db": -9,
-    "jarak": 7
+    "jenis": []
   },
   "watermark": "@elanzuhye"
 }
