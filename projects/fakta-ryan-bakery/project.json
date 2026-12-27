@@ -3,7 +3,7 @@
   "title": "Manchester United guna suara lelaki Perak ni",
   "composition": "Fakta",
   "fps": 30,
-  "seconds": 42,
+  "seconds": 41,
   "width": 1080,
   "height": 1920,
   "language": "ms",
@@ -118,9 +118,10 @@
     "license": "Mixkit Stock Music Free License",
     "bpm": 100,
     "start_near": 10,
-    "db": -18,
-    "duck_db": -8,
-    "fade_out": 1.5
+    "db": -13,
+    "duck_db": -7,
+    "fade_out": 1.5,
+    "tiada": true
   },
   "cover_at": 2.8,
   "scenes": [
@@ -596,5 +597,6 @@
   "sfx": {
     "jenis": []
   },
+  "tail": 0.5,
   "watermark": "@elanzuhye"
 }

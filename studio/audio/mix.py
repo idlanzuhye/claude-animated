@@ -96,7 +96,8 @@ def main(slug):
 
     seg = y[round(start * SR):round(start * SR) + n]
     seg = seg / np.sqrt((seg ** 2).mean()) * db(-19 + m["db"] + 6)
-    music[:len(seg)] = seg
+    if not m.get("tiada"):  # "tiada": true = voice only; the beat grid above still exists for the film
+        music[:len(seg)] = seg
     env = smooth(gate, 0.05, 0.35)
     fade = np.interp(np.arange(n), [0, 0.02 * SR, n - m["fade_out"] * SR, n - 1], [0, 1, 1, 0])
     music *= (np.interp(np.arange(n) / SR, np.arange(len(env)) / 200, env) * fade)[:, None].astype(np.float32)
@@ -116,17 +117,17 @@ def main(slug):
     e = np.sqrt((mono[:n // hop * hop].reshape(-1, hop) ** 2).mean(1))
     beats = [round(i * period, 3) for i in range(int(p["seconds"] / period) + 1)]
     (build / "music.json").write_text(json.dumps({"start": round(start, 3), "period": round(period, 4), "beats": beats,
-                                                  "energy": [round(float(x), 3) for x in e / e.max()]}))
-    (build / "CREDITS.md").write_text("\n".join(["# Kredit audio", "", f"Muzik: {m['credit']} ({m['license']})", "",
-                                                 "SFX:", *sorted(set(credits)), "", f"Suara: {vo['engine']}", ""]))
+                                                  "energy": [round(float(x), 3) for x in e / max(1e-6, e.max())]}))
+    (build / "CREDITS.md").write_text("\n".join(["# Kredit audio", "", "Muzik: tiada" if m.get("tiada") else f"Muzik: {m['credit']} ({m['license']})", "",
+                                                 "SFX:" if credits else "SFX: tiada", *sorted(set(credits)), "", f"Suara: {vo['engine']}", ""]))
     if (build / "image-credits.json").exists():
         rows = [f"- {a['title']}: {a['by']}, {a['license']}, {a['page']}" + (" (diubah suai: dipotong)" if a["cut"] else "")
                 for a in json.loads((build / "image-credits.json").read_text())]
         with open(build / "CREDITS.md", "a") as f:
             f.write("\n".join(["", "# Kredit gambar", "", *rows, ""]))
-    over = np.sqrt((voice[np.abs(voice) > .02] ** 2).mean()) / np.sqrt((music[round(1 * SR):] ** 2).mean())
+    over = np.sqrt((voice[np.abs(voice) > .02] ** 2).mean()) / max(1e-6, np.sqrt((music[round(1 * SR):] ** 2).mean()))
     off = {round(c["t"], 2): round(min(abs(c["t"] - b) for b in beats) * 1000) for c in p["cues"]}
-    print(f"rentak {60 / period:.1f} BPM, muzik bermula {start:.2f}s | suara {20 * np.log10(over):+.1f} dB atas muzik")
+    print("tanpa muzik" if m.get("tiada") else f"rentak {60 / period:.1f} BPM, muzik bermula {start:.2f}s | suara {20 * np.log10(over):+.1f} dB atas muzik")
     print("jarak cue ke rentak (ms):", off)
     print(f"mix: {lufs:.1f} LUFS, true peak {tp:.1f} dBFS")
 

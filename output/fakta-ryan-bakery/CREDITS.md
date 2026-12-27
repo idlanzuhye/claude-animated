@@ -1,6 +1,6 @@
 # Kredit audio
 
-Muzik: "Cyberpunk City" oleh Alejandro Magaña (Mixkit #140) (Mixkit Stock Music Free License)
+Muzik: tiada
 
 SFX: tiada
 
