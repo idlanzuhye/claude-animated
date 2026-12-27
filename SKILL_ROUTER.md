@@ -14,6 +14,7 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 | Video lengkap daripada idea | `animation-director` | semua peringkat dalam `PRODUCTION_WORKFLOW.md` |
 | Idea, hook, skrip | `viral-storytelling` + `animation-director` | `explainer-video` jika bersifat penerangan |
 | Storyboard, senarai syot | `storyboard-artist` | `motion-art-direction` |
+| `/stickman`, gambar berita gaya stickman (tanpa video) | `stickman` | `viral-storytelling` untuk skrip |
 | Reka watak, maskot | `character-designer` | `javascript-animation` (2D), `threejs-geometry` + `threejs-materials` (3D) |
 | Animasi 2D | `hybrid-animator` | `animation-principles`, `javascript-animation` |
 | Animasi 3D, kamera | `hybrid-animator` | `threejs-fundamentals`, `-lighting`, `-animation`, `threejs-agents-scene-builder` |
