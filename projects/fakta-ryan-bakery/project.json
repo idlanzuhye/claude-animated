@@ -1,0 +1,572 @@
+{
+  "slug": "fakta-ryan-bakery",
+  "title": "Manchester United guna suara lelaki Perak ni",
+  "composition": "Fakta",
+  "fps": 30,
+  "seconds": 40,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "kokoro",
+    "kokoro": {
+      "voice": "em_alex",
+      "speed": 1.02
+    },
+    "elevenlabs": {
+      "voice_id": "",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "pronunciations": {
+    "Manchester": "mˈantʃestɛɾ",
+    "United": "junˈajtɛd",
+    "Ryan": "rˈajan",
+    "Bakery": "bˈekɛɾi",
+    "Sancho": "sˈantʃo",
+    "Liverpool": "lˈivɛɾpul",
+    "Smart": "smˈart",
+    "woo": "wˈuu",
+    "TikTok": "tˈiktok",
+    "Awards": "awˈɔds"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "text": "Manchester United pernah guna suara lelaki Perak ini.",
+      "at": 0.35
+    },
+    {
+      "id": "l2",
+      "text": "Namanya Ryan Bakery.",
+      "at": 3.91
+    },
+    {
+      "id": "l3",
+      "text": "Dulu, dia kerja kargo di lapangan terbang.",
+      "at": 5.67
+    },
+    {
+      "id": "l4",
+      "text": "Bila pandemik melanda, dia hilang kerja.",
+      "at": 8.43
+    },
+    {
+      "id": "l5",
+      "text": "Dia balik kampung. Jual kuih, jual ikan laga.",
+      "at": 11.19
+    },
+    {
+      "id": "l6",
+      "text": "Lepas itu, dia sapu bedak di muka, dan buat parodi zaman budak-budak.",
+      "at": 14.18
+    },
+    {
+      "id": "l7",
+      "text": "Ideanya datang daripada budak yang mak dia asuh.",
+      "at": 18.67
+    },
+    {
+      "id": "l8",
+      "text": "Kemudian, Sancho jaringkan gol lawan Liverpool.",
+      "at": 21.86
+    },
+    {
+      "id": "l9",
+      "text": "TikTok rasmi United guna bunyi dia. Smart woo!",
+      "at": 24.85
+    },
+    {
+      "id": "l10",
+      "text": "Setahun kemudian, dia menang di TikTok Awards Malaysia.",
+      "at": 28.34
+    },
+    {
+      "id": "l11",
+      "text": "Sekarang, pengikutnya lebih empat juta.",
+      "at": 32.0
+    },
+    {
+      "id": "l12",
+      "text": "Video dia yang mana paling kena dengan kau? Tulis di komen.",
+      "at": 34.71
+    }
+  ],
+  "music": {
+    "url": "https://assets.mixkit.co/music/140/140.mp3",
+    "credit": "\"Cyberpunk City\" oleh Alejandro Magaña (Mixkit #140)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 100,
+    "start_near": 10,
+    "db": -13,
+    "duck_db": -7,
+    "fade_out": 1.5
+  },
+  "cover_at": 2.8,
+  "scenes": [
+    {
+      "lines": "l1",
+      "bg": "navy",
+      "latar": {
+        "src": "padang",
+        "opacity": 0.35
+      },
+      "kertas": {
+        "c": "red",
+        "y": 1330
+      },
+      "title": [
+        {
+          "text": "MAN UNITED GUNA"
+        },
+        {
+          "text": "*SUARA*",
+          "on": 0.15,
+          "max": 300
+        },
+        {
+          "text": "LELAKI PERAK NI",
+          "on": 0.45
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "watak",
+          "on": -0.6,
+          "back": true,
+          "x": 540,
+          "y": 1090,
+          "w": 780
+        },
+        {
+          "type": "tag",
+          "text": "FAKTA MENARIK",
+          "bg": "yellow",
+          "on": 1.2,
+          "x": 60,
+          "y": 1290
+        }
+      ]
+    },
+    {
+      "lines": "l2",
+      "bg": "yellow",
+      "enter": "up",
+      "kertas": {
+        "c": "cream",
+        "y": 1330
+      },
+      "title": [
+        {
+          "text": "RYAN"
+        },
+        {
+          "text": "*BAKERY*",
+          "on": "bakery",
+          "max": 220
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "ryan",
+          "on": 0.2,
+          "back": true,
+          "x": 540,
+          "y": 1100,
+          "w": 600,
+          "from": "kanan"
+        },
+        {
+          "type": "tag",
+          "text": "@ryanbakery",
+          "on": "bakery",
+          "x": 60,
+          "y": 1270,
+          "size": 36
+        }
+      ]
+    },
+    {
+      "lines": "l3",
+      "bg": "cream",
+      "enter": "right",
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "DULU KERJA"
+        },
+        {
+          "text": "*KARGO* DI KLIA",
+          "on": "kargo"
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "src": "kapal",
+          "on": 0.3,
+          "y": 950,
+          "w": 900,
+          "h": 680,
+          "label": "GAMBAR HIASAN"
+        }
+      ]
+    },
+    {
+      "lines": "l4",
+      "bg": "navy",
+      "enter": "double",
+      "latar": {
+        "src": "kapal",
+        "opacity": 0.25
+      },
+      "title": [
+        {
+          "text": "PANDEMIK",
+          "on": "pandemik"
+        },
+        {
+          "text": "*HILANG KERJA*",
+          "on": "hilang"
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "src": "muka",
+          "on": 0.4,
+          "y": 960,
+          "w": 620,
+          "h": 640,
+          "bw": true
+        },
+        {
+          "type": "mark",
+          "shape": "garis",
+          "on": "hilang",
+          "x": 540,
+          "y": 500,
+          "w": 900,
+          "h": 36,
+          "stroke": 16
+        }
+      ]
+    },
+    {
+      "lines": "l5",
+      "bg": "yellow",
+      "enter": "left",
+      "kertas": {
+        "c": "cream",
+        "y": 1330
+      },
+      "title": [
+        {
+          "text": "BALIK *MANJUNG*",
+          "on": "balik"
+        }
+      ],
+      "items": [
+        {
+          "type": "strips",
+          "y": 560,
+          "gap": 150,
+          "list": [
+            {
+              "text": "JUAL KUIH",
+              "on": "kuih"
+            },
+            {
+              "text": "JUAL IKAN LAGA",
+              "on": "ikan"
+            }
+          ]
+        },
+        {
+          "type": "cutout",
+          "src": "ikan",
+          "on": "ikan",
+          "x": 540,
+          "y": 1060,
+          "w": 330,
+          "rot": 62,
+          "swim": [
+            -10,
+            0
+          ],
+          "sway": 4,
+          "from": "kanan"
+        }
+      ]
+    },
+    {
+      "lines": "l6",
+      "bg": "cream",
+      "enter": "up",
+      "kertas": {
+        "c": "red"
+      },
+      "title": [
+        {
+          "text": "SAPU *BEDAK*",
+          "on": 0.35
+        },
+        {
+          "text": "BUAT PARODI",
+          "on": "parodi"
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "on": 0.3,
+          "y": 985,
+          "w": 500,
+          "h": 740,
+          "list": [
+            {
+              "src": "bedak",
+              "pos": "100% 50%",
+              "on": 0.3
+            },
+            {
+              "src": "bedak",
+              "pos": "0% 50%",
+              "on": "parodi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": "l7",
+      "bg": "yellow",
+      "enter": "right",
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "IDEA DARIPADA"
+        },
+        {
+          "text": "*BUDAK ASUHAN MAK*",
+          "on": "budak"
+        }
+      ],
+      "items": [
+        {
+          "type": "quote",
+          "head": "KATA RYAN, 2022",
+          "on": 0.3,
+          "y": 920,
+          "size": 42,
+          "rows": [
+            "\"anak-anak *asuhan mak saya*...",
+            "saya jadikan diaorang tu",
+            "*dalam content saya*\""
+          ]
+        }
+      ],
+      "nota": "Petikan: Lobak Merah, daripada temu bual mStar."
+    },
+    {
+      "lines": "l8",
+      "bg": "navy",
+      "enter": "double",
+      "latar": {
+        "src": "padang",
+        "opacity": 0.45
+      },
+      "title": [
+        {
+          "text": "OGOS 2022"
+        },
+        {
+          "text": "*GOL!*",
+          "on": "gol",
+          "max": 300
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "src": "bola",
+          "on": 0.2,
+          "y": 890,
+          "w": 900,
+          "h": 520
+        },
+        {
+          "type": "panel",
+          "y": 1090,
+          "rowH": 130,
+          "size": 50,
+          "headSize": 58,
+          "w": 900,
+          "list": [
+            {
+              "head": "UNITED LWN LIVERPOOL",
+              "bg": "red",
+              "on": 0.3,
+              "rows": [
+                {
+                  "text": "Penjaring: Jadon Sancho",
+                  "on": "sancho"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lines": "l9",
+      "bg": "red",
+      "enter": "up",
+      "kertas": {
+        "c": "navy"
+      },
+      "title": [
+        {
+          "text": "*SMART WOO!*",
+          "on": "smart"
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "src": "sekolah",
+          "pos": "0% 50%",
+          "on": 0.2,
+          "zoom": 0,
+          "x": 540,
+          "y": 880,
+          "w": 760,
+          "h": 930,
+          "rot": 0.01
+        },
+        {
+          "type": "mark",
+          "shape": "bulat",
+          "on": "bunyi",
+          "x": 400,
+          "y": 1290,
+          "w": 520,
+          "h": 90,
+          "stroke": 10
+        }
+      ]
+    },
+    {
+      "lines": "l10",
+      "bg": "cream",
+      "enter": "left",
+      "kertas": {
+        "c": "red"
+      },
+      "title": [
+        {
+          "text": "PENCIPTA PALING"
+        },
+        {
+          "text": "*POPULAR* 2023",
+          "on": "menang"
+        }
+      ],
+      "items": [
+        {
+          "type": "photo",
+          "src": "anugerah",
+          "on": 0.3,
+          "y": 940,
+          "w": 920,
+          "h": 680,
+          "label": "TIKTOK AWARDS MALAYSIA"
+        }
+      ]
+    },
+    {
+      "lines": "l11",
+      "bg": "navy",
+      "enter": "right",
+      "kertas": {
+        "c": "red",
+        "y": 1330
+      },
+      "latar": {
+        "src": "anugerah",
+        "opacity": 0.2
+      },
+      "title": [
+        {
+          "text": "LEBIH"
+        }
+      ],
+      "items": [
+        {
+          "type": "big",
+          "text": "#",
+          "count": [
+            0,
+            4
+          ],
+          "dur": 0.6,
+          "on": "empat",
+          "y": 560,
+          "size": 460,
+          "c": "yellow"
+        },
+        {
+          "type": "big",
+          "text": "JUTA PENGIKUT",
+          "on": "juta",
+          "y": 830,
+          "size": 112
+        },
+        {
+          "type": "cutout",
+          "src": "ryan",
+          "on": 0.3,
+          "back": true,
+          "y": 1250,
+          "w": 430
+        }
+      ]
+    },
+    {
+      "lines": "l12",
+      "bg": "yellow",
+      "enter": "up",
+      "kertas": {
+        "c": "red",
+        "y": 1330
+      },
+      "capY": 1440,
+      "title": [
+        {
+          "text": "VIDEO MANA"
+        },
+        {
+          "text": "*KENA* DENGAN KAU?",
+          "on": "kena"
+        }
+      ],
+      "items": [
+        {
+          "type": "cutout",
+          "src": "watak",
+          "on": 0.2,
+          "back": true,
+          "x": 540,
+          "y": 1080,
+          "w": 820
+        }
+      ]
+    }
+  ]
+}

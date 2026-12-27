@@ -51,7 +51,7 @@ Peraturan: jangan ulang `bg` yang sama dua babak berturut-turut; jangan ulang je
 | `type` | Guna untuk | Medan utama |
 |---|---|---|
 | `cutout` | subjek | `src x y w from`(bawah/atas/kiri/kanan) `rot sway swim:[x,y] flip bw back label` |
-| `photo` | foto berbingkai atau timbunan | `src w h label` atau `list:[{src,label,on}]` |
+| `photo` | foto berbingkai atau timbunan | `src w h label pos zoom`(0 = diam, untuk tangkap layar) atau `list:[{src,label,on}]` |
 | `grid` | 2-9 kad | `cols ch list:[{src\|ikon\|text, label, bg, on, fit, bw}]` |
 | `big` | nombor atau simbol gergasi | `text size c`, atau `text:"#", count:[0,500], dur` |
 | `ikon` | jantung, titis, bintang, kilat, api | `ikon c w pulse stop:{on}` |

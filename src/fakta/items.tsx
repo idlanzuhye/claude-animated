@@ -44,7 +44,7 @@ const Photo: React.FC<{ i: Item; t: number }> = ({ i, t }) => {
         return (
           <div key={k} style={{ ...ctr(i), transform: `translate(-50%,-50%) translate(${(i.list ? (rnd(k + 3) - 0.5) * 50 : 0)}px, ${(1 - q) * -160}px) rotate(${rot + (1 - q) * 9}deg) scale(${lerp(1.35, 1, q)})`, opacity: clamp((t - p.t) * 9), width: w, height: h, border: "13px solid #fff", background: col(p.bg, "white"), boxShadow: SHADOW, boxSizing: "border-box" }}>
             <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-              <Img src={staticFile(p.file)} style={{ width: "100%", height: "100%", objectFit: p.fit ?? "cover", objectPosition: p.pos ?? "50% 50%", filter: bw(p), transform: `scale(${1.03 + (t - p.t) * 0.014})` }} />
+              <Img src={staticFile(p.file)} style={{ width: "100%", height: "100%", objectFit: p.fit ?? "cover", objectPosition: p.pos ?? "50% 50%", filter: bw(p), transform: `scale(${1 + (p.zoom ?? 1) * (0.03 + (t - p.t) * 0.014)})` }} />
             </div>
             {p.label && <Tag t={t} at={p.t + 0.3} text={p.label} bg={p.labelBg} size={34} style={{ position: "absolute", left: -26, bottom: 22 }} />}
           </div>
