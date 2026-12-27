@@ -1,4 +1,4 @@
-# Storyboard: Betul ke Melayu ni lemah? (100 BPM, 1 rentak = 0.6s, 177 rentak, 1:47)
+# Storyboard: Betul ke Melayu ni lemah? (100 BPM, 1 rentak = 0.6s, 177 rentak, 1:46)
 
 Gaya: wayang kulit atas kelir, dengan peta, kapal dan keris 3D. Masa daripada suara Kokoro `em_alex`; jika suara ditukar, susun semula `at`.
 
@@ -42,9 +42,9 @@ Gaya: wayang kulit atas kelir, dengan peta, kapal dan keris 3D. Masa daripada su
 | 18 | 139-143 | 83.4-85.8 | Jadi, Melayu lemah? | **Soalan semula.** Keris patah terbaring, soalan pembuka muncul semula | statik | dua bahagian mula terangkat | gendang berhenti | MELAYU LEMAH? |
 | 19 | 143-155 | 85.8-93.0 | Bangsa yang lemah takkan bina Melaka. Tapi bangsa yang kuat pun boleh jatuh, bila berpecah dari dalam. | **Emas.** Keris bercantum; retak diisi emas pada "berpecah dari dalam"; kelir terang semula | orbit wira | keris rebah atas meja | gong penuh, muzik puncak | - |
 | 20 | 155-171 | 93.0-102.6 | Yang aku cerita ni, baru permukaan. Kalau kau nak tahu kisah penuh, semua ada dalam buku ni. Seribu Lima Ratus Sebelas. Kejatuhan Empayar Melaka. | **Buku.** Buku jatuh atas meja, lilin bergoyang, kamera rapat ke kulit | dari meja ke kulit buku | buku mengecil ke atas | buku jatuh, impact lembut | (kulit buku) |
-| 21 | 171-177 | 102.6-106.2 | Tekan beg kuning, sebelum kau scroll. | **Beg kuning.** Anak panah melukis dirinya ke kiri bawah, beg kuning melantun pada rentak | statik | pudar | pop, klik, gong akhir | TEKAN BEG KUNING |
+| 21 | 171-177 | 102.6-106.2 | Tekan beg kuning sekarang. | **Beg kuning.** Anak panah melukis dirinya ke kiri bawah, beg kuning melantun pada rentak | statik | pudar | pop, klik, gong akhir | TEKAN BEG KUNING |
 
 ## Aset sebelum animasi
-- Gambar depan kulit buku (daripada pengguna).
+- Kulit buku: `kulit-buku.jpg` (diluruskan daripada gambar pengguna; penjuru kanan bawah ditampal kerana asalnya dilindungi logo).
 - Muzik asli: gong dan gendang disintesis pada 100 BPM, `build/melaka-1511/music.wav` (belum dibina).
 - Baris Tun Mutahir (l18, l19) belum disemak dengan teks *Sulalatus Salatin* atau buku.

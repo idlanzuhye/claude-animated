@@ -3,4 +3,4 @@
 - Mesej: Melaka jatuh bukan sebab lemah, tapi sebab berpecah dari dalam.
 - Gaya: wayang kulit dengan peta, kapal dan keris 3D. Suara AI, Bahasa Melayu pertuturan.
 - CTA: tekan beg kuning, buku "1511: Kejatuhan Empayar Melaka".
-- Belum ada: gambar kulit buku; pengesahan baris Tun Mutahir.
+- Belum ada: pengesahan baris Tun Mutahir.
