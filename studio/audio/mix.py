@@ -67,8 +67,16 @@ def main(slug):
     sf.write(build / "voice_raw.wav", voice, SR)
     ffmpeg("-i", build / "voice_raw.wav", "-af",
            "highpass=f=85,equalizer=f=3200:t=q:w=1:g=2.5,equalizer=f=300:t=q:w=1:g=-1.5,"
-           "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.5", "-ar", SR, build / "voice.wav")
+           "acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=1.5" + (",equalizer=f=2500:t=q:w=1.2:g=2,acompressor=threshold=-24dB:ratio=4:attack=4:release=90:knee=6:makeup=2,alimiter=limit=0.5:attack=2:release=50:level=false" if p["voice"].get("dense") else ""), "-ar", SR, build / "voice.wav")
     voice = load(build / "voice.wav")[:n]
+    if p["voice"].get("dense"):  # same speech-band level on every line, so none drops behind the music
+        from scipy.signal import butter, sosfilt
+        band = sosfilt(butter(2, [250, 6000], "band", fs=SR, output="sos"), voice.mean(1))
+        span = [(round(l["start"] * SR), round(l["end"] * SR)) for l in vo["lines"]]
+        lv = np.array([20 * np.log10(np.sqrt((band[i:j] ** 2).mean())) for i, j in span])
+        for (i, j), v in zip(span, lv):
+            voice[max(0, i - 1200):j + 1200] *= db(float(np.clip(np.percentile(lv, 70) - v, -2, 5)))
+        sf.write(build / "voice.wav", voice, SR)
 
     cache = ROOT / ".cache/music"
     cache.mkdir(parents=True, exist_ok=True)
@@ -104,16 +112,21 @@ def main(slug):
     fade = np.interp(np.arange(n), [0, 0.02 * SR, n - m["fade_out"] * SR, n - 1], [0, 1, 1, 0])
     music *= (np.interp(np.arange(n) / SR, np.arange(len(env)) / 200, env) * fade)[:, None].astype(np.float32)
 
+    target = p.get("loudness", TARGET)  # LUFS; per project
+    if "fx_duck_db" in p:  # effects also step back under the voice
+        g = smooth(np.where(gate < 1, db(p["fx_duck_db"]), 1).astype(np.float32), 0.05, 0.3)
+        fx *= np.interp(np.arange(n) / SR, np.arange(len(g)) / 200, g)[:, None].astype(np.float32)
+    sf.write(build / "fxmuzik.wav", fx + music, SR, subtype="FLOAT")
     sf.write(build / "raw.wav", voice + fx + music, SR, subtype="FLOAT")
-    gain = TARGET - loudness(build / "raw.wav")[0]
+    gain = target - loudness(build / "raw.wav")[0]
     for _ in range(5):  # limiter lowers loudness a little, so converge
         ffmpeg("-i", build / "raw.wav", "-af",
-               f"volume={gain:.2f}dB,aresample=192000,alimiter=limit={db(PEAK - 0.4):.4f}:attack=3:release=60:level=false,aresample={SR}",
+               f"volume={gain:.2f}dB,aresample=192000,alimiter=limit={db(p.get("peak", PEAK) - 0.4):.4f}:attack=3:release=60:level=false,aresample={SR}",
                "-c:a", "pcm_s24le", build / "mix.wav")
         lufs, tp = loudness(build / "mix.wav")
-        if abs(lufs - TARGET) < 0.2:
+        if abs(lufs - target) < 0.2:
             break
-        gain += TARGET - lufs
+        gain += target - lufs
 
     mono, hop = music.mean(1), SR // p["fps"]
     e = np.sqrt((mono[:n // hop * hop].reshape(-1, hop) ** 2).mean(1))
@@ -126,7 +139,7 @@ def main(slug):
     off = {round(c["t"], 2): round(min(abs(c["t"] - b) for b in beats) * 1000) for c in p["cues"]}
     print(f"rentak {60 / period:.1f} BPM, muzik bermula {start:.2f}s | suara {20 * np.log10(over):+.1f} dB atas muzik")
     print("jarak cue ke rentak (ms):", off)
-    print(f"mix: {lufs:.1f} LUFS, true peak {tp:.1f} dBFS")
+    print(f"mix: {lufs:.1f} LUFS (gain {gain:+.1f} dB), true peak {tp:.1f} dBFS")
 
 
 main(sys.argv[1])

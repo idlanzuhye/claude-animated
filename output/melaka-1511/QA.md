@@ -1,6 +1,6 @@
 # QA: Betul ke Melayu ni lemah?
 
-GAGAL, 90.6 MB
+GAGAL, 91.6 MB
 
 | | Semakan | Dapat | Perlu |
 |---|---|---|---|
@@ -12,8 +12,8 @@ GAGAL, 90.6 MB
 | LULUS | Audio | aac 48000 Hz | aac stereo |
 | LULUS | Boleh distrim (faststart) | moov di depan | moov di depan |
 | LULUS | Nyahkod penuh tanpa ralat | bersih | bersih |
-| LULUS | Kelantangan | -14.2 LUFS | -14 ±1 LUFS |
-| LULUS | True peak | -1.6 dBFS | ≤ -1 dBFS |
+| LULUS | Kelantangan | -10.2 LUFS | -10 ±1 LUFS |
+| LULUS | True peak | -2.0 dBFS | ≤ -1 dBFS |
 | LULUS | Bingkai hitam | 0 | 0 |
 | LULUS | Imej beku > 1s | 0 | 0 |
 | LULUS | Senyap > 0.7s | 0 | 0 |
@@ -21,4 +21,4 @@ GAGAL, 90.6 MB
 | **GAGAL** | Kelajuan baca | maks 23.5 aksara/s | ≤ 21 |
 | LULUS | Suara jelas dalam mix akhir | 92% | ≥ 80% padanan Whisper |
 
-Whisper mendengar: Betul ke melayuni lemah. 500 tahun dulu seorang portugis tulis. Siapa jadi tuan melakah tangannya di Leher Venice? Ennis, antara kota terkaya di Europa. Jadi kalau kita lemah, kenapa portugis belayar separuh dunia untuk rampas melakah? Bayangkan pelabuhan melakah masa itu. Pedagang arah, parsi, gujarat, jawa, jina. 84 bahasa dalam satu pelabuhan. Dan semua orang nak lalu selat melakah. Sebab tu, tahun 1511, el bekerh kita tang. Belasan kapal, lebih seribu askar. 25 julai, dia serang. Sultan mahmut sendiri turun atas gajah perang. Dan serangan pertama tu, gagal. Portugis berundur ke kapal. Tapi masalah melakukan bukan di laut saja. Masalahnya dah ada di dalam. Betahun sebelum tu, sultan termakkan fitna. Benda hari tunmu tahir, dia hukum bunuh. Menantu sultan sendiri, raja kampar berpihak pada portugis. Ada pedagang dalam kota yang bantu musuh. Bulan okus, portugis serang lagi. Kali ini melakuk jatuh. Sultan mahmut tinggalkan kotanya sendiri. Tapi cerita tak habis di situ. Sultan mahmut tak menyerah. Dari bintan, dia terus serang melakuk, bertahun-tahun. Sebab itu anaknya bangunkan johur. Jadi, melayu lemah. Bangsa yang lemah takkan bina melakuk. Tapi bangsa yang kuat memboleh jatuh, bila berpeja dari dalam. Yang aku cerita ini, baru permukaan. Kalau kau nak tahu kesah penuh, semua ada dalam buku ini. 315 kejatuhan empaiar melakuk. Tekan back kuning sekarang.
+Whisper mendengar: Betul ke melayuni lemah. 500 tahun dulu seorang portugis tulis. Siapa jadi tuan Melaka tangannya di Leher Venice? Ennis antara kota terkaya di Europa. Jadi kalau kita lemah kenapa portugis belayar separuh dunia untuk rampas melaka. Bayangkan belabuhan melaka masa itu. Pedagang arah, parsi, gujarat, jauh, jina. 84 bahasa dalam satu pelabuhan. Dan semua orang nak lalu selam Melaka. Sebab itu tahun 1115 albuah kekit datang. Belasan kapal lebih seribu asgar. 25 julai dia serang. Sutan mahamut sendiri turun atas gajah perang. Dan serangan pertama itu gagal. Portugis berundur ke kapal. Tapi masalah Melaka bukan dilawik saja. Masalahnya dah ada di dalam. Setahun sebelum itu sultan termakan fitna. Benda hari tunmu taher dihukum bunuh. Menantu sultan sendiri, Raja Kampar berpihak pada portugis. Ada pedagang dalam kota yang bantu musuh. Bulan ogos portugis serang lagi. Kali ini Melaka Jato. Sultan mahamut tinggalkan kotanya sendiri. Tapi cerita tak habis di situ. Sultan mahamut tak menyerah. Dari bintan, dia terus serang Melaka bertahun-tahun. Pastu anaknya bangun kan johur. Jadi, melayu lemah. Bangsa yang lemah takkan benar Melaka. Tapi Bangsa yang kuat bumbuli Jato bila berpecah dari dalam. Yang aku cerita ini, baru permukaan. Kalau kau nak tahu kesah penuh, semua ada dalam buku ini. 315 kejatuhan empaiar Melaka. Tekan back kuning sekarang.

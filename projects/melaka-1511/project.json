@@ -12,7 +12,8 @@
   "fail": {
    "folder": "projects/melaka-1511/vo",
    "note": "Shahrul, ElevenLabs eleven_v4, atempo 1.06, voice_id 3wAdeKitQJn7okqCfJjb"
-  }
+  },
+  "dense": true
  },
  "lines": [
   {
@@ -195,7 +196,7 @@
   "bpm": 80,
   "start_near": 0,
   "db": -7,
-  "duck_db": -7,
+  "duck_db": -12,
   "fade_out": 1.2,
   "credit": "Muzik asli projek (gong, gendang, saron, rebab; disintesis oleh muzik.py)",
   "license": "milik projek",
@@ -341,5 +342,8 @@
    "db": -4,
    "credit": "bunyi asli projek (api, laut, angin, besi; disintesis)"
   }
- ]
+ ],
+ "loudness": -10,
+ "fx_duck_db": -6,
+ "peak": -2
 }

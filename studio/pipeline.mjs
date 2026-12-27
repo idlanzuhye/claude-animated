@@ -70,7 +70,7 @@ async function render(draft) {
     onProgress: ({ renderedFrames: r }) => { if (r - last >= 90) { last = r; console.log(`  ${r}/${f.composition.durationInFrames} bingkai, ${Math.round((Date.now() - t0) / 1000)}s`); } },
   });
   const out = path.join(build, draft ? "draft.mp4" : "final.mp4");
-  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", silent, "-i", path.join(build, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-metadata", `title=${f.inputProps.project.title}`, out]);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", silent, "-i", path.join(build, "mix.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", "-metadata", `title=${f.inputProps.project.title}`, out]);
   console.log(`${draft ? "draf" : "render"} siap: ${out} (${(statSync(out).size / 1e6).toFixed(1)} MB, ${Math.round((Date.now() - t0) / 1000)}s)`);
 }
 

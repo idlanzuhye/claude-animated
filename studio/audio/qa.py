@@ -31,7 +31,7 @@ def main(slug):
     e = ffmpeg("-i", f, "-vf", "blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.0004:d=1", "-af", "ebur128=peak=true,silencedetect=n=-45dB:d=0.7", "-f", "null", "-")
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
     tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
-    add("Kelantangan", abs(lufs + 14) <= 1, f"{lufs} LUFS", "-14 ±1 LUFS")
+    add("Kelantangan", abs(lufs - p.get("loudness", -14)) <= 1, f"{lufs} LUFS", f"{p.get('loudness', -14)} ±1 LUFS")
     add("True peak", tp <= -1, f"{tp} dBFS", "≤ -1 dBFS")
     black, freeze = e.count("black_start"), re.findall(r"freeze_start: ([\d.]+)", e)
     quiet = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", e) if float(x) < want - 1.5]
