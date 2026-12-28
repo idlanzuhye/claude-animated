@@ -1,0 +1,135 @@
+{
+  "slug": "mellow-gula-nisan",
+  "title": "Mellow dan Gula Nisan",
+  "composition": "MellowGulaNisan",
+  "fps": 30,
+  "seconds": 49,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "elevenlabs",
+    "izin": "28 Dis 2026: 'ok guna Hadi dan Vyrantinie, 1 versi je' (301 kredit, suara sahaja)",
+    "elevenlabs": {
+      "voice_id": "J7ugyyiFOUHAEhlwZk7R",
+      "model": "eleven_v4"
+    }
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "at": 0.4,
+      "text": "Ini Mellow. Dah tiga hari badan dia gatal, kulit pun bersisik!",
+      "file": "projects/mellow-gula-nisan/audio/l1.wav"
+    },
+    {
+      "id": "l2",
+      "at": 5.31,
+      "text": "Mellow terus pergi hospital.",
+      "file": "projects/mellow-gula-nisan/audio/l2.wav"
+    },
+    {
+      "id": "l3",
+      "at": 7.61,
+      "text": "Awak tak sakit. Mungkin stres sahaja.",
+      "file": "projects/mellow-gula-nisan/audio/l3.wav"
+    },
+    {
+      "id": "l4",
+      "at": 10.7,
+      "text": "Stres? Mellow balik, mengadu dekat mak.",
+      "file": "projects/mellow-gula-nisan/audio/l4.wav"
+    },
+    {
+      "id": "l5",
+      "at": 14.26,
+      "text": "Mellow... sebenarnya mak ada rahsia. Tapi kita kena buat DNA test.",
+      "file": "projects/mellow-gula-nisan/audio/l5.wav"
+    },
+    {
+      "id": "l6",
+      "at": 21.01,
+      "text": "Esoknya, keputusan keluar. Rupa-rupanya, Mellow keturunan... cicak kucing!",
+      "file": "projects/mellow-gula-nisan/audio/l6.wav"
+    },
+    {
+      "id": "l7",
+      "at": 27.85,
+      "text": "Malam tu, bulan mengambang. Tiba-tiba... Mellow jadi separuh kucing, separuh serigala!",
+      "file": "projects/mellow-gula-nisan/audio/l7.wav"
+    },
+    {
+      "id": "l8",
+      "at": 35.01,
+      "text": "Mak! Apa dah jadi ni?!",
+      "file": "projects/mellow-gula-nisan/audio/l8.wav"
+    },
+    {
+      "id": "l9",
+      "at": 37.48,
+      "text": "Kamu kena pergi Pantai Timur, cari gula nisan. Itu sahaja cara nak hilangkan sumpahan!",
+      "file": "projects/mellow-gula-nisan/audio/l9.wav"
+    },
+    {
+      "id": "l10",
+      "at": 43.4,
+      "text": "Maka bermulalah pengembaraan Mellow, mencari gula nisan.",
+      "file": "projects/mellow-gula-nisan/audio/l10.wav"
+    }
+  ],
+  "music": {
+    "url": "https://assets.mixkit.co/music/1168/1168.mp3",
+    "credit": "\"Coffee or Tea\" oleh Michael Ramir C. (Mixkit #1168)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 103.4,
+    "start_near": 10.0,
+    "db": -14,
+    "duck_db": -9,
+    "fade_out": 2
+  },
+  "cues": [
+    {
+      "t": 4.96,
+      "sfx": "kit/whoosh.ogg",
+      "db": -13
+    },
+    {
+      "t": 20.76,
+      "sfx": "kit/whoosh.ogg",
+      "db": -13
+    },
+    {
+      "t": 26.65,
+      "sfx": "pop/fs-447910-plop.ogg",
+      "db": -9
+    },
+    {
+      "t": 32.24,
+      "sfx": "kit/riser.ogg",
+      "db": -13,
+      "align": "end"
+    },
+    {
+      "t": 32.24,
+      "sfx": "kit/impact.ogg",
+      "db": -9
+    },
+    {
+      "t": 38.76,
+      "sfx": "ding/kenney-interface-glass-001.ogg",
+      "db": -12
+    },
+    {
+      "t": 47.27,
+      "sfx": "kit/pop.ogg",
+      "db": -10
+    }
+  ],
+  "cover_at": 36.0,
+  "rocketbox": [
+    "Medical_Male_03",
+    "m_idle_neutral_01",
+    "m_gestic_talk_neutral_01",
+    "m_gestic_shrug_01"
+  ]
+}
