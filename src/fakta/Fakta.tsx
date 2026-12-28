@@ -2,14 +2,15 @@ import { useMemo } from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp, easeOut, lerp, pop, prog, useFont, type FilmProps, type Line } from "../lib/film";
 import { ITEMS, type Item } from "./items";
-import { C, col, H, isDark, MONT, Sheet, TearIn, W } from "./paper";
+import { C, col, H, isDark, MONT, setTema, Sheet, TearIn, W } from "./paper";
 
 type Row = { text: string; t: number; c?: string; max?: number };
 type Scene = {
   t0: number; t1: number; bg?: string; enter?: string; credit?: string; titleY?: number; capY?: number; title?: Row[]; items?: Item[];
   /** halftone photo behind everything */ latar?: { file: string; pos?: string; opacity?: number };
   /** full-colour photo on the top or bottom part, torn edge between */ panorama?: { file: string; y?: number; sisi?: "atas" | "bawah"; pos?: string };
-  /** coloured paper along the bottom */ kertas?: { c: string; y?: number } | null;
+  /** coloured paper along the bottom; rot tilts it into a diagonal split */ kertas?: { c: string; y?: number; rot?: number } | null;
+  /** title goes behind the items, so the subject overlaps it */ tajukBelakang?: boolean;
 };
 
 const ruler = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
@@ -94,7 +95,7 @@ const Halftone: React.FC<{ s: Scene; t: number }> = ({ s, t }) => {
   return (
     <AbsoluteFill style={{ opacity: l.opacity ?? (dark ? 0.75 : 0.3), transform: `scale(${1.05 + (t - s.t0) * 0.01})`, isolation: "isolate" }}>
       <Img src={staticFile(l.file)} style={{ position: "absolute", width: W, height: H, objectFit: "cover", objectPosition: l.pos ?? "50% 50%", filter: `grayscale(1) contrast(1.4) brightness(${dark ? 1.35 : 1.1})` }} />
-      <AbsoluteFill style={{ background: s.bg === "red" ? "#F0606A" : s.bg === "navy" ? "#5F7FB4" : bg, mixBlendMode: "multiply" }} />
+      <AbsoluteFill style={{ background: bg === "#0E1726" ? "#5F7FB4" : bg === "#E33844" ? "#F0606A" : dark ? `color-mix(in srgb, ${bg} 58%, #fff)` : bg, mixBlendMode: "multiply" }} />
       <AbsoluteFill style={{ background: `radial-gradient(circle, transparent 38%, ${bg} 80%) 0 0/10px 10px`, opacity: 0.85 }} />
       <AbsoluteFill style={{ background: `linear-gradient(${bg}E6, transparent 45%)` }} />
     </AbsoluteFill>
@@ -119,9 +120,10 @@ const View: React.FC<{ s: Scene; n: number; t: number; mark?: string }> = ({ s, 
       )}
       {pan && (top ? <Sheet color={bg} seed={n + 2} style={{ left: 0, top: py }} /> : <Sheet color={bg} seed={n + 2} style={{ left: 0, top: 0, transformOrigin: "0 0", transform: `translate(${W}px, ${py}px) rotate(180deg)` }} />)}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 45%" }}>{draw(true)}</AbsoluteFill>
-      {paper && <Sheet color={col(paper.c)} seed={n * 3 + 1} style={{ left: 0, top: (paper.y ?? 1690) + (1 - pop(t, s.t0 + 0.1, 1.2, 7)) * 120 }} />}
+      {s.tajukBelakang && <Title s={s} t={t} />}
+      {paper && <Sheet color={col(paper.c)} seed={n * 3 + 1} width={paper.rot ? W + 500 : W} style={{ left: paper.rot ? -250 : 0, transform: paper.rot ? `rotate(${paper.rot}deg)` : undefined, transformOrigin: "50% 0", top: (paper.y ?? 1690) + (1 - pop(t, s.t0 + 0.1, 1.2, 7)) * 120 }} />}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 45%" }}>{draw(false)}</AbsoluteFill>
-      <Title s={s} t={t} />
+      {!s.tajukBelakang && <Title s={s} t={t} />}
       {mark && <div style={{ position: "absolute", right: 60, top: 128, fontFamily: MONT, fontWeight: 700, fontSize: 26, lineHeight: 1, color: pan && top ? "#fff" : dark ? "#fff" : C.navy, opacity: 0.7, textShadow: pan && top ? "0 1px 6px rgba(0,0,0,.7)" : undefined }}>{mark}</div>}
       {s.credit && <div style={{ position: "absolute", left: 60, top: Math.max(1580, (s.capY ?? 0) + 175), maxWidth: 800, fontFamily: MONT, fontWeight: 600, fontSize: 21, lineHeight: 1.25, padding: "4px 8px", color: dark ? "#fff" : C.navy, background: dark ? "rgba(14,23,38,.55)" : "rgba(239,236,225,.82)" }}>{s.credit}</div>}
     </AbsoluteFill>
@@ -133,6 +135,7 @@ export const Fakta: React.FC<FilmProps> = ({ project, words, scenes }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps;
   const ready = useFont(MONT);
   const list = scenes as Scene[], mark = (project as { watermark?: string }).watermark;
+  setTema((project as { tema?: string }).tema);
   if (!ready || !list?.length) return null;
   const n = Math.max(0, list.findLastIndex((s) => t >= s.t0)), prev = t < list[n].t0 + 0.7 ? list[n - 1] : undefined;
   const line = words.findLast((l) => t >= l.start - 0.12);

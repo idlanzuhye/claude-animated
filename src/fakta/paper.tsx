@@ -4,6 +4,19 @@ import { easeInOut, prog, rnd } from "../lib/film";
 
 export const MONT = "'Montserrat Variable', sans-serif";
 export const C: Record<string, string> = { navy: "#0E1726", red: "#E33844", yellow: "#FCD40A", cream: "#EFECE1", white: "#FFFFFF", grey: "#7D8694", sky: "#C3CEDC", stone: "#D5D1C8" };
+/** The same four roles in other colours: navy = dark, red = strong, yellow = accent, cream = light. */
+export const TEMA: Record<string, Record<string, string>> = {
+  asal: { ...C },
+  rimba: { navy: "#0F2E26", red: "#C4472B", yellow: "#F5B92E", cream: "#F4ECDC", grey: "#7C8B82", sky: "#C5D6C8", stone: "#DDD3BF" },
+  neon: { navy: "#1E0F45", red: "#D81F72", yellow: "#C9F23B", cream: "#F1ECFA", grey: "#8A82A0", sky: "#CFC4EE", stone: "#DCD3EA" },
+  kobalt: { navy: "#0B1F66", red: "#E2461B", yellow: "#FFC83A", cream: "#EAF0F8", grey: "#7F8BA8", sky: "#BCD0F2", stone: "#D3DBE8" },
+  arang: { navy: "#161514", red: "#B3212B", yellow: "#F2C879", cream: "#EFE8DC", grey: "#85807A", sky: "#D3CEC6", stone: "#D9D0C2" },
+};
+/** Recolours the whole film; called before anything is drawn. */
+export const setTema = (name = "asal") => {
+  if (!TEMA[name]) throw new Error(`tema tidak dikenali: ${name}`);
+  Object.assign(C, TEMA[name]);
+};
 export const col = (c?: string, d = "navy") => C[c ?? d] ?? c ?? C[d];
 export const isDark = (bg?: string) => bg === "navy" || bg === "red";
 export const W = 1080, H = 1920;
