@@ -269,7 +269,7 @@ const Pilot: React.FC<S> = ({ u, t, d }) => {
         <Kapal position={[-3.6, 1.0, -3.0]} rotation={[0.1, 0.92, 0.1]} prop={0.6 + 0.05 * Math.sin(u * 20)} />
         <Asap t={u + 1.3} position={[-1.1, 1.5, -0.6]} color="#4a4a4c" size={0.85} life={1.5} up={2.6} n={22} alpha={0.6} />
         {[0, 0.45, 0.95, 1.6].map((o, i) => <Serpihan key={o} t={zap - o} colors={["#ffd34d", "#fff6c9", "#7fd0ff"]} n={26} size={0.05} speed={4} glow seed={i * 31} position={[-0.55, 1.15, -0.15]} />)}
-        {zap > 0 && rnd(Math.floor(u * 15)) > 0.55 && away < 0.3 && <pointLight position={[-0.5, 1.2, 0.3]} color="#9fd8ff" intensity={14} distance={6} />}
+        {zap > 0 && rnd(Math.floor(u * 15)) > 0.55 && away < 0.3 && <pointLight position={[-0.5, 1.2, 0.3]} color="#9fd8ff" intensity={3} distance={6} />}
         <Person data={d} avatar={WHO.pilot} t={u} position={[0.72, 0, 0.35]} rotation-y={-0.12 + 0.12 * Math.sin(u * 5.2) * (1 - look)} face={{ ...MARAH, AK_38_MouthPucker: 0.3 }}
           moves={[{ clip: "m_gestic_listen_deny_01", at: 0 }, { clip: "m_gestic_shrug_01", at: 2.0, loop: false }, { clip: "m_gestic_listen_deny_01", at: 3.6 }]}
           reach={u < 1.9 ? [{ limb: "R_arm", at: [-0.14 + 0.2 * Math.sin(u * 10.5), 1.36, 0.46], k: clamp(u / 0.25) * clamp((1.9 - u) / 0.25), pole: [-1, -0.6, 0] }] : []} />

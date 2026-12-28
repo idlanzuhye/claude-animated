@@ -82,7 +82,11 @@ export const Person: React.FC<{
     const actions = moves.map((m) => {
       const { clip, hip: from } = data.clips[m.clip];
       const own = clip.clone(); // its own copy: a clip has one action per mixer, and the hip height differs per person
-      for (const k of own.tracks) if (k.name === "Bip01.position") k.values = k.values.map((v) => (v * hip) / from);
+      for (const k of own.tracks) if (k.name === "Bip01.position") {
+        const v = k.values, n = v.length / 3, drift = [v[n * 3 - 3] - v[0], 0, v[n * 3 - 1] - v[2]];
+        const travels = m.loop !== false && Math.hypot(drift[0], drift[2]) > 0.3; // some walks and runs move forward and would jump back at the loop
+        k.values = v.map((x, i) => ((x - (travels ? (drift[i % 3] * k.times[Math.floor(i / 3)]) / k.times[n - 1] : 0)) * hip) / from);
+      }
       return mixer.clipAction(own).play();
     });
     const limbs = ["L", "R"].flatMap((s) => ["UpperArm", "Forearm", "Thigh", "Calf"].map((n) => scene.getObjectByName(`Bip01_${s}_${n}`)!));
