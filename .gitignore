@@ -9,3 +9,4 @@ __pycache__/
 .claude/skills/motion-video-director/
 .claude/skills/ghost-editor/
 .claude/settings.local.json
+editor/projek/*/*.mp4

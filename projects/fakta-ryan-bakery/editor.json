@@ -1,0 +1,59 @@
+{
+ "nama": "Ryan Bakery (visual asal)",
+ "sembunyiKapsyen": true,
+ "tanpaWatermark": true,
+ "adegan": [
+  {
+   "file": "build/editor-ryan/01-hook.mp4",
+   "dur": 3.8333333333333335
+  },
+  {
+   "file": "build/editor-ryan/02-nama.mp4",
+   "dur": 2.2333333333333334
+  },
+  {
+   "file": "build/editor-ryan/03-kargo.mp4",
+   "dur": 2.8333333333333335
+  },
+  {
+   "file": "build/editor-ryan/04-pandemik.mp4",
+   "dur": 2.9
+  },
+  {
+   "file": "build/editor-ryan/05-kampung.mp4",
+   "dur": 3.5
+  },
+  {
+   "file": "build/editor-ryan/06-bedak.mp4",
+   "dur": 4.766666666666667
+  },
+  {
+   "file": "build/editor-ryan/07-idea.mp4",
+   "dur": 3.033333333333333
+  },
+  {
+   "file": "build/editor-ryan/08-gol.mp4",
+   "dur": 3.3666666666666667
+  },
+  {
+   "file": "build/editor-ryan/09-tiktok.mp4",
+   "dur": 2.7333333333333334
+  },
+  {
+   "file": "build/editor-ryan/10-smart-woo.mp4",
+   "dur": 1.1
+  },
+  {
+   "file": "build/editor-ryan/11-anugerah.mp4",
+   "dur": 3.7
+  },
+  {
+   "file": "build/editor-ryan/12-pengikut.mp4",
+   "dur": 3.0
+  },
+  {
+   "file": "build/editor-ryan/13-soalan.mp4",
+   "dur": 4.0
+  }
+ ]
+}

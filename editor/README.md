@@ -18,4 +18,4 @@ Had diketahui: perlu iOS 16.4+; projek disimpan dalam pelayar sahaja; audio seti
 Ujian memerlukan pelayan statik; `window.eyzii` mendedahkan keadaan untuk ujian Playwright.
 
 ## Hantar video ke dalam app
-`node editor/bungkus.mjs <slug>` membungkus `projects/<slug>` (suara, kapsyen, watermark dan `editor.adegan`) ke `editor/projek/<slug>`. Kemudian terbitkan semula artifact dengan fail baharu; ia muncul di bawah Projek → Daripada Claude. Setiap bungkusan menaikkan versi supaya suntingan pengguna tidak ditimpa.
+`node editor/bungkus.mjs <slug>` membungkus `projects/<slug>` (suara, kapsyen, watermark dan adegan dalam `editor.json`) ke `editor/projek/<slug>`. Kemudian terbitkan semula artifact dengan fail baharu; ia muncul di bawah Projek → Daripada Claude. Setiap bungkusan menaikkan versi supaya suntingan pengguna tidak ditimpa.
