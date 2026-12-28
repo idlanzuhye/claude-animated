@@ -17,7 +17,7 @@ export const lib = new Map(); // id -> {meta, blob, vt, at, img, audio, peaks, t
 const loading = new Map();
 export function useMedia(meta, blob) {
   if (lib.has(meta.id)) return Promise.resolve(lib.get(meta.id));
-  if (!loading.has(meta.id)) loading.set(meta.id, (async () => { try { blob ||= await store.get('media', meta.id); if (!blob) return null; const m = await openBlob(blob, meta); lib.set(meta.id, m); return m; } finally { loading.delete(meta.id); } })());
+  if (!loading.has(meta.id)) loading.set(meta.id, (async () => { try { blob ||= await store.get('media', meta.id).catch(() => null); if (!blob && meta.src) { const r = await fetch(meta.src); if (!r.ok) throw Error('Media tidak dapat dimuat turun.'); blob = await r.blob(); store.put('media', meta.id, blob).catch(() => { }); } if (!blob) return null; const m = await openBlob(blob, meta); lib.set(meta.id, m); return m; } finally { loading.delete(meta.id); } })());
   return loading.get(meta.id);
 }
 async function openBlob(blob, meta) {
