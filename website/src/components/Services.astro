@@ -1,0 +1,37 @@
+---
+import promo from '../assets/promo.jpg';
+import product from '../assets/product.jpg';
+import story from '../assets/story.jpg';
+import social from '../assets/social.jpg';
+import { useT, type Lang } from '../i18n';
+import Shot from './ui/Shot.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const services = [
+  { id: 'promo', src: promo },
+  { id: 'product', src: product },
+  { id: 'story', src: story },
+  { id: 'social', src: social },
+] as const;
+---
+<section id="services" class="section-y bg-white">
+  <div class="wrap">
+    <h2 class="title max-w-[15ch] text-deep" data-reveal data-i18n="services.title">{t('services.title')}</h2>
+    <div class="frames mt-10 md:mt-16" data-frames>
+      {services.map((s, i) => (
+        <article class:list={['frame', { 'is-open': i === 0 }]} data-frame>
+          <Shot lang={lang} alt={`service.${s.id}.alt`} src={s.src} widths={[480, 800, 1280]} sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 45rem" />
+          <div class="frame-body">
+            <h3 class="text-[1.75rem] leading-[1.08] font-bold tracking-[-0.035em]">
+              <button type="button" class="text-left after:absolute after:inset-0 enabled:cursor-pointer" data-frame-button aria-expanded={i === 0 ? 'true' : 'false'}>
+                <span data-i18n={`service.${s.id}`}>{t(`service.${s.id}`)}</span>
+              </button>
+            </h3>
+            <p class="frame-text mt-3 text-white/90" data-i18n={`service.${s.id}.text`}>{t(`service.${s.id}.text`)}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

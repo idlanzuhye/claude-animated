@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import { packages, site } from '../config/site';
+import { useT, type Lang } from '../i18n';
+import { publicOrigin } from '../lib/seo';
+import { whatsappUrl } from '../lib/links';
+
+interface Props { lang: Lang; title?: string; noindex?: boolean }
+const { lang, title, noindex = false } = Astro.props;
+const t = useT(lang);
+const pageTitle = title ?? t('meta.title');
+const path = lang === 'ms' ? '/ms/' : '/';
+const canonical = Astro.site ? new URL(path, Astro.site).href : null;
+const image = publicOrigin ? new URL('/og.jpg', publicOrigin).href : '/og.jpg';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description: t('meta.description'),
+  ...(canonical && { url: canonical, image }),
+  telephone: `+${site.whatsapp}`,
+  areaServed: ['Klang Valley', 'Peninsular Malaysia'],
+  sameAs: site.social.flatMap((s) => (s.url ? [s.url] : [])),
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', url: whatsappUrl, availableLanguage: ['English', 'Malay'] },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Packages',
+    itemListElement: Object.values(packages).map((p) => ({
+      '@type': 'Offer', price: p.price, priceCurrency: 'MYR',
+      itemOffered: { '@type': 'Service', name: p.name, description: t(`${p.id}.for`) },
+    })),
+  },
+};
+const { provider, id } = site.analytics;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={t('meta.description')} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#071B35" />
+    {canonical && !noindex && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={new URL('/', Astro.site).href} />
+        <link rel="alternate" hreflang="ms" href={new URL('/ms/', Astro.site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+        <meta property="og:url" content={canonical} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={t('meta.description')} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t('hero.alt')} />
+    <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={manrope} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    {import.meta.env.PROD && provider === 'plausible' && id && <script is:inline defer data-domain={id} src="https://plausible.io/js/script.tagged-events.js"></script>}
+    {import.meta.env.PROD && provider === 'ga4' && id && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+        <script is:inline define:vars={{ id }}>window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', id);</script>
+      </>
+    )}
+  </head>
+  <body>
+    <a href="#main" class="sr-only z-[60] rounded-full bg-white px-5 py-3 font-semibold text-deep focus:not-sr-only focus:fixed focus:top-3 focus:left-3" data-i18n="a11y.skip">{t('a11y.skip')}</a>
+    <slot />
+  </body>
+</html>

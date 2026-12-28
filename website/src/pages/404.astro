@@ -1,0 +1,17 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import { useT } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const en = useT('en');
+const ms = useT('ms');
+---
+<BaseLayout lang="en" title={`${en('404.title')} | EYzii Film Production`} noindex>
+  <main id="main" class="grid min-h-svh place-content-center bg-deep text-white">
+    <div class="wrap">
+      <h1 class="title">{en('404.title')}</h1>
+      <p class="mt-5 text-xl text-white/85">{en('404.text')}</p>
+      <p class="text-xl text-white/85" lang="ms">{ms('404.text')}</p>
+      <a href="/" class="btn btn-white mt-8"><ArrowLeft size={18} aria-hidden="true" />{en('404.cta')}</a>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import { site } from '../../config/site';
+interface Props { linkClass?: string }
+---
+<ul>
+  {site.social.map((s) => (
+    <li>
+      {s.url ? (
+        <a class:list={['inline-flex min-h-11 items-center gap-2 underline decoration-1 underline-offset-4 hover:decoration-2', Astro.props.linkClass]} href={s.url} target="_blank" rel="noopener noreferrer"><b class="font-semibold">{s.network}</b> {s.handle}</a>
+      ) : (
+        <span class="inline-flex min-h-11 items-center gap-2"><b class="font-semibold">{s.network}</b> {s.handle}</span>
+      )}
+    </li>
+  ))}
+</ul>

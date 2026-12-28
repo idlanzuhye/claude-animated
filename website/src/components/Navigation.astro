@@ -1,0 +1,42 @@
+---
+import { sections } from '../config/navigation';
+import { useT, type Lang } from '../i18n';
+import LanguageSwitcher from './ui/LanguageSwitcher.astro';
+import WhatsAppLink from './ui/WhatsAppLink.astro';
+import Wordmark from './ui/Wordmark.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<header class="site-header fixed inset-x-0 top-0 z-50" data-header>
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="#home" aria-label={t('a11y.home')} data-i18n-aria="a11y.home" class="flex min-h-11 items-center"><Wordmark /></a>
+
+    <nav class="hidden items-center gap-5 text-[.9375rem] font-medium xl:flex" aria-label={t('a11y.nav')} data-i18n-aria="a11y.nav">
+      {sections.map((s) => <a class="nav-link" href={`#${s.id}`} data-nav={s.id} data-i18n={s.label}>{t(s.label)}</a>)}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <LanguageSwitcher lang={lang} />
+      <WhatsAppLink lang={lang} k="cta.talk" place="header" class="header-cta !hidden !min-h-11 !px-5 !py-2 text-[.9375rem] sm:!inline-flex" />
+      <button
+        type="button" class="relative -mr-2 grid size-11 place-items-center xl:hidden" data-menu-button
+        aria-expanded="false" aria-controls="mobile-menu" aria-label={t('a11y.menuOpen')} data-i18n-aria="a11y.menuOpen"
+      >
+        <span class="absolute h-0.5 w-6 -translate-y-1 bg-current transition-transform duration-300 in-aria-expanded:translate-y-0 in-aria-expanded:rotate-45"></span>
+        <span class="absolute h-0.5 w-6 translate-y-1 bg-current transition-transform duration-300 in-aria-expanded:translate-y-0 in-aria-expanded:-rotate-45"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-menu" class="fixed inset-0 z-40 overflow-y-auto bg-deep text-white" hidden data-menu>
+  <div class="wrap flex min-h-full flex-col justify-between gap-8 pt-20 pb-8">
+    <nav class="flex flex-col" aria-label={t('a11y.nav')} data-i18n-aria="a11y.nav">
+      {sections.map((s) => (
+        <a class="display border-b border-white/15 py-3 text-[clamp(1.6rem,5vh,2.4rem)] leading-tight" href={`#${s.id}`} data-menu-link data-i18n={s.label}>{t(s.label)}</a>
+      ))}
+    </nav>
+    <WhatsAppLink lang={lang} k="cta.whatsapp" place="menu" class="btn-white w-full" />
+  </div>
+</div>

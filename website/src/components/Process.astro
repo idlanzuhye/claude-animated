@@ -1,0 +1,31 @@
+---
+import { useT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const steps = [1, 2, 3, 4, 5] as const;
+---
+<section id="process" class="section-y bg-white">
+  <div class="wrap">
+    <h2 class="title max-w-[16ch] text-deep" data-reveal data-i18n="process.title">{t('process.title')}</h2>
+    <div class="relative mt-12 md:mt-20" data-timeline>
+      <div class="ruler hidden lg:block" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-0 left-0 z-10 hidden h-[10.5rem] w-0.5 bg-deep lg:block" data-playhead aria-hidden="true">
+        <span class="absolute -top-1 left-1/2 h-4 w-3.5 -translate-x-1/2 rounded-b-full bg-deep"></span>
+      </div>
+      <ol class="grid gap-3 lg:grid-cols-5 lg:gap-1.5 lg:pt-3">
+        {steps.map((s) => (
+          <li class="grid grid-cols-[4.5rem_1fr] gap-5 lg:block">
+            <div class="clip lg:h-32" data-clip>
+              <span class="display block p-4 text-[1.75rem] text-white lg:text-[2.5rem]" aria-hidden="true">0{s}</span>
+            </div>
+            <div class="pb-8 lg:pt-6 lg:pr-5">
+              <h3 class="text-2xl font-extrabold tracking-[-0.035em] text-deep lg:text-[1.75rem]" data-i18n={`process.${s}`}>{t(`process.${s}`)}</h3>
+              <p class="mt-2 max-w-[24rem] text-slate" data-i18n={`process.${s}.text`}>{t(`process.${s}.text`)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

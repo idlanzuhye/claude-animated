@@ -1,0 +1,29 @@
+---
+/** Every WhatsApp button on the site. Opens the chat in a new tab and reports the click. */
+import { ArrowUpRight } from '@lucide/astro';
+import type { PackageId } from '../../config/site';
+import { packageUrl, whatsappUrl } from '../../lib/links';
+import { useT, type Key, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  k: Key;
+  /** Where the button sits, for analytics. */
+  place: string;
+  package?: PackageId;
+  event?: 'whatsapp_click' | 'package_click' | 'booking_enquiry';
+  class?: string;
+}
+const { lang, k, place, package: pack, event = pack ? 'package_click' : 'whatsapp_click', class: cls } = Astro.props;
+const t = useT(lang);
+---
+<a
+  href={pack ? packageUrl(pack) : whatsappUrl}
+  target="_blank" rel="noopener noreferrer"
+  class:list={['btn', cls]}
+  data-track={event} data-track-place={place} data-track-package={pack}
+>
+  <span data-i18n={k}>{t(k)}</span>
+  <ArrowUpRight size={18} aria-hidden="true" />
+  <span class="sr-only" data-i18n="a11y.newTab">{t('a11y.newTab')}</span>
+</a>

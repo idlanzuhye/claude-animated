@@ -1,0 +1,23 @@
+---
+import set from '../assets/about.jpg';
+import { useT, type Lang } from '../i18n';
+import Shot from './ui/Shot.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<section id="about" class="bg-white pt-[clamp(5rem,11vw,10rem)]">
+  <div class="wrap">
+    <h2 class="display text-[clamp(2.4rem,7.6vw,7.5rem)] text-deep" data-lines>
+      <span class="line"><span data-i18n="about.l1">{t('about.l1')}</span></span>
+      <span class="line text-ocean"><span data-i18n="about.l2">{t('about.l2')}</span></span>
+    </h2>
+    <div class="mt-10 grid gap-6 md:mt-16 md:grid-cols-12">
+      <p class="text-2xl leading-snug font-semibold tracking-[-0.025em] text-deep md:col-span-5 md:text-[2rem]" data-reveal data-i18n="about.p1">{t('about.p1')}</p>
+      <p class="max-w-[38rem] text-lg text-slate md:col-span-6 md:col-start-7 md:text-xl md:leading-relaxed" data-reveal data-i18n="about.p2">{t('about.p2')}</p>
+    </div>
+  </div>
+  <div class="mt-14 overflow-hidden md:mt-24" data-open-frame>
+    <Shot lang={lang} alt="about.alt" src={set} widths={[780, 1200, 1800, 2400]} sizes="(max-width: 639px) 160vw, 100vw" imgClass="aspect-[4/5] w-full object-cover sm:aspect-video" />
+  </div>
+</section>

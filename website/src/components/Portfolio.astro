@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight } from '@lucide/astro';
+import cinema from '../assets/cinema.jpg';
+import cinemaMobile from '../assets/cinema-mobile.jpg';
+import { projects } from '../config/portfolio';
+import { useT, type Lang } from '../i18n';
+import Shot from './ui/Shot.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<section id="portfolio" class="bg-[#02070f] text-white">
+  {projects.length === 0 ? (
+    <div class="cinema">
+      <Shot lang={lang} alt="portfolio.alt" src={cinema} mobile={cinemaMobile} />
+      <div class="on-screen" data-screen>
+        <h2 class="display" data-i18n="portfolio.title">{t('portfolio.title')}</h2>
+        <p data-i18n="portfolio.text">{t('portfolio.text')}</p>
+      </div>
+    </div>
+  ) : (
+    <div class="wrap section-y">
+      <h2 class="title" data-reveal data-i18n="portfolio.listTitle">{t('portfolio.listTitle')}</h2>
+      <ul class="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2">
+        {projects.map((p, i) => (
+          <li class:list={[{ 'md:col-span-2': i % 3 === 0 }]}>
+            <article class="group relative">
+              <div class="overflow-hidden rounded-2xl">
+                <Image src={p.cover} alt={p.alt[lang]} data-alt-en={p.alt.en} data-alt-ms={p.alt.ms} widths={[640, 1200, 1800]} sizes={i % 3 === 0 ? '100vw' : '(max-width: 767px) 100vw, 50vw'} class="aspect-video w-full object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
+              </div>
+              <h3 class="mt-4 text-2xl font-bold tracking-[-0.03em]" data-en={p.title.en} data-ms={p.title.ms}>{p.title[lang]}</h3>
+              <p class="text-white/75" data-i18n={p.service}>{t(p.service)}</p>
+              {p.url && (
+                <a class="mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-sky after:absolute after:inset-0" href={p.url} target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="portfolio.watch">{t('portfolio.watch')}</span><ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+<style>
+  /* Matches the position of the blank screen inside the picture. */
+  .on-screen { left: 22%; right: 22%; top: 16%; height: 52%; gap: 2.4cqw; }
+  .on-screen h2 { font-size: 6cqw; text-wrap: balance; }
+  .on-screen p { font-size: max(.8125rem, 1.35cqw); line-height: 1.45; font-weight: 500; max-width: 34em; justify-self: center; }
+  @media (max-width: 639px) {
+    .on-screen { left: 14%; right: 14%; top: 17%; height: 45%; gap: 4cqw; }
+    .on-screen h2 { font-size: 10.6cqw; }
+    .on-screen p { font-size: max(.9375rem, 4cqw); }
+  }
+</style>

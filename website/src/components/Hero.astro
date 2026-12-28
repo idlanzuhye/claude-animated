@@ -1,0 +1,48 @@
+---
+import { ArrowDown, Pause, Play } from '@lucide/astro';
+import still from '../assets/hero.jpg';
+import stillMobile from '../assets/hero-mobile.jpg';
+import { site } from '../config/site';
+import { useT, type Lang } from '../i18n';
+import Shot from './ui/Shot.astro';
+import WhatsAppLink from './ui/WhatsAppLink.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const video = site.hero.video;
+---
+<section id="home" class="relative isolate flex h-svh min-h-[38rem] flex-col justify-end overflow-hidden bg-deep text-white">
+  <div class="absolute inset-0 -z-10" data-hero-media>
+    <Shot lang={lang} alt="hero.alt" src={still} mobile={stillMobile} eager widths={[960, 1440, 1920]} imgClass="hero-still absolute inset-0 size-full object-cover object-[70%_50%] max-sm:object-top sm:origin-left sm:scale-[1.12]" />
+    {video && (
+      <video
+        class="hero-video absolute inset-0 size-full object-cover object-[70%_50%] max-sm:object-top sm:origin-left sm:scale-[1.12]"
+        muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture
+        data-hero-video data-desktop={JSON.stringify(video.desktop)} data-mobile={JSON.stringify(video.mobile)}
+      ></video>
+    )}
+    <div class="hero-shade absolute inset-0"></div>
+  </div>
+
+  <div class="wrap pb-8 md:pb-12">
+    <h1 class="display text-[clamp(2rem,10.8vw,4.5rem)] md:text-[clamp(3.75rem,min(6.9vw,13.5vh),8.25rem)]">
+      {(['hero.l1', 'hero.l2', 'hero.l3'] as const).map((k, i) => (
+        <span class="line hero-line" style={`--i:${i}`}><span data-i18n={k}>{t(k)}</span></span>
+      ))}
+    </h1>
+    <div class="hero-fade mt-6 flex flex-col gap-6 md:mt-8 lg:flex-row lg:items-end lg:justify-between">
+      <p class="max-w-[34rem] text-[1.0625rem] leading-relaxed text-white/90 md:text-xl" data-i18n="hero.text">{t('hero.text')}</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#packages" class="btn btn-white" data-track="explore_packages">
+          <span data-i18n="cta.packages">{t('cta.packages')}</span><ArrowDown size={18} aria-hidden="true" />
+        </a>
+        <WhatsAppLink lang={lang} k="cta.talk" place="hero" class="btn-ghost" />
+        {video && (
+          <button type="button" class="group grid size-12 place-items-center rounded-full text-white/80 hover:text-white" hidden data-hero-toggle aria-label={t('a11y.pause')} data-i18n-aria="a11y.pause">
+            <Pause size={20} class="group-data-paused:hidden" aria-hidden="true" /><Play size={20} class="hidden group-data-paused:block" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

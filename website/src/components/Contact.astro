@@ -1,0 +1,32 @@
+---
+import { whatsappDisplay, whatsappUrl } from '../lib/links';
+import { useT, type Lang } from '../i18n';
+import SocialList from './ui/SocialList.astro';
+import WhatsAppLink from './ui/WhatsAppLink.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<section id="contact" class="section-y bg-sky text-deep">
+  <div class="wrap">
+    <h2 class="display max-w-[13ch] text-[clamp(2.75rem,8.4vw,8.5rem)]" data-reveal data-i18n="contact.title">{t('contact.title')}</h2>
+    <div class="mt-10 flex flex-col items-start gap-8 md:mt-14 lg:flex-row lg:items-end lg:justify-between">
+      <p class="max-w-[34rem] text-xl leading-relaxed md:text-2xl md:leading-snug" data-i18n="contact.text">{t('contact.text')}</p>
+      <WhatsAppLink lang={lang} k="cta.whatsapp" place="contact" class="btn-deep !min-h-16 !px-9 text-xl" />
+    </div>
+    <div class="mt-14 grid gap-8 border-t border-deep/35 pt-8 md:mt-20 md:grid-cols-3">
+      <div>
+        <h3 class="font-bold" data-i18n="contact.whatsapp">{t('contact.whatsapp')}</h3>
+        <a class="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" data-track-place="contact_number">{whatsappDisplay}</a>
+      </div>
+      <div>
+        <h3 class="font-bold" data-i18n="contact.follow">{t('contact.follow')}</h3>
+        <SocialList />
+      </div>
+      <div>
+        <h3 class="font-bold" data-i18n="contact.area">{t('contact.area')}</h3>
+        <p class="mt-2 max-w-[22rem]" data-i18n="contact.areaText">{t('contact.areaText')}</p>
+      </div>
+    </div>
+  </div>
+</section>

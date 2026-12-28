@@ -1,0 +1,20 @@
+---
+/** Real links to / and /ms/, upgraded by script to swap the text without a reload. */
+import type { Lang } from '../../i18n';
+import { useT } from '../../i18n';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls } = Astro.props;
+const options = [
+  { code: 'en', label: 'EN', name: 'English', href: '/' },
+  { code: 'ms', label: 'BM', name: 'Bahasa Melayu', href: '/ms/' },
+] as const;
+---
+<div role="group" aria-label={useT(lang)('a11y.language')} data-i18n-aria="a11y.language" class:list={['flex items-center text-sm font-semibold', cls]}>
+  {options.map((o) => (
+    <a
+      href={o.href} hreflang={o.code} lang={o.code} data-lang={o.code}
+      aria-label={`${o.label}, ${o.name}`} aria-current={o.code === lang ? 'true' : undefined}
+      class="grid h-11 min-w-10 place-items-center opacity-65 transition-opacity hover:opacity-100 aria-[current]:opacity-100 aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-[6px]"
+    >{o.label}</a>
+  ))}
+</div>

@@ -1,0 +1,39 @@
+---
+/** Responsive AVIF/WebP picture with an optional portrait version for phones. */
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { useT, type Key, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+  alt: Key;
+  src: ImageMetadata;
+  mobile?: ImageMetadata;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  class?: string;
+  imgClass?: string;
+}
+const { lang, alt, src, mobile, sizes = '100vw', widths = [640, 960, 1440, 2000], eager = false, class: cls, imgClass } = Astro.props;
+
+const sets = async (image: ImageMetadata, w: number[]) =>
+  Promise.all(
+    (['avif', 'webp'] as const).map(async (format) => {
+      const usable = [...new Set(w.map((x) => Math.min(x, image.width)))];
+      return { format, srcset: (await getImage({ src: image, format, widths: usable, quality: format === 'avif' ? 62 : 80 })).srcSet.attribute };
+    }),
+  );
+const land = await sets(src, widths);
+const port = mobile ? await sets(mobile, [480, 780, 1080]) : [];
+const fallback = await getImage({ src, format: 'jpg', width: Math.min(1440, src.width), quality: 80 });
+---
+<picture class={cls}>
+  {port.map((s) => <source media="(max-width: 639px)" type={`image/${s.format}`} srcset={s.srcset} sizes="100vw" width={mobile!.width} height={mobile!.height} />)}
+  {land.map((s) => <source type={`image/${s.format}`} srcset={s.srcset} sizes={sizes} />)}
+  <img
+    src={fallback.src} width={src.width} height={src.height}
+    alt={useT(lang)(alt)} data-i18n-alt={alt} class={imgClass}
+    loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'auto'}
+  />
+</picture>
