@@ -1,0 +1,52 @@
+{
+ "tun95": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Mahathir_Mohamad_at_the_Prime_Minister%27s_Office_on_17_March_1995.jpg",
+  "title": "Mahathir Mohamad at the Prime Minister's Office on 17 March 1995",
+  "by": "XTLOH",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mahathir_Mohamad_at_the_Prime_Minister%27s_Office_on_17_March_1995.jpg",
+  "source": "Wikimedia Commons",
+  "cut": false,
+  "file": "tun95.jpg"
+ },
+ "aerial": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Putrajaya_aerial_view.jpg",
+  "title": "Putrajaya aerial view",
+  "by": "Marufish",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Putrajaya_aerial_view.jpg",
+  "source": "Wikimedia Commons",
+  "cut": false,
+  "file": "aerial.jpg"
+ },
+ "sky": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Perdana_Putra_from_the_Sky.jpg",
+  "title": "Perdana Putra from the Sky",
+  "by": "Ishan @seefromthesky",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Perdana_Putra_from_the_Sky.jpg",
+  "source": "Wikimedia Commons",
+  "cut": false,
+  "file": "sky.jpg"
+ },
+ "masjid": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Masjid_Putra%2C_Putrajaya%2C_Malaysia.jpg",
+  "title": "Masjid Putra, Putrajaya, Malaysia",
+  "by": "Santaria Fi",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Masjid_Putra%2C_Putrajaya%2C_Malaysia.jpg",
+  "source": "Wikimedia Commons",
+  "cut": false,
+  "file": "masjid.jpg"
+ },
+ "malam": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Putrajaya_Night_Mosque_PM_Office.JPG",
+  "title": "Putrajaya Night Mosque PM Office",
+  "by": "Mukherjeesaikat",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Putrajaya_Night_Mosque_PM_Office.JPG",
+  "source": "Wikimedia Commons",
+  "cut": false,
+  "file": "malam.jpg"
+ }
+}

@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { DemoEyzii } from "./demo-eyzii/DemoEyzii";
+import { Putrajaya } from "./fakta-putrajaya/Putrajaya";
 import { Fakta } from "./fakta/Fakta";
 import type { FilmProps } from "./lib/film";
 
@@ -13,6 +14,7 @@ const empty: FilmProps = {
 const FILMS: Record<string, React.FC<FilmProps>> = {
   DemoEyzii,
   Fakta,
+  Putrajaya,
 };
 
 export const Root: React.FC = () => (

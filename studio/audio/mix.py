@@ -44,6 +44,33 @@ def beat_grid(y, bpm):
     return float(period), float(phase)
 
 
+def shape(a, c):
+    """Optional cue fields: rate (0.5 = half speed, an octave lower), hp/lp (Hz), dur (loop to this many seconds), cut, fade."""
+    if c.get("rate", 1) != 1:
+        x = np.arange(0, len(a) - 1, c["rate"])
+        a = np.stack([np.interp(x, np.arange(len(a)), a[:, k]) for k in (0, 1)], 1).astype(np.float32)
+    from scipy.signal import butter, sosfilt
+    for key, kind in (("hp", "high"), ("lp", "low")):
+        if key in c:
+            a = sosfilt(butter(2, c[key], kind, fs=SR, output="sos"), a, axis=0).astype(np.float32)
+    if "dur" in c:  # overlap copies by half, sine-squared windows: an even bed
+        n, h = round(c["dur"] * SR), len(a) // 2
+        w = np.sin(np.linspace(0, np.pi, 2 * h, endpoint=False))[:, None] ** 2
+        out = np.zeros((n + 4 * h, 2), np.float32)
+        for i in range(0, n + 2 * h, h):
+            out[i:i + 2 * h] += a[:2 * h] * w
+        a = out[h:h + n]
+    if "cut" in c:
+        a = a[:round(c["cut"] * SR)].copy()
+    if "fade" in c:
+        k = min(len(a), round(c["fade"] * SR))
+        a = a.copy()
+        a[-k:] *= np.linspace(1, 0, k)[:, None]
+        if "dur" in c:
+            a[:k] *= np.linspace(0, 1, k)[:, None]
+    return a
+
+
 def loudness(path):
     e = ffmpeg("-i", path, "-af", "ebur128=peak=true", "-f", "null", "-")
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
@@ -88,7 +115,7 @@ def main(slug):
         e = known.get(c["sfx"])
         if not e or "CC0" not in e.get("license", ""):
             sys.exit(f"SFX tanpa lesen CC0 yang direkodkan: {c['sfx']}")
-        a = load(SFX / c["sfx"]) 
+        a = shape(load(SFX / c["sfx"]), c)
         a = a / max(1e-6, np.abs(a).max()) * db(c.get("db", -6))
         c["t"] = c["beat"] * period if "beat" in c else c["t"]  # beat numbers follow the music
         put(fx, a, c["t"] - (len(a) / SR if c.get("align") == "end" else 0))
@@ -102,6 +129,16 @@ def main(slug):
     fade = np.interp(np.arange(n), [0, 0.02 * SR, n - m["fade_out"] * SR, n - 1], [0, 1, 1, 0])
     music *= (np.interp(np.arange(n) / SR, np.arange(len(env)) / 200, env) * fade)[:, None].astype(np.float32)
 
+    if "sfx_duck_db" in p:  # effects step back while someone speaks
+        g = np.where(gate < 1, db(p["sfx_duck_db"]), 1.0)
+        fx *= np.interp(np.arange(n) / SR, np.arange(len(g)) / 200, smooth(g, 0.04, 0.25))[:, None].astype(np.float32)
+        talk = np.interp(np.arange(n) / SR, np.arange(len(gate)) / 200, gate) < 0.99
+        r = lambda x: 20 * np.log10(max(1e-6, float(np.sqrt((x ** 2).mean()))))
+        print(f"semasa bercakap: suara {r(voice[talk]) - r(fx[talk]):+.1f} dB atas SFX")
+        for l in vo["lines"]:
+            i, j = round(l["start"] * SR), round(l["end"] * SR)
+            print(f"  {l['id']}: {r(voice[i:j]) - r(fx[i:j]):+.1f} dB", end="")
+        print()
     sf.write(build / "raw.wav", voice + fx + music, SR, subtype="FLOAT")
     gain = TARGET - loudness(build / "raw.wav")[0]
     for _ in range(5):  # limiter lowers loudness a little, so converge
