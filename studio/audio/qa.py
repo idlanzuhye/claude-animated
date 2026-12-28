@@ -28,7 +28,8 @@ def main(slug):
     err = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-f", "null", "-"], capture_output=True, text=True).stderr
     add("Nyahkod penuh tanpa ralat", not err, "bersih" if not err else err[:120], "bersih")
 
-    e = ffmpeg("-i", f, "-vf", "blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.0004:d=1", "-af", "ebur128=peak=true,silencedetect=n=-45dB:d=0.7", "-f", "null", "-")
+    hush = p.get("qa", {}).get("jeda_maks", 0.7)  # a speech may pause longer on purpose
+    e = ffmpeg("-i", f, "-vf", "blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.0004:d=1", "-af", f"ebur128=peak=true,silencedetect=n=-45dB:d={hush}", "-f", "null", "-")
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
     tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
     add("Kelantangan", abs(lufs + 14) <= 1, f"{lufs} LUFS", "-14 ±1 LUFS")
@@ -37,7 +38,7 @@ def main(slug):
     quiet = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", e) if float(x) < want - 1.5]
     add("Bingkai hitam", not black, black, "0")
     add("Imej beku > 1s", not freeze, freeze or 0, "0")
-    add("Senyap > 0.7s", not quiet, quiet or 0, "0")
+    add(f"Senyap > {hush}s", not quiet, quiet or 0, "0")
 
     # captions: on screen in time, inside the frame, readable speed
     words = json.loads((build / "words.json").read_text())
