@@ -96,7 +96,7 @@
       linear-gradient(0deg, rgb(4 14 28 / .78), transparent 46%);
   }
   @media (max-width: 1023px) and (orientation: portrait), (max-width: 767px) {
-    .hero-shade { background: linear-gradient(0deg, rgb(4 14 28 / .92) 12%, rgb(4 14 28 / .5) 48%, transparent 72%); }
+    .hero-shade { background: linear-gradient(0deg, rgb(4 14 28 / .95) 12%, rgb(4 14 28 / .78) 50%, transparent 76%); }
   }
   .hero-video { opacity: 0; transition: opacity 1.2s ease; }
   .hero-video.is-playing { opacity: 1; }

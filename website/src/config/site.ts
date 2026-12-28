@@ -39,11 +39,14 @@ export const site = {
   ] as { network: string; handle: string; url: string | null }[],
 
   hero: {
-    /** Set to null to show the still image only. Files live in public/video. */
-    video: {
-      desktop: { webm: '/video/hero.webm', mp4: '/video/hero.mp4' },
-      mobile: { webm: '/video/hero-mobile.webm', mp4: '/video/hero-mobile.mp4' },
-    } as { desktop: VideoFiles; mobile: VideoFiles } | null,
+    /**
+     * null = the still image is shown. To use a video, put the files in public/video and set:
+     * {
+     *   desktop: { webm: '/video/hero.webm', mp4: '/video/hero.mp4' },
+     *   mobile: { webm: '/video/hero-mobile.webm', mp4: '/video/hero-mobile.mp4' },
+     * }
+     */
+    video: null as { desktop: VideoFiles; mobile: VideoFiles } | null,
   },
 
   booking: {

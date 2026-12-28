@@ -54,6 +54,14 @@ const open = async (url, options = {}, init) => {
 const wa = 'https://wa.me/601151708303';
 const pack = (n) => `${wa}?text=Hi%20EYzii%2C%20I%27m%20interested%20in%20the%20${n}%20package.`;
 
+const motionChecks = async () => {
+  const asked = []; const r = await open(site.base.url, { reducedMotion: 'reduce' }, (x) => { x.on('request', (q) => asked.push(q.url())); });
+  await r.waitForTimeout(1500);
+  check('reduced motion: no video, no GSAP, everything visible', !asked.some((u) => /\/video\/|motion\./.test(u)) && (await r.evaluate(() => [...document.querySelectorAll('[data-reveal],.line > span,[data-screen] > *')].every((e) => { const c = getComputedStyle(e); return c.opacity === '1' && c.visibility === 'visible' && c.transform === 'none'; }))));
+  const n = await open(site.base.url, { javaScriptEnabled: false });
+  check('works without JavaScript', await n.locator('.frame-text').first().isVisible() && (await n.locator('header [data-lang="ms"]').getAttribute('href')) === '/ms/');
+};
+
 const suites = {
   async content() {
     const p = await open(site.base.url);
@@ -129,6 +137,12 @@ const suites = {
   },
   async hero() {
     const p = await open(site.base.url);
+    if (!(await p.$('[data-hero-video]'))) {
+      check('no video configured: the still image fills the hero, with no pause button', await p.evaluate(() => { const i = document.querySelector('#home img'); return i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().height >= innerHeight && !document.querySelector('[data-hero-toggle]'); }));
+      const m = await open(site.base.url, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      check('phones get the portrait image', await m.evaluate(() => /hero-mobile/.test(document.querySelector('#home img').currentSrc)));
+      return motionChecks();
+    }
     check('hero video plays, muted and looping', await p.waitForFunction(() => { const v = document.querySelector('[data-hero-video]'); return v.currentTime > 0.2 && v.muted && v.loop && v.classList.contains('is-playing'); }, null, { timeout: 15000 }).then(() => true, () => false));
     await p.click('[data-hero-toggle]');
     check('pause button works', await p.evaluate(() => document.querySelector('[data-hero-video]').paused));
@@ -139,11 +153,7 @@ const suites = {
     const f = await open(site.base.url, {}, (x) => x.route('**/video/**', (r) => r.abort()));
     await f.waitForTimeout(1500);
     check('if the video fails, the still image stays', await f.evaluate(() => { const i = document.querySelector('#home img'); return i.complete && i.naturalWidth > 0 && getComputedStyle(document.querySelector('[data-hero-video]')).opacity === '0' && document.querySelector('[data-hero-toggle]').hidden; }));
-    const asked = []; const r = await open(site.base.url, { reducedMotion: 'reduce' }, (x) => { x.on('request', (q) => asked.push(q.url())); });
-    await r.waitForTimeout(1500);
-    check('reduced motion: no video, no GSAP, everything visible', !asked.some((u) => /\/video\/|motion\./.test(u)) && (await r.evaluate(() => [...document.querySelectorAll('[data-reveal],.line > span,[data-screen] > *')].every((e) => { const c = getComputedStyle(e); return c.opacity === '1' && c.visibility === 'visible' && c.transform === 'none'; }))));
-    const n = await open(site.base.url, { javaScriptEnabled: false });
-    check('works without JavaScript', await n.locator('.frame-text').first().isVisible() && (await n.locator('header [data-lang="ms"]').getAttribute('href')) === '/ms/');
+    await motionChecks();
   },
   async booking() {
     const text = (p, s) => p.locator(s).first().textContent();

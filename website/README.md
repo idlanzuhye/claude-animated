@@ -68,9 +68,9 @@ Off by default. They show **real** activity only, from a JSON address you contro
 
 TikTok is linked. Instagram and Facebook show as text because their profile pages could not be confirmed automatically. Open each profile, then paste its address into `url`.
 
-## Replace the hero video
+## Add the hero video
 
-The current loop is an original 3D placeholder. Export your footage without sound, 8 to 15 seconds, and overwrite these files:
+The hero currently shows a still image. Export your footage without sound, 8 to 15 seconds, and save it as:
 
 | File | Size |
 |---|---|
@@ -83,7 +83,9 @@ ffmpeg -i film.mov -an -vf "scale=1920:1080:force_original_aspect_ratio=increase
 ffmpeg -i public/video/hero.mp4 -an -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 public/video/hero.webm
 ```
 
-Keep the main subject to the right on landscape and in the upper half on portrait, clear of the headline. The still image is shown alone when the visitor prefers reduced motion, is saving data, or the video cannot play. `hero.video: null` turns video off.
+Then set `hero.video` in `src/config/site.ts`, as shown in the comment there. For the portrait files, run the same commands with 720:1280.
+
+Keep the main subject to the right on landscape and in the upper half on portrait, clear of the headline. The still image is shown alone when the visitor prefers reduced motion, is saving data, or the video cannot play. `hero.video: null` goes back to the still image.
 
 ## Add portfolio projects
 
