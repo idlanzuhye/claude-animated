@@ -9,7 +9,7 @@ const GOLD = "#F2C879", RED = "#C4252F", CREAM = "#EFE8DC", INK = "#0d0b0a";
 const full: CSSProperties = { position: "absolute", inset: 0 };
 
 /** Metal-gold headline: letters rise out of a blur while the tracking opens. */
-const Big: React.FC<{ t: number; a: number; b?: number; y: number; size: number; children: string; red?: boolean; plain?: boolean; small?: string; track?: number }> = ({ t, a, b = 999, y, size, children, red, plain, small, track = 0.05 }) => {
+export const Big: React.FC<{ t: number; a: number; b?: number; y: number; size: number; children: string; red?: boolean; plain?: boolean; small?: string; track?: number }> = ({ t, a, b = 999, y, size, children, red, plain, small, track = 0.05 }) => {
   if (t < a - 0.02 || t > b) return null;
   const k = easeOut(prog(t, a, a + 0.45)), out = prog(t, b - 0.25, b), slow = (t - a) * 0.008;
   const fill = plain ? CREAM : red ? "linear-gradient(#ff6a5c, #c4252f 55%, #7c1018)" : "linear-gradient(#fff3d2 8%, #f2c879 42%, #b57f33 60%, #f7dca0 88%)";
@@ -26,7 +26,7 @@ const Photo: React.FC<{ file: string; t: number; a: number; len: number; pos?: s
   const k = prog(t, a, a + len);
   return <Img src={staticFile(file)} style={{ ...full, width: "100%", height: "100%", objectFit: "cover", objectPosition: pos, transform: `scale(${lerp(from, to, k)}) translateX(${lerp(x[0], x[1], k)}px)`, filter: grade }} />;
 };
-const Tun: React.FC<{ t: number }> = ({ t }) => {
+export const Tun: React.FC<{ t: number }> = ({ t }) => {
   const k = prog(t, CUT[1], CUT[2]), g = easeInOut(prog(t, 8.1, 10.0));
   const pts = useMemo(() => Array.from({ length: 34 }, (_, i) => { const u = i / 33; return [40 + u * 1000, 1085 + Math.sin(u * 9) * 18 + (rnd(i * 7) - 0.5) * 40 + (u > 0.35 ? ((u - 0.35) / 0.65) ** 1.3 * 300 : 0)]; }), []);
   const n = g * 33, vis = pts.slice(0, Math.floor(n) + 1), f = n % 1, i = Math.floor(n);
@@ -51,7 +51,7 @@ const Tun: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** "Membazir!" and the 1999 report, set as a quotation card and not as a fake newspaper. */
-const Debate: React.FC<{ t: number }> = ({ t }) => {
+export const Debate: React.FC<{ t: number }> = ({ t }) => {
   const c = t > 56.72, k = prog(t, 52.65, 56.7), z = easeInOut(prog(t, 57.5, 58.8));
   const hot = easeOut(prog(t, 58.05, 58.5));
   if (!c) return (
@@ -102,7 +102,7 @@ const Icon: React.FC<{ kind: number; s: number; on: number }> = ({ kind, s, on }
     </g>
   </svg>
 );
-const End: React.FC<{ t: number }> = ({ t }) => {
+export const End: React.FC<{ t: number }> = ({ t }) => {
   const a = easeOut(prog(t, 78.7, 79.15)), b = easeOut(prog(t, 80.05, 80.5)), cta = easeInOut(prog(t, 81.0, 81.5));
   const card = (k: number, c: string, word: string, side: number, sub: string) => (
     <div style={{ position: "absolute", left: 70, top: side < 0 ? 330 : 640, width: 940, height: 280, transform: `translateX(${(1 - k) * side * 700}px) scale(${1 - cta * 0.04})`, opacity: k, background: c, boxShadow: "0 40px 80px rgba(0,0,0,.6)", border: "3px solid rgba(255,226,170,.55)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: MONT }}>
@@ -121,7 +121,7 @@ const End: React.FC<{ t: number }> = ({ t }) => {
   </>;
 };
 
-const Captions: React.FC<{ lines: Line[]; t: number }> = ({ lines, t }) => {
+export const Captions: React.FC<{ lines: Line[]; t: number }> = ({ lines, t }) => {
   const line = lines.find((l) => t >= l.start - 0.08 && t < l.end + 0.28);
   if (!line) return null;
   const cards: number[][] = [[]];
@@ -141,7 +141,7 @@ const Credit: React.FC<{ n: number; t: number; photo: boolean }> = ({ n, t, phot
 
 const noise = (() => { let u = ""; return () => { if (u) return u; const c = document.createElement("canvas"); c.width = c.height = 360; const g = c.getContext("2d")!, d = g.createImageData(360, 360); for (let i = 0; i < d.data.length; i += 4) { const v = rnd(i * 0.137) * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return (u = c.toDataURL()); }; })();
 /** Grain, vignette, a drifting light leak */
-const Film: React.FC<{ t: number; frame: number }> = ({ t, frame }) => <>
+export const Film: React.FC<{ t: number; frame: number }> = ({ t, frame }) => <>
   <AbsoluteFill style={{ background: "radial-gradient(95% 72% at 50% 46%, transparent 45%, rgba(5,3,2,.62))" }} />
   <AbsoluteFill style={{ background: "linear-gradient(rgba(10,6,4,.5), rgba(10,6,4,.3) 22%, transparent 36%)" }} />
   <AbsoluteFill style={{ background: "linear-gradient(transparent 62%, rgba(6,4,3,.55) 76%, rgba(6,4,3,.7))" }} />
