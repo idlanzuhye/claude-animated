@@ -10,7 +10,7 @@ import soundfile as sf
 from common import ROOT, SR, ffmpeg, load, project
 
 SFX = ROOT / ".claude/skills/sound-effects/sfx"
-TARGET, PEAK = -14.0, -1.5
+TARGET, PEAK = -14.0, -2.0  # AAC boleh menambah ~1 dB pada puncak
 db = lambda x: 10 ** (x / 20)
 
 
