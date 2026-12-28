@@ -1,14 +1,19 @@
-# Skrip v1: Putrajaya (menunggu kelulusan)
+# Skrip v2: Putrajaya (tempo sederhana, menunggu kelulusan)
 
-1. Ekonomi Malaysia tengah jatuh. Tapi Tun Mahathir terus bina sebuah bandar baharu.
-2. Anggaran kosnya? Lapan bilion dolar Amerika!
-3. Tapaknya cuma ladang getah dan kelapa sawit, namanya Prang Besar.
-4. Kerja bermula tahun sembilan puluh lima.
-5. Dua tahun kemudian, krisis melanda. Nilai ringgit jatuh kira-kira empat puluh peratus.
-6. Pengkritik kata, projek ini membazir.
-7. Mahathir kata, ini pelaburan jangka panjang.
-8. Ada harga lain juga. Kira-kira empat ratus keluarga ladang terpaksa berpindah.
-9. Tapi kerja tetap jalan. Siap dengan tasik buatan di tengah bandar!
-10. Tahun sembilan puluh sembilan, pejabat Perdana Menteri pindah masuk.
-11. Hari ini, kita kenal bandar itu sebagai Putrajaya.
-12. Kalau kau PM masa tu, kau teruskan atau berhenti?
+1. Bandar ini pernah nak dilelong, kepada raja terkaya dunia!
+2. Padahal, Tun Mahathir bina masa ekonomi negara tengah jatuh.
+3. Ceritanya bermula di sebuah ladang. Getah dan kelapa sawit sahaja. Namanya, Prang Besar.
+4. Masa itu, Kuala Lumpur makin sesak. Pejabat kerajaan perlukan tempat baharu.
+5. Jadi Tun pilih ladang ini. Anggaran kosnya? Lapan bilion dolar Amerika!
+6. Tapi ada yang kena berkorban. Ratusan pekerja ladang terpaksa tinggalkan rumah mereka.
+7. Ogos sembilan puluh lima, kerja bermula.
+8. Dua tahun kemudian, krisis melanda Asia. Ringgit jatuh kira-kira empat puluh peratus.
+9. Ekonomi menguncup hampir tujuh peratus. Tapi kren di sini terus bergerak.
+10. Pembangkang marah. Kata mereka, ini membazir!
+11. Presiden PAS dilaporkan kata, kalau menang, Putrajaya akan dilelong.
+12. Tun jawab, Putrajaya milik rakyat Malaysia.
+13. Tahun sembilan puluh sembilan, pejabat Perdana Menteri pindah masuk.
+14. Dua tahun lepas tu, Putrajaya jadi Wilayah Persekutuan.
+15. Daripada ladang getah, jadi pusat pentadbiran negara.
+16. Bagi kau, berbaloi atau membazir?
+17. Like, comment and share, tanda support!
