@@ -12,6 +12,7 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 | Pengguna mahu | Ketua | Pembantu |
 |---|---|---|
 | Video lengkap daripada idea | `animation-director` | semua peringkat dalam `PRODUCTION_WORKFLOW.md` |
+| `/creativedirector` atau "Okay, Creative Director" sahaja | `eyzii-creative-director` | tiada; berhenti pada skrip, jangan sambung ke department lain |
 | `/faktamenarik`, video fakta, gaya kolaj kertas koyak | `faktamenarik` | `cari-aset` |
 | Cari gambar, gambar Google, buang latar | `cari-aset` | |
 | Idea, hook, skrip | `viral-storytelling` + `animation-director` | `explainer-video` jika bersifat penerangan |

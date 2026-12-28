@@ -1,11 +1,12 @@
 # Skills Index
 
-55 skills aktif dalam repo (12 custom + 43 pihak ketiga), 2 dipasang atas permintaan, 18 dalam pustaka rujukan. Cara memilih: [SKILL_ROUTER.md](SKILL_ROUTER.md).
+56 skills aktif dalam repo (13 custom + 43 pihak ketiga), 2 dipasang atas permintaan, 18 dalam pustaka rujukan. Cara memilih: [SKILL_ROUTER.md](SKILL_ROUTER.md).
 
-## Custom Eyzii (12)
+## Custom Eyzii (13)
 | Skill | Tanggungjawab |
 |---|---|
 | `animation-director` | konsep, gaya, penyelarasan seluruh filem |
+| `eyzii-creative-director` | `/creativedirector`: idea, konsep dan skrip komedi/affiliate; hanya apabila dipanggil |
 | `viral-storytelling` | hook, skrip, masa setiap baris |
 | `storyboard-artist` | babak, komposisi, senarai syot |
 | `character-designer` | watak, pose, ekspresi |
