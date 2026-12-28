@@ -14,7 +14,7 @@ const t = useT(lang);
         {sections.map((s) => <a class="flex min-h-11 items-center text-white/85 hover:text-white hover:underline hover:underline-offset-4" href={`#${s.id}`} data-i18n={s.label}>{t(s.label)}</a>)}
       </nav>
     </div>
-    <p class="display mt-14 text-[clamp(5.5rem,29vw,27rem)] leading-[.8] tracking-[-0.075em] text-ocean select-none md:mt-20" aria-hidden="true">EYzii</p>
+    <p class="display mt-14 text-[clamp(5.5rem,29vw,27rem)] leading-[.8] tracking-[-0.075em] text-sky select-none md:mt-20" aria-hidden="true">EYzii</p>
     <div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 pt-5 text-[.9375rem] text-white/80">
       <p>© {new Date().getFullYear()} <span data-i18n="footer.rights">{t('footer.rights')}</span></p>
       <LanguageSwitcher lang={lang} class="text-white" />

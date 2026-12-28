@@ -18,6 +18,6 @@ if [ "${1:-all}" != video ]; then
   r chair  "$OUT/chair-mobile.png"  1080 1920 --spp 128 --exposure 1.25 --portrait
 fi
 if [ "${1:-all}" != stills ]; then
-  r lens "$OUT/land/%04d.png" 1600 900 --spp 32 --exposure 1.2 --frames 0:192/192
-  r lens "$OUT/port/%04d.png" 720 1280 --spp 32 --exposure 1.2 --portrait --frames 0:192/192
+  r lens "$OUT/land/%04d.png" 1440 810 --spp 24 --exposure 1.2 --frames 0:192/192
+  r lens "$OUT/port/%04d.png" 640 1136 --spp 24 --exposure 1.2 --portrait --frames 0:192/192
 fi

@@ -105,7 +105,7 @@
   .frames { display: grid; gap: .75rem; }
   .frame { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.25rem; background: var(--color-deep); color: #fff; aspect-ratio: 4 / 5; }
   .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-film); }
-  .frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(4 14 28 / .88), rgb(4 14 28 / .35) 34%, transparent 58%); }
+  .frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(4 14 28 / .92), rgb(4 14 28 / .62) 34%, transparent 62%); }
   .frame-body { position: absolute; inset: auto 0 0; z-index: 1; padding: 1.5rem; }
   @media (min-width: 640px) and (max-width: 1279px) { .frames { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1280px) {
@@ -114,12 +114,13 @@
     .frame.is-open { flex-grow: 2.7; }
     .frame-body { width: 26rem; max-width: 100%; padding: clamp(1.25rem, 1.6vw, 1.75rem); }
     .frame h3 { font-size: clamp(1.45rem, 1.9vw, 1.9rem); }
+    .frame:not(.is-open) .frame-text { height: 0; margin: 0; overflow: hidden; }
     .frame-text { opacity: 0; transition: opacity .3s; }
     .frame.is-open .frame-text { opacity: 1; transition: opacity .6s .35s; }
     .frame:not(.is-open):hover img { transform: scale(1.05); }
   }
   /* Descriptions stay readable when there is no script to open a frame. */
-  html:not(.js) .frame-text { opacity: 1; }
+  html:not(.js) .frame .frame-text { opacity: 1; height: auto; margin-top: .75rem; }
 
   /* ---- packages ---- */
   .pack { position: relative; display: flex; flex-direction: column; border-radius: 1.5rem; padding: 1.75rem; transition: transform .6s var(--ease-film), box-shadow .6s var(--ease-film); }
