@@ -1,8 +1,8 @@
 # Skills Index
 
-56 skills aktif dalam repo (13 custom + 43 pihak ketiga), 2 dipasang atas permintaan, 18 dalam pustaka rujukan. Cara memilih: [SKILL_ROUTER.md](SKILL_ROUTER.md).
+57 skills aktif dalam repo (14 custom + 43 pihak ketiga), 2 dipasang atas permintaan, 18 dalam pustaka rujukan. Cara memilih: [SKILL_ROUTER.md](SKILL_ROUTER.md).
 
-## Custom Eyzii (13)
+## Custom Eyzii (14)
 | Skill | Tanggungjawab |
 |---|---|
 | `animation-director` | konsep, gaya, penyelarasan seluruh filem |
@@ -16,6 +16,7 @@
 | `audio-mixer` | voice-over, ducking, mastering |
 | `video-editor` | sari kata, render, QA |
 | `faktamenarik` | `/faktamenarik <topik>`: video fakta gaya kolaj editorial, dari topik ke MP4 |
+| `realistic` | `/realistic <idea>`: bandar sebenar + manusia 3D; hanya apabila dipanggil |
 | `cari-aset` | cari gambar berlesen, web atau Google; buang latar; rekod kredit |
 | `short-form-producer` | kulit, kapsyen, semakan platform, simpan ke iPhone |
 

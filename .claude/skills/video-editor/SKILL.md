@@ -11,7 +11,7 @@ Sari kata, render, mux, QA dan penghantaran ke `output/<slug>/`.
 ## Workflow: filem yang dibina dengan kod
 1. Tambah `<Captions {...props} t={t} />` sebagai lapisan paling atas. Teks datang dari skrip, masa dari Whisper, jadi salah ejaan Whisper tidak pernah muncul.
 2. `npm run studio -- <slug> sheet` dan **lihat** hasilnya. Semak tindihan, zon selamat, perkataan yatim.
-3. `npm run studio -- <slug> render` di latar (2-4 minit untuk 30s). Untuk semakan laju: `draft`.
+3. `pegun <saat…> draft`: hantar gambar pegun dan `draft.mp4`, tunggu pengguna kata ok. Kemudian `render --lulus` di latar (2-4 minit untuk 30s).
 4. `npm run studio -- <slug> qa`. Betulkan punca bagi setiap GAGAL; jangan longgarkan had.
 5. Lihat `build/<slug>/qa-sheet.jpg`, kemudian `deliver`. Ia menolak filem yang belum lulus QA.
 

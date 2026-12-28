@@ -14,6 +14,7 @@ Dari satu mesej kepada MP4. Langkah 1-7 kreatif (Claude + skills), langkah 8-13 
 | 8 | Voice-over dan SFX | audio-mixer, sound-designer | `vo/`, `cues` | tiada pertindihan |
 | 9 | Muzik dan mix | music-director, audio-mixer | `mix.wav` | -14 LUFS, cue ≤ 33 ms dari rentak |
 | 10 | Sari kata | video-editor | `<Captions>` + `.srt` | dalam zon selamat |
+| 10b | **Pratonton** | video-editor | `pegun/`, `draft.mp4` | dihantar dan **pengguna kata ok** |
 | 11 | Render | video-editor | `final.mp4` | siap tanpa ralat |
 | 12 | QA | video-editor | `QA.md` | 16/16 lulus **dan** `qa-sheet.jpg` dilihat |
 | 13 | Muat turun | short-form-producer | `output/<slug>/` | fail dihantar dalam chat dan di-push |
@@ -30,8 +31,9 @@ npm run peta -- <slug> ambil <nama> "<tempat>" 500  # peta 3D sebenar (studio/pe
 npm run rocketbox -- ambil <watak> <gerakan>  # manusia 3D
 npm run studio -- <slug> sheet 0 1.5 4 9.3    # lihat saat-saat ini
 npm run studio -- <slug> draft                # MP4 kecil untuk semak gerakan
-npm run studio -- <slug> render qa deliver    # akhir
-npm run studio -- <slug>                      # semuanya
+npm run studio -- <slug> pegun 1 4 8 draft    # gambar pegun penuh + MP4 low-res untuk pengguna
+npm run studio -- <slug> render qa deliver --lulus   # akhir, selepas pengguna kata ok
+npm run studio -- <slug>                      # semuanya sehingga pratonton
 ```
 `render` mengambil ~3.5 minit untuk 30 saat pada 4 teras; jalankan di latar.
 
@@ -39,7 +41,7 @@ npm run studio -- <slug>                      # semuanya
 | Medan | Maksud |
 |---|---|
 | `composition` | id dalam `FILMS` (`src/Root.tsx`) |
-| `voice.engine` | `auto`, `elevenlabs` atau `kokoro` |
+| `voice.engine` | `auto` (= `kokoro`), `kokoro`, atau `elevenlabs` yang memerlukan `voice.izin` |
 | `lines[]` | `id`, `at` (saat), `text`, `caption: false` jika tipografi kinetik memaparkannya |
 | `pronunciations` | `{ "perkataan": "IPA" }` untuk membetulkan Kokoro |
 | `music` | `url` atau `file`, `bpm`, `start_near`, `db`, `duck_db`, `fade_out`, `credit`, `license` |

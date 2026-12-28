@@ -14,7 +14,8 @@ Hantar idea dalam chat, terima video animasi MP4. Semuanya berjalan dalam cloud 
    - *"Tukar muzik demo kepada yang lebih tenang."*
    - *"Ni video aku bercakap, potong jadi reel dan letak sari kata."*
    - **`/faktamenarik kenapa langit biru`** → video fakta gaya kolaj kertas, siap dengan foto sebenar ([contoh](output/fakta-kurita/fakta-kurita.mp4))
-3. Claude memilih skills, membina video, menyemaknya dan menghantar MP4 dalam chat.
+   - **`/realistic lelaki berjalan di Dataran Putrajaya`** → bandar 3D sebenar dengan manusia 3D ([contoh](output/ujian-gabungan/ujian-gabungan.mp4))
+3. Claude memilih skills, membina video, menghantar gambar pegun dan video low-res dahulu, kemudian MP4 penuh selepas anda kata ok.
 4. Buka fail → **Kongsi** → **Save Video**.
 
 ## Suara yang lebih semula jadi (pilihan)

@@ -42,7 +42,7 @@ Nama warna dalam `project.json` kekal `navy/red/yellow/cream/stone` dalam semua 
 5. **Babak.** Salin `project.json` contoh, tukar `lines` dan `scenes`. Satu baris = satu babak (2-4.5 saat); gabung dua baris pendek dengan `"lines": ["l3","l4"]`. Jangan isi `at` atau `seconds`: dikira sendiri daripada suara.
 6. `npm run studio -- <slug> voice align timeline mix`. Kejelasan mesti ≥ 85% setiap baris; jika tidak, tukar perkataan atau tambah `pronunciations`.
 7. `npm run studio -- <slug> sheet <saat hampir hujung setiap babak>` dan lihat `build/<slug>/sheet.jpg`. Betulkan pertindihan dan ruang kosong. Semak juga saat 0: tajuk dan subjek mesti sudah ada.
-8. `npm run studio -- <slug> render qa deliver` di latar (~3 minit). Lihat `qa-sheet.jpg`.
+8. `npm run studio -- <slug> pegun draft`, hantar gambar pegun dan `draft.mp4`, tunggu pengguna kata ok. Kemudian `render qa deliver --lulus` di latar (~3 minit). Lihat `qa-sheet.jpg`.
 9. `SendUserFile` MP4, sertakan kapsyen + hashtag (`short-form-producer`), sumber fakta, dan nyatakan jika ada gambar tanpa lesen. Commit dan push `projects/<slug>` dan `output/<slug>`.
 
 ## Bahasa visual (diukur daripada video rujukan)
@@ -93,7 +93,7 @@ Peringkat projek: `"watermark": "@nama"` = nama kecil di penjuru kanan atas seti
 Kredit gambar, SFX dan masa setiap bunyi dijana sendiri. `"senyap": true` memadam bunyi satu item.
 
 ## Suara
-Lalai: ElevenLabs. Jika tiada sambungan atau kredit, guna Kokoro `em_alex` (percuma; sedikit loghat) dan beritahu pengguna. Jana setiap baris dengan alat ElevenLabs MCP (voice_id daripada `creative_list_voices` sahaja), muat turun, kemudian isi `"file": "build/<slug>/vo-luar/l1.mp3"` pada setiap baris. Rakaman pengguna sendiri: cara yang sama. Masa seluruh video mengikut suara baharu.
+Lalai: ElevenLabs, **tetapi beri anggaran kredit dan tunggu izin pengguna sebelum menjana** (`CLAUDE.md`). Jika tiada sambungan atau kredit, guna Kokoro `em_alex` (percuma; sedikit loghat) dan beritahu pengguna. Jana setiap baris dengan alat ElevenLabs MCP (voice_id daripada `creative_list_voices` sahaja), muat turun, kemudian isi `"file": "build/<slug>/vo-luar/l1.mp3"` pada setiap baris. Rakaman pengguna sendiri: cara yang sama. Masa seluruh video mengikut suara baharu.
 
 ## Batas
 - Tokoh sebenar: foto sebenar dengan konteks jujur sahaja. Jangan ubah wajah, letak mereka di tempat yang mereka tidak hadir, atau reka kata-kata mereka. Tandakan "Foto arkib".

@@ -1,10 +1,11 @@
 """Voice-over: one file per script line -> build/<slug>/vo/<id>.wav + vo.json
 
-engine "auto" uses ElevenLabs when a key answers, otherwise Kokoro (local, Apache-2.0).
+Paid ElevenLabs speech is made only when the user agreed for this film: engine "elevenlabs" plus
+"izin" (when and what they said) in "voice". "auto" is always Kokoro (local, free, Apache-2.0).
 The key comes from ELEVENLABS_API_KEY or from a cloud "network secret" for
 api.elevenlabs.io, which the proxy adds to the request; it is never printed or stored.
 """
-import hashlib, json, math, os, sys, urllib.error, urllib.request
+import hashlib, json, math, os, sys, urllib.request
 
 import numpy as np
 import soundfile as sf
@@ -21,14 +22,6 @@ def eleven(path, body=None):
         "content-type": "application/json", "user-agent": "animation-studio"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
-
-
-def eleven_ready():
-    try:
-        eleven("/models")
-        return True
-    except (urllib.error.URLError, TimeoutError):
-        return False
 
 
 class Kokoro:
@@ -61,7 +54,7 @@ def main(slug):
     out.mkdir(exist_ok=True)
     engine = v.get("engine", "auto")
     if engine == "auto":
-        engine = "elevenlabs" if eleven_ready() else "kokoro"
+        engine = "kokoro"
     k = None
     auto, clock = "scenes" in p, 0.35  # scene films: lines follow each other, "gap" is the pause before a line
     info = {"engine": engine, "lines": []}
@@ -75,6 +68,8 @@ def main(slug):
             for old in out.glob(f"{l['id']}-*.wav"):
                 old.unlink()
             if engine == "elevenlabs":
+                if not v.get("izin"):
+                    sys.exit("ElevenLabs dikunci: tanya pengguna dahulu, kemudian catat jawapannya dalam voice.izin")
                 mp3 = eleven(f"/text-to-speech/{v[engine]['voice_id']}?output_format=mp3_44100_128",
                              {"text": l["text"], "model_id": v[engine]["model"]})
                 tmp = out / "tmp.mp3"

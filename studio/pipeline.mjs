@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // Automated production pipeline. Usage:
-//   npm run studio -- <slug>                 everything: voice -> align -> timeline -> mix -> render -> qa -> deliver
+//   npm run studio -- <slug>                 up to the preview: voice -> align -> timeline -> mix -> pegun -> draft
+//   npm run studio -- <slug> render qa deliver --lulus   the real film, only after the user approved stills and draft
 //   npm run studio -- <slug> <step> [step…]  only these steps
 //   npm run studio -- <slug> sheet 1.2 4 9   contact sheet of these seconds (or 12 evenly spaced)
+//   npm run studio -- <slug> pegun 1.2 4 9   full-size stills of these seconds (or 4 evenly spaced); steps may follow
 //   npm run studio -- <slug> new             start a project from the demo's data
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
@@ -12,8 +14,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const [slug, ...rest] = process.argv.slice(2);
-if (!/^[a-z0-9][a-z0-9-]*$/.test(slug ?? "")) fail("guna: npm run studio -- <slug> [voice|align|timeline|mix|sheet|draft|render|qa|deliver|new]");
+const [slug, ...argv] = process.argv.slice(2);
+const approved = argv.includes("--lulus"), rest = argv.filter((a) => a !== "--lulus");
+if (!/^[a-z0-9][a-z0-9-]*$/.test(slug ?? "")) fail("guna: npm run studio -- <slug> [voice|align|timeline|mix|sheet|pegun|draft|render|qa|deliver|new]");
 const build = path.join(root, "build", slug);
 const projectFile = path.join(root, "projects", slug, "project.json");
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
@@ -70,7 +73,26 @@ async function sheet(times) {
   console.log("sheet:", path.join(build, "sheet.jpg"), frames.map((x) => (x / fps).toFixed(2)).join(" "));
 }
 
+/** Full-size stills to show the user before the real render. */
+async function stills(times) {
+  const f = await film();
+  const { fps, durationInFrames: n } = f.composition;
+  const dir = path.join(build, "pegun");
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const at = times.length ? times : [0.1, 0.35, 0.65, 0.9].map((k) => (k * n) / fps);
+  const browser = await openBrowser("chrome", { browserExecutable, chromiumOptions });
+  for (const [i, t] of at.entries()) {
+    const output = path.join(dir, `${i + 1}-${t.toFixed(1)}s.jpg`);
+    await renderStill({ ...f, puppeteerInstance: browser, frame: Math.min(n - 1, Math.round(t * fps)), output, imageFormat: "jpeg", jpegQuality: 92 });
+    console.log("pegun:", output);
+  }
+  await browser.close({ silent: true });
+}
+
 async function render(draft) {
+  if (!draft && !(approved && existsSync(path.join(build, "draft.mp4"))))
+    fail("render sebenar dikunci. Hantar gambar pegun dan draf dahulu (pegun draft), tunggu pengguna kata ok, kemudian ulang dengan --lulus");
   const f = await film();
   const silent = path.join(build, draft ? "draft-silent.mp4" : "silent.mp4");
   const t0 = Date.now();
@@ -119,7 +141,15 @@ else {
   if (!existsSync(projectFile)) fail(`${projectFile} tiada`);
   mkdirSync(build, { recursive: true });
   if (rest[0] === "sheet") await sheet(rest.slice(1).map(Number));
-  else for (const s of rest.length ? rest : ["voice", "align", "timeline", "mix", "render", "qa", "deliver"]) {
+  else for (let i = 0, list = rest.length ? rest : ["voice", "align", "timeline", "mix", "pegun", "draft"]; i < list.length; i++) {
+    const s = list[i];
+    if (s === "pegun") {
+      const times = [];
+      while (i + 1 < list.length && !Number.isNaN(+list[i + 1])) times.push(+list[++i]);
+      console.log("== pegun");
+      await stills(times);
+      continue;
+    }
     if (!STEPS[s]) fail(`langkah tidak dikenali: ${s}`);
     console.log(`== ${s}`);
     await STEPS[s]();

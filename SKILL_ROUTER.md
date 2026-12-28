@@ -13,6 +13,7 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 |---|---|---|
 | Video lengkap daripada idea | `animation-director` | semua peringkat dalam `PRODUCTION_WORKFLOW.md` |
 | `/creativedirector` atau "Okay, Creative Director" sahaja | `eyzii-creative-director` | tiada; berhenti pada skrip, jangan sambung ke department lain |
+| `/realistic` sahaja: bandar sebenar + manusia 3D | `realistic` | `hybrid-animator`, `audio-mixer` |
 | `/faktamenarik`, video fakta, gaya kolaj kertas koyak | `faktamenarik` | `cari-aset` |
 | Cari gambar, gambar Google, buang latar | `cari-aset` | |
 | Idea, hook, skrip | `viral-storytelling` + `animation-director` | `explainer-video` jika bersifat penerangan |
@@ -35,8 +36,8 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 | Render akhir dan penerbitan | `video-editor` + `short-form-producer` | `ffmpeg-skill` |
 | "Ada skill lain tak?" | `animation-director` | `vendor/library/awesome-video-skills/README.md` |
 
-## Gabungan standard untuk projek 3D
-Pilihan pengguna: Three.js (dunia 3D) + Remotion (animasi) + OpenStreetMap (peta) + Rocketbox (watak) + ElevenLabs (suara, muzik, SFX) + Python dan FFmpeg (cantuman). Contoh lengkap yang boleh disalin: `src/ujian-gabungan/` dan `projects/ujian-gabungan/`. Guna bahagian yang cerita perlukan sahaja.
+## Gabungan `/realistic`
+ Three.js (dunia 3D) + Remotion (animasi) + OpenStreetMap (peta) + Rocketbox (watak) + ElevenLabs (suara, muzik, SFX) + Python dan FFmpeg (cantuman). Contoh lengkap yang boleh disalin: `src/ujian-gabungan/` dan `projects/ujian-gabungan/`. Guna bahagian yang cerita perlukan sahaja.
 
 ## Pertindihan: siapa menang
 | Topik | Guna | Bukan |
@@ -51,10 +52,10 @@ Pilihan pengguna: Three.js (dunia 3D) + Remotion (animasi) + OpenStreetMap (peta
 ## Peraturan yang mengatasi skill pihak ketiga
 - "Pasang di Mac anda", "buka studio/preview" atau "letak kunci dalam .env" → buat dalam cloud, hantar *contact sheet*, guna `request_credential`.
 - `motion-video-director` meminta pengguna menjana MP3 ElevenLabs sendiri → `voice.py` sudah membuatnya.
-- Skill yang meminta kelulusan pada setiap langkah → minta sekali sahaja, pada konsep, dan hanya jika pilihan itu benar-benar milik pengguna.
+- Skill yang meminta kelulusan pada setiap langkah → minta sekali sahaja, pada konsep. Dua kelulusan ini sentiasa kekal: ElevenLabs, dan gambar pegun + draf sebelum render sebenar (`CLAUDE.md`).
 - Skill mencadangkan `playwright install`, SAM 2, Demucs, BiRefNet atau MusicGen → jangan, melainkan pengguna bersetuju dengan saiznya.
 
 ## Contoh gabungan
 - *"Buat iklan 30 saat untuk kedai nasi lemak aku"* → animation-director → viral-storytelling → storyboard-artist → character-designer → hybrid-animator → sound-designer + music-director → audio-mixer → video-editor → short-form-producer.
 - *"Ni video aku cakap 3 minit, jadikan reel"* → video-editor + ffmpeg-skill (`make short`) → short-form-producer.
-- *"Tukar muzik jadi lebih sedih"* → music-director → `mix`, semak semula rentak → `render qa deliver`.
+- *"Tukar muzik jadi lebih sedih"* → music-director → `mix`, semak semula rentak → `draft`, tunggu ok → `render qa deliver --lulus`.

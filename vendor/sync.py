@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS, LIB = ROOT / ".claude/skills", ROOT / "vendor/library"
 CUSTOM = {"animation-director", "viral-storytelling", "storyboard-artist", "character-designer", "hybrid-animator",
           "sound-designer", "audio-mixer", "music-director", "video-editor", "short-form-producer",
-          "faktamenarik", "cari-aset", "eyzii-creative-director"}
+          "faktamenarik", "cari-aset", "eyzii-creative-director", "realistic"}
 MARK = ".vendored.json"
 
 
