@@ -13,7 +13,7 @@ export const TEMA: Record<string, Record<string, string>> = {
   arang: { navy: "#161514", red: "#B3212B", yellow: "#F2C879", cream: "#EFE8DC", grey: "#85807A", sky: "#D3CEC6", stone: "#D9D0C2" },
 };
 /** Recolours the whole film; called before anything is drawn. */
-export const setTema = (name = "asal") => {
+export const setTema = (name = "arang") => {
   if (!TEMA[name]) throw new Error(`tema tidak dikenali: ${name}`);
   Object.assign(C, TEMA[name]);
 };
