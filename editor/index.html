@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<title>Eyzii Edit</title>
+<meta name="claude:search" content="A touch-first video editor that runs in the browser: multi-track timeline, trimming, keyframes, colour wheels, curves, LUTs, scopes, green screen, masks, transitions, captions, an audio mixer and MP4 export. A person imports clips from their phone, edits them and saves a finished video. Dark graphite workspace with a preview on top and a timeline below. Also known as a mobile video editing app or non-linear editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d1d1c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Instrument+Sans:wght@400;600;700&family=Montserrat:wght@500;800&family=Oswald:wght@500;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@500;800&family=Poppins:wght@500;800&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.5/dist/bundles/mediabunny.min.mjs","@mediabunny/aac-encoder":"https://cdn.jsdelivr.net/npm/@mediabunny/aac-encoder@1.66.5/dist/bundles/mediabunny-aac-encoder.min.mjs"}}</script>
+</head><body>
+<header><button id="home" aria-label="Senarai projek"></button><b id="pname">Eyzii Edit</b><span class="sp"></span><button id="undo" aria-label="Buat asal"></button><button id="redo" aria-label="Buat semula"></button><button id="export" class="pri">Eksport</button></header>
+<main id="stage"><div id="view"><canvas id="cv"></canvas><div id="sel" hidden><i></i></div><div id="gx" hidden></div><div id="gy" hidden></div></div><canvas id="scope" hidden></canvas><p id="note" role="status">Memuatkan editor…</p></main>
+<nav id="transport"><span id="time">0:00.00</span><button id="prev" aria-label="Potongan sebelumnya"></button><button id="play" aria-label="Main"></button><button id="next" aria-label="Potongan seterusnya"></button><button id="key" aria-label="Tambah keyframe"></button><button id="scopeb" aria-label="Skop warna"></button><button id="full" aria-label="Besarkan preview"></button><canvas id="meter" width="60" height="6" aria-hidden="true"></canvas></nav>
+<section id="tl"><div id="scroll"><div id="content"></div></div><div id="head"></div><div id="zoom"><button id="zo" aria-label="Kecilkan garis masa">−</button><button id="zi" aria-label="Besarkan garis masa">+</button></div></section>
+<footer id="bar"></footer>
+<aside id="sheet" hidden></aside>
+<div id="modal" hidden></div><div id="toast" role="status" hidden></div>
+<input id="file" type="file" multiple hidden>
+<script type="module" src="ui.js"></script>
+<script>addEventListener('error',e=>{const n=document.getElementById('note');if(n&&!window.ready){n.textContent='Editor gagal dimuatkan: '+(e.message||'fail tidak dapat dicapai')+'. Semak internet dan muat semula.'}},true)</script>
+</body></html>
