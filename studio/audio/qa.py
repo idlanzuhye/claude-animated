@@ -45,7 +45,9 @@ def main(slug):
     order = [w for l in words for w in l["words"]]
     add("Masa sari kata", all(w["s"] <= w["e"] for w in order) and all(x["s"] <= y["s"] for x, y in zip(order, order[1:])) and order[-1]["e"] <= want,
         f"{len(order)} perkataan", "tersusun, dalam tempoh")
-    cps = max(len(" ".join(w["w"] for w in l["words"])) / (l["end"] - l["start"]) for l in words)
+    # a card stays up 0.2 s after its last word, or until the next line starts
+    until = [min(l["end"] + 0.2, max(l["end"], n)) for l, n in zip(words, [x["start"] for x in words[1:]] + [want])]
+    cps = max(len(" ".join(w["w"] for w in l["words"])) / (u - l["start"]) for l, u in zip(words, until))
     add("Kelajuan baca", cps <= 21, f"maks {cps:.1f} aksara/s", "≤ 21")
 
     # can a listener still make out the voice under the music? ask Whisper, on the finished file

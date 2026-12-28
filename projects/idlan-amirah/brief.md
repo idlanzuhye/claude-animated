@@ -5,4 +5,4 @@ Pemidato bersongkok di pentas (mulut dan gerak tangan ikut suara), diselang brol
 Objek yang dibawa dari awal ke akhir: **pelita** = harapan. Diberi kepada Amirah, beralih ke orang lain, akhirnya Idlan membawa pelitanya sendiri.
 
 Kod: `src/idlan-amirah/` (`ink.ts` watak, `props.ts` latar dan prop, `scenes.ts` babak dengan masa mutlak).
-Render semula: `.venv/bin/python projects/idlan-amirah/audio.py <vo.mp3>`, kemudian `npm run studio -- idlan-amirah render qa deliver`. VO asal tidak disimpan dalam repo awam ini.
+Render semula: `.venv/bin/python projects/idlan-amirah/audio.py <vo.mp3>`, kemudian `npm run studio -- idlan-amirah render`, kecilkan `final.mp4` (x264 crf 23, maks 4.5 Mbps; asal 186 MB melebihi had GitHub), dan `qa deliver`. VO asal tidak disimpan dalam repo awam ini.
