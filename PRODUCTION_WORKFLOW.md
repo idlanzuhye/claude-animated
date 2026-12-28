@@ -26,6 +26,8 @@ npm run studio -- <slug> new                  # projek baharu
 npm run studio -- <slug> voice align mix      # audio dahulu
 npm run aset -- <slug> cari "octopus"         # gambar berlesen (skill cari-aset)
 npm run studio -- <slug> voice align timeline mix   # filem babak (/faktamenarik)
+npm run peta -- <slug> ambil <nama> "<tempat>" 500  # peta 3D sebenar (studio/peta/README.md)
+npm run rocketbox -- ambil <watak> <gerakan>  # manusia 3D
 npm run studio -- <slug> sheet 0 1.5 4 9.3    # lihat saat-saat ini
 npm run studio -- <slug> draft                # MP4 kecil untuk semak gerakan
 npm run studio -- <slug> render qa deliver    # akhir
@@ -41,7 +43,7 @@ npm run studio -- <slug>                      # semuanya
 | `lines[]` | `id`, `at` (saat), `text`, `caption: false` jika tipografi kinetik memaparkannya |
 | `pronunciations` | `{ "perkataan": "IPA" }` untuk membetulkan Kokoro |
 | `music` | `url` atau `file`, `bpm`, `start_near`, `db`, `duck_db`, `fade_out`, `credit`, `license` |
-| `cues[]` | `beat` atau `t`, `sfx`, `db`, `align: "end"` untuk riser |
+| `cues[]` | `beat` atau `t`, `sfx` (kit CC0) atau `file` + `credit` + `license`, `db`, `align: "end"` untuk riser |
 | `rocketbox[]` | watak dan gerakan Rocketbox yang dipakai filem, lihat `assets/rocketbox/README.md` |
 | `cover_at` | saat untuk kulit video |
 

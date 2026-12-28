@@ -34,6 +34,7 @@ Suara percuma jelas tetapi berloghat. Untuk suara ElevenLabs, minta: *"Sambungka
 vendor/           sumber pihak ketiga yang dipin, pustaka rujukan
 studio/           pipeline: suara, whisper, mix, render, QA
 assets/rocketbox/ manusia 3D Microsoft Rocketbox (MIT)
+studio/peta/      peta 3D daripada OpenStreetMap
 src/              animasi (Remotion + Three.js)
 projects/         brief, skrip, storyboard, project.json
 output/           video siap

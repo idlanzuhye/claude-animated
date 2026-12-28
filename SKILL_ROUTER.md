@@ -19,6 +19,7 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 | Storyboard, senarai syot | `storyboard-artist` | `motion-art-direction` |
 | Reka watak, maskot | `character-designer` | `javascript-animation` (2D), `threejs-geometry` + `threejs-materials` (3D) |
 | Manusia 3D realistik (berjalan, bercakap, melambai) | `hybrid-animator` | Microsoft Rocketbox: `assets/rocketbox/README.md` |
+| Peta, bandar atau tempat sebenar dalam 3D, laluan perjalanan | `hybrid-animator` | OpenStreetMap: `studio/peta/README.md` |
 | Animasi 2D | `hybrid-animator` | `animation-principles`, `javascript-animation` |
 | Animasi 3D, kamera | `hybrid-animator` | `threejs-fundamentals`, `-lighting`, `-animation`, `threejs-agents-scene-builder` |
 | 3D dalam React/Remotion | `hybrid-animator` | `threejs-react-three-fiber`, `threejs-impl-drei`, `remotion-video` |
@@ -33,6 +34,9 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 | Gaya reel Ghost Editor | `video-editor` | `ghost-editor` jika dipasang |
 | Render akhir dan penerbitan | `video-editor` + `short-form-producer` | `ffmpeg-skill` |
 | "Ada skill lain tak?" | `animation-director` | `vendor/library/awesome-video-skills/README.md` |
+
+## Gabungan standard untuk projek 3D
+Pilihan pengguna: Three.js (dunia 3D) + Remotion (animasi) + OpenStreetMap (peta) + Rocketbox (watak) + ElevenLabs (suara, muzik, SFX) + Python dan FFmpeg (cantuman). Contoh lengkap yang boleh disalin: `src/ujian-gabungan/` dan `projects/ujian-gabungan/`. Guna bahagian yang cerita perlukan sahaja.
 
 ## Pertindihan: siapa menang
 | Topik | Guna | Bukan |

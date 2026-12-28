@@ -21,6 +21,9 @@ Tarikh: 27 Disember 2026. Persekitaran: cloud Linux, 4 teras CPU, 15 GB RAM, **t
 ### Microsoft Rocketbox (28 Disember 2026)
 Commit `0943055`, MIT. Pustaka penuh 13.2 GB **tidak** dimuat turun; `npm run rocketbox` mengambil watak yang diperlukan (~27-125 MB sumber → ~3-4 MB GLB) dengan checksum git. Diuji: 2 daripada 115 watak dan 5 daripada 471 gerakan ditukar dan dirender dalam `ujian-rocketbox` (300 bingkai). Watak lain belum diuji. Rocketbox bukan skill; ia pustaka model.
 
+### OpenStreetMap (28 Disember 2026)
+`npm run peta` mengambil data Nominatim + Overpass (ODbL, tanpa kunci) dan `src/lib/Peta.tsx` membinanya dalam 3D. Diuji pada satu tempat, Masjid Putra, Putrajaya (1 km x 1 km), dalam `ujian-gabungan` bersama Rocketbox, suara, muzik dan SFX.
+
 ### MotionClone
 Ia bukan skill tetapi kod penyelidikan PyTorch 2.0 + CUDA 11.8 + xformers yang memerlukan Stable Diffusion 1.5, RealisticVision dan AnimateDiff (anggaran > 5 GB). Cloud ini tiada GPU, model sebesar itu perlu kebenaran, dan kodnya tiada lesen. Untuk menggunakannya nanti: GPU sewa dan kebenaran pengarang.
 

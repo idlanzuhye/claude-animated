@@ -26,7 +26,7 @@ Senarai `cues` dalam `project.json`. Tahap akhir dan mastering ialah tugas `audi
 
 ## Standard kualiti
 - Cue visual dan bunyi pada bingkai yang sama (≤ 1 bingkai).
-- Fail mesti ada dalam manifest dengan lesen CC0; mixer menolak yang lain.
+- `"sfx"`: fail kit CC0 dalam manifest. `"file"`: bunyi ElevenLabs atau rakaman, wajib ada `credit` dan `license` (cara: skill `audio-mixer`).
 - Jangan sintesis "bip" dalam kod. Perlu bunyi baharu? Ikut bahagian "Find more sounds" dalam skill `sound-effects` dan rekodkan lesennya.
 - Claude tidak boleh mendengar. Laporkan ukuran, dan beri pengguna 3-5 saat tertentu untuk disemak dengan fon telinga. Jangan kata "bunyinya sedap".
 

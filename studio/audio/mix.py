@@ -85,14 +85,19 @@ def main(slug):
     lic = json.loads((SFX / "manifest.json").read_text())
     known = {e.get("file"): e for e in lic["bundled"] + lic["default_kit"] if e.get("file")}
     for c in p["cues"]:
-        e = known.get(c["sfx"])
-        if not e or "CC0" not in e.get("license", ""):
-            sys.exit(f"SFX tanpa lesen CC0 yang direkodkan: {c['sfx']}")
-        a = load(SFX / c["sfx"]) 
+        if "file" in c:  # generated (ElevenLabs) or recorded: path from the repo root, origin always on record
+            if not c.get("credit") or not c.get("license"):
+                sys.exit(f"SFX {c['file']}: isi credit dan license")
+            a, line = load(ROOT / c["file"]), f"- `{c['file'].rsplit('/', 1)[-1]}` {c['license']}, {c['credit']}"
+        else:
+            e = known.get(c["sfx"])
+            if not e or "CC0" not in e.get("license", ""):
+                sys.exit(f"SFX tanpa lesen CC0 yang direkodkan: {c['sfx']}")
+            a, line = load(SFX / c["sfx"]), f"- `{c['sfx']}` CC0, {e.get('source_url')}"
         a = a / max(1e-6, np.abs(a).max()) * db(c.get("db", -6))
         c["t"] = c["beat"] * period if "beat" in c else c["t"]  # beat numbers follow the music
         put(fx, a, c["t"] - (len(a) / SR if c.get("align") == "end" else 0))
-        credits.append(f"- `{c['sfx']}` CC0, {e.get('source_url')}")
+        credits.append(line)
 
     seg = y[round(start * SR):round(start * SR) + n]
     seg = seg / np.sqrt((seg ** 2).mean()) * db(-19 + m["db"] + 6)

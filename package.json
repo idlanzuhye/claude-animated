@@ -11,6 +11,7 @@
     "studio": "node studio/pipeline.mjs",
     "aset": ".venv/bin/python studio/scripts/aset.py",
     "rocketbox": "node studio/rocketbox/rocketbox.mjs",
+    "peta": "node studio/peta/peta.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
