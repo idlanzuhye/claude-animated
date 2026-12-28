@@ -82,7 +82,7 @@ def main(slug):
     voice, fx, music = (np.zeros((n, 2), np.float32) for _ in range(3))
 
     vo = json.loads((build / "vo.json").read_text())
-    gate = np.ones(p["seconds"] * 200 + 1, np.float32)
+    gate = np.ones(round(p["seconds"] * 200) + 1, np.float32)
     m = p["music"]
     for l in vo["lines"]:
         a = load(build / "vo" / l["file"])[round(l["head"] * SR):]

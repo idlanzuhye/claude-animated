@@ -110,8 +110,15 @@ const CREDIT: [number, number, string][] = [
   [61.7, 65.9, "Foto arkib, Langkawi 1997: MSgt M. D. Krause"], [65.9, 70.05, "Perdana Putra. Foto: @seefromthesky, CC0"], [70.05, 72.02, "Putrajaya. Foto: Marufish, CC BY-SA 2.0"], [72.02, 74.05, "Masjid Putra. Foto: Santaria Fi, CC BY 4.0"], [74.05, 75.6, "Gambar hiasan: Andy Mitchell, CC BY-SA 2.0"], [75.6, 78, "Putrajaya. Foto: Marufish, CC BY-SA 2.0"], [78, 86, "Foto: Marufish, CC BY-SA 2.0"],
 ];
 
+/** The scenes are timed to the first voice-over. `masa` pairs [new time, first time] so another voice drives the same film. */
+const warp = (t: number, m?: [number, number][]) => {
+  if (!m?.length) return t;
+  const i = clamp(m.findLastIndex(([a]) => a <= t), 0, m.length - 2), [a, x] = m[i], [b, y] = m[i + 1];
+  return x + ((t - a) / (b - a)) * (y - x);
+};
+
 export const PutrajayaFoto: React.FC<FilmProps> = ({ project, words }) => {
-  const frame = useCurrentFrame(), { fps } = useVideoConfig(), t = frame / fps;
+  const frame = useCurrentFrame(), { fps } = useVideoConfig(), real = frame / fps, t = warp(real, (project as { masa?: [number, number][] }).masa);
   if (!useFont(MONT)) return null;
   const near = Math.min(...CUTS.map((c) => (t < c ? (c - t) * 2.4 : t - c))), dip = 0.55 * (1 - clamp(near / 0.13));
   const punch = 1 + 0.05 * Math.exp(-Math.min(...CUTS.map((c) => (t < c ? 9 : t - c))) * 7);
@@ -147,7 +154,7 @@ export const PutrajayaFoto: React.FC<FilmProps> = ({ project, words }) => {
       {on(74.05, 78) && <><Big t={t} a={74.5} b={75.6} y={270} size={92} plain>DARI LADANG</Big><Big t={t} a={76} y={250} size={124} small="HARI INI">PUTRAJAYA</Big></>}
       {t >= 78 && <End t={t} />}
       {credit && <div style={{ position: "absolute", left: 0, right: 0, top: 1592, textAlign: "center", fontFamily: MONT, fontWeight: 600, fontSize: 23, color: "#EFE8DC", opacity: 0.75, textShadow: "0 1px 6px #000" }}>{credit}</div>}
-      <Captions lines={words} t={t} />
+      <Captions lines={words} t={real} />
       <div style={{ position: "absolute", right: 56, top: 128, fontFamily: MONT, fontWeight: 700, fontSize: 26, color: "#fff", opacity: 0.7, textShadow: "0 1px 8px rgba(0,0,0,.8)" }}>{(project as { watermark?: string }).watermark}</div>
     </AbsoluteFill>
   );
