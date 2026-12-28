@@ -1,0 +1,162 @@
+{
+  "slug": "makcik-ragut",
+  "title": "Makcik kena ragut",
+  "composition": "MakcikRagut",
+  "fps": 30,
+  "seconds": 25,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "elevenlabs",
+    "izin": "28 Dis 2026: pengguna setuju satu versi suara, klon suaranya sendiri 'Lelaki pidato'. Muzik: tiada. SFX: percuma.",
+    "elevenlabs": {
+      "voice_id": "fBDqX9NCpimSvSEh3XN7",
+      "model": "eleven_v4"
+    }
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "at": 0.388,
+      "text": "Semalam, ada makcik kena ragut!",
+      "file": "projects/makcik-ragut/audio/l1.flac"
+    },
+    {
+      "id": "l2",
+      "at": 2.788,
+      "text": "Lepas tu, peragut tu lari naik motor!",
+      "file": "projects/makcik-ragut/audio/l2.flac"
+    },
+    {
+      "id": "l3",
+      "at": 5.428,
+      "text": "Motor tu langgar kereta Bezza!",
+      "file": "projects/makcik-ragut/audio/l3.flac"
+    },
+    {
+      "id": "l4",
+      "at": 7.37,
+      "text": "Lepas tu, Bezza tu marah driver Myvi,",
+      "file": "projects/makcik-ragut/audio/l4.flac"
+    },
+    {
+      "id": "l5",
+      "at": 10.0,
+      "text": "sebab driver lori tu tak bagi signal!",
+      "file": "projects/makcik-ragut/audio/l5.flac"
+    },
+    {
+      "id": "l6",
+      "at": 12.372,
+      "text": "Tapi kesian dekat abang J&T tu, sebab makan ShopeeFood dia tak sampai,",
+      "file": "projects/makcik-ragut/audio/l6.flac"
+    },
+    {
+      "id": "l7",
+      "at": 17.16,
+      "text": "sebab polis tahan askar kat tepi hospital!",
+      "file": "projects/makcik-ragut/audio/l7.flac"
+    },
+    {
+      "id": "l8",
+      "at": 19.748,
+      "text": "Pilot tu tak nak tanggungjawab, sebab dah rosakkan kotak TNB!",
+      "file": "projects/makcik-ragut/audio/l8.flac"
+    }
+  ],
+  "music": {
+    "url": "https://assets.mixkit.co/music/140/140.mp3",
+    "credit": "\"Cyberpunk City\" oleh Alejandro Magaña (Mixkit #140)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 100,
+    "start_near": 10,
+    "db": -13,
+    "duck_db": -7,
+    "fade_out": 0.3,
+    "tiada": true
+  },
+  "cues": [
+    {
+      "t": 1.7,
+      "sfx": "kit/whoosh.ogg",
+      "db": -10
+    },
+    {
+      "t": 2.6,
+      "file": "projects/makcik-ragut/audio/motor.ogg",
+      "credit": "dijana dengan kod (bunyi.py)",
+      "license": "CC0",
+      "db": -13
+    },
+    {
+      "t": 6.05,
+      "sfx": "impact/kenney-impact-impactpunch-heavy-000.ogg",
+      "db": -5
+    },
+    {
+      "t": 6.07,
+      "file": "projects/makcik-ragut/audio/kaca.ogg",
+      "credit": "dijana dengan kod (bunyi.py)",
+      "license": "CC0",
+      "db": -14
+    },
+    {
+      "t": 8.45,
+      "file": "projects/makcik-ragut/audio/hon.ogg",
+      "credit": "dijana dengan kod (bunyi.py)",
+      "license": "CC0",
+      "db": -14
+    },
+    {
+      "t": 9.8,
+      "file": "projects/makcik-ragut/audio/lori.ogg",
+      "credit": "dijana dengan kod (bunyi.py)",
+      "license": "CC0",
+      "db": -12
+    },
+    {
+      "t": 17.0,
+      "file": "projects/makcik-ragut/audio/siren.ogg",
+      "credit": "dijana dengan kod (bunyi.py)",
+      "license": "CC0",
+      "db": -18
+    },
+    {
+      "t": 21.75,
+      "file": "projects/makcik-ragut/audio/elektrik.ogg",
+      "credit": "dijana dengan kod (bunyi.py)",
+      "license": "CC0",
+      "db": -15
+    },
+    {
+      "t": 23.2,
+      "sfx": "kit/whoosh.ogg",
+      "db": -12
+    }
+  ],
+  "rocketbox": [
+    "Female_Adult_06",
+    "Male_Adult_18",
+    "Male_Adult_08",
+    "Male_Adult_14",
+    "Male_Adult_06",
+    "Police_Male_03",
+    "Military_Male_05",
+    "Pilot_Male_01",
+    "f_walk_neutral_01",
+    "f_run_neutral_01",
+    "f_gestic_talk_femalestressed_01",
+    "m_run_fast_01",
+    "m_gestic_talk_angry_01",
+    "m_gestic_talk_angry_02",
+    "m_gestic_talk_nervous_01",
+    "m_gestic_shrug_01",
+    "m_gestic_listen_sad_01",
+    "m_gestic_listen_deny_01",
+    "m_sit_chair_idle_neutral_01",
+    "m_idle_neutral_01"
+  ],
+  "watermark": "@elanzuhye",
+  "cover_at": 1.95
+}

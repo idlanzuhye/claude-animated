@@ -1,9 +1,8 @@
 # Makcik kena ragut (/realistic, 9:16, ~25-30 s)
 Jalan cerita daripada pengguna: **jangan ubah**, memang sengaja merepek.
-Suara: lelaki gaya pidato, ElevenLabs, satu versi sahaja, jimat kredit. **Belum diluluskan/dijana.**
-Cadangan: Amir Yusuf (`XKMCahG4CffeDasU2nuT`), `eleven_v4`, anggaran 208.5 kredit (flash v2.5: 176).
+Suara: klon suara pengguna sendiri, 'Lelaki pidato', `eleven_v4`, satu versi, 208 kredit, diluluskan dan dijana 28 Dis 2026. Tiada muzik. SFX percuma (kit CC0 + `bunyi.py`).
 Peta OpenStreetMap (sudah diambil dalam `peta/`): Petaling Street (babak 1-2), TRX (3), KLCC (4-6), Hospital Putrajaya (7), Masjid Putra (8). Antara tempat: kamera terbang.
-Watak: muat turun 578.5 MB, **menunggu izin pengguna**. Tiada logo jenama sebenar, warna sahaja.
+Watak: sudah dimuat turun dengan izin pengguna. Tiada logo jenama sebenar, warna sahaja.
 
 | # | Skrip | Gambar | Watak Rocketbox |
 |---|---|---|---|

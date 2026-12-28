@@ -73,24 +73,48 @@ export const ribbon = (line: number[][], width: number, upTo = 1) => {
   return g;
 };
 
+const TINT = ["#e9d6b4", "#d9b48f", "#c3ccd2", "#dfb9a4", "#b9cbc4", "#ece4d2", "#d4b67e", "#a9b8c4"];
+/** Draws rows of windows on the walls, in metres, straight from the position. Far away they fade to an even tone, so nothing flickers. */
+const windows = (glass: string, cell: [number, number]) => (m: { vertexShader: string; fragmentShader: string }) => {
+  m.vertexShader = m.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP; varying vec3 vN;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position; vN = normal;");
+  const c = new THREE.Color(glass);
+  m.fragmentShader = m.fragmentShader
+    .replace("#include <common>", "#include <common>\nvarying vec3 vP; varying vec3 vN; float vGlass;")
+    .replace("#include <color_fragment>", `#include <color_fragment>
+      vGlass = 0.0;
+      if (abs(vN.y) < 0.2) {
+        vec2 w = vec2(dot(vP.xz, normalize(vec2(-vN.z, vN.x) + 1e-5)), vP.y) / vec2(${cell[0].toFixed(2)}, ${cell[1].toFixed(2)});
+        vec2 f = abs(fract(w) - 0.5), a = fwidth(w) + 1e-4;
+        vec2 e = smoothstep(vec2(0.36, 0.30) + a, vec2(0.36, 0.30) - a, f);
+        float far = smoothstep(0.35, 1.2, max(a.x, a.y));
+        vGlass = mix(e.x * e.y, 0.45, far);
+        float r = fract(sin(dot(floor(w), vec2(12.99, 78.23))) * 43758.5);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(${c.r.toFixed(3)}, ${c.g.toFixed(3)}, ${c.b.toFixed(3)}) * mix(0.55 + 0.8 * r, 0.95, far), vGlass);
+      }`)
+    .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.22, vGlass);");
+};
+
 const PATHS = /footway|path|cycleway|steps|pedestrian/;
 
 /**
  * `rise`: 0..1, buildings grow outwards from the centre. `highlight`: building names (or part of them) in the accent colour.
+ * `tingkap`: windows on every wall and varied wall colours (a drawing, not what the real building looks like).
+ * `highlight` takes ids too; tingkap="biasa" leaves the highlighted ones plain.
  * `hide`: names or OSM ids to leave out: a landmark you model yourself, or a wrong record. Everything depends on props only.
  */
-export const Peta: React.FC<{ data: PetaData; rise?: number; highlight?: string[]; hide?: (string | number)[]; colors?: Partial<typeof PETA_WARNA> }> =
-  ({ data, rise = 1, highlight = [], hide = [], colors }) => {
+export const Peta: React.FC<{ data: PetaData; rise?: number; highlight?: (string | number)[]; hide?: (string | number)[]; colors?: Partial<typeof PETA_WARNA>; tingkap?: boolean | "biasa" }> =
+  ({ data, rise = 1, highlight = [], hide = [], colors, tingkap = false }) => {
     const c = { ...PETA_WARNA, ...colors }, R = data.radius;
-    const key = JSON.stringify([highlight, hide]);
+    const key = JSON.stringify([highlight, hide, tingkap]);
     const geo = useMemo(() => {
       const is = (n: string | undefined, list: string[]) => !!n && list.some((q) => n.toLowerCase().includes(q.toLowerCase()));
       const build = (hot: boolean) => {
-        const parts = data.buildings.filter((b) => !hide.includes(b.id) && !is(b.n, hide.filter((h) => typeof h === "string")) && is(b.n, highlight) === hot).map((b, i) => {
+        const parts = data.buildings.filter((b) => !hide.includes(b.id) && !is(b.n, hide.filter((h) => typeof h === "string")) && (highlight.includes(b.id) || is(b.n, highlight.filter((h) => typeof h === "string"))) === hot).map((b, i) => {
           const g = solid(b);
           g.deleteAttribute("uv");
           const n = g.attributes.position.count, shade = 0.9 + 0.1 * rnd(i + 1);
-          g.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n * 3).fill(shade), 3));
+          const tint = tingkap && !hot ? new THREE.Color(TINT[Math.floor(rnd(i + 7) * TINT.length)]).multiplyScalar(shade).toArray() : [shade, shade, shade];
+          g.setAttribute("color", new THREE.Float32BufferAttribute(Float32Array.from({ length: n * 3 }, (_, j) => tint[j % 3]), 3));
           g.setAttribute("far", new THREE.Float32BufferAttribute(new Float32Array(n).fill(clamp(Math.hypot(b.p[0][0], b.p[0][1]) / (R * 1.42))), 1));
           return g;
         });
@@ -123,7 +147,7 @@ export const Peta: React.FC<{ data: PetaData; rise?: number; highlight?: string[
         {flatLayer(geo.paths, c.path, 0.3)}
         {flatLayer(geo.roads, c.road, 0.4)}
         {grown.map((g, i) => g && (
-          <mesh key={i} geometry={g} castShadow receiveShadow><meshStandardMaterial color={i ? c.highlight : c.building} vertexColors roughness={0.8} side={THREE.DoubleSide} /></mesh>
+          <mesh key={i} geometry={g} castShadow receiveShadow><meshStandardMaterial key={`${tingkap}`} color={i ? c.highlight : c.building} vertexColors roughness={0.8} side={THREE.DoubleSide} {...(tingkap && !(i && tingkap === "biasa") && { onBeforeCompile: windows(i ? "#6f8796" : "#5d7484", i ? [1.6, 4] : [3.2, 3.4]), customProgramCacheKey: () => `tingkap${i}` })} /></mesh>
         ))}
       </group>
     );
