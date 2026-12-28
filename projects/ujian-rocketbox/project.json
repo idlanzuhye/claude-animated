@@ -1,0 +1,19 @@
+{
+  "slug": "ujian-rocketbox",
+  "title": "Ujian Rocketbox",
+  "composition": "UjianRocketbox",
+  "fps": 30,
+  "seconds": 10,
+  "width": 1080,
+  "height": 1920,
+  "rocketbox": [
+    "Female_Adult_01",
+    "f_walk_neutral_01",
+    "f_wave_01",
+    "f_gestic_talk_neutral_01",
+    "Male_Adult_17",
+    "m_idle_neutral_01",
+    "m_claphands_01"
+  ],
+  "lines": []
+}

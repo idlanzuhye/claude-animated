@@ -40,6 +40,12 @@ async function film() {
     inputProps.scenes = json(path.join(build, "timeline.json"));
   }
   const images = path.join(build, "aset");
+  for (const n of project.rocketbox ?? []) {
+    const f = ["avatars", "anim"].map((d) => `${d}/${n}.glb`).find((x) => existsSync(path.join(root, "assets/rocketbox", x)));
+    if (!f) fail(`${n} tiada. Jalankan: npm run rocketbox -- ambil ${n}`);
+    mkdirSync(path.join(images, "rocketbox", path.dirname(f)), { recursive: true });
+    copyFileSync(path.join(root, "assets/rocketbox", f), path.join(images, "rocketbox", f));
+  }
   writeFileSync(path.join(build, "props.json"), JSON.stringify(inputProps));
   const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: existsSync(images) ? images : null });
   const composition = await selectComposition({ serveUrl, id: project.composition, inputProps, browserExecutable, chromiumOptions });

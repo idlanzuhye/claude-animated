@@ -18,6 +18,7 @@ Claude memilih dan menggabungkan skills sendiri. Pengguna tidak perlu tahu nama 
 | Idea, hook, skrip | `viral-storytelling` + `animation-director` | `explainer-video` jika bersifat penerangan |
 | Storyboard, senarai syot | `storyboard-artist` | `motion-art-direction` |
 | Reka watak, maskot | `character-designer` | `javascript-animation` (2D), `threejs-geometry` + `threejs-materials` (3D) |
+| Manusia 3D realistik (berjalan, bercakap, melambai) | `hybrid-animator` | Microsoft Rocketbox: `assets/rocketbox/README.md` |
 | Animasi 2D | `hybrid-animator` | `animation-principles`, `javascript-animation` |
 | Animasi 3D, kamera | `hybrid-animator` | `threejs-fundamentals`, `-lighting`, `-animation`, `threejs-agents-scene-builder` |
 | 3D dalam React/Remotion | `hybrid-animator` | `threejs-react-three-fiber`, `threejs-impl-drei`, `remotion-video` |

@@ -42,6 +42,7 @@ npm run studio -- <slug>                      # semuanya
 | `pronunciations` | `{ "perkataan": "IPA" }` untuk membetulkan Kokoro |
 | `music` | `url` atau `file`, `bpm`, `start_near`, `db`, `duck_db`, `fade_out`, `credit`, `license` |
 | `cues[]` | `beat` atau `t`, `sfx`, `db`, `align: "end"` untuk riser |
+| `rocketbox[]` | watak dan gerakan Rocketbox yang dipakai filem, lihat `assets/rocketbox/README.md` |
 | `cover_at` | saat untuk kulit video |
 
 ## Apabila gagal
