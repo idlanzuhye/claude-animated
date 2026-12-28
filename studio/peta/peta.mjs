@@ -142,10 +142,10 @@ async function take(name, place, radius = "500") {
   guessed = out.buildings.filter((b) => b.g).length;
   // open ground for a person to stand on: x (east), z (south), clear radius
   const seg = ([x, y], [ax, ay], [bx, by]) => { const l = (bx - ax) ** 2 + (by - ay) ** 2 || 1, k = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l)); return Math.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay)); };
-  const solid = [...out.buildings, ...out.water].map((b) => b.p), spots = [];
+  const solid = [...out.buildings, ...out.water].map((b) => { const xs = b.p.map((q) => q[0]), ys = b.p.map((q) => q[1]); return { p: b.p, box: [Math.min(...xs) - 40, Math.max(...xs) + 40, Math.min(...ys) - 40, Math.max(...ys) + 40] }; }), spots = [];
   for (let x = -R * 0.6; x <= R * 0.6; x += 10) for (let y = -R * 0.6; y <= R * 0.6; y += 10) {
     let d = 40;
-    for (const p of solid) { if (inPoly([x, y], p)) { d = 0; break; } for (let i = 0; i < p.length; i++) d = Math.min(d, seg([x, y], p.at(i - 1), p[i])); }
+    for (const { p, box } of solid) { if (x < box[0] || x > box[1] || y < box[2] || y > box[3]) continue; if (inPoly([x, y], p)) { d = 0; break; } for (let i = 0; i < p.length; i++) d = Math.min(d, seg([x, y], p.at(i - 1), p[i])); }
     if (d >= 15) spots.push([x, -y, Math.round(d), Math.hypot(x, y)]);
   }
   spots.sort((a, b) => a[3] - b[3]);

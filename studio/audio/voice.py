@@ -50,6 +50,9 @@ class Kokoro:
 
 def main(slug):
     p, build = project(slug)
+    if not p["lines"]:  # a film without a voice
+        (build / "vo.json").write_text(json.dumps({"engine": "tiada", "lines": []}))
+        return print("tiada suara")
     v, out = p["voice"], build / "vo"
     out.mkdir(exist_ok=True)
     engine = v.get("engine", "auto")

@@ -1,5 +1,6 @@
 import { Composition } from "remotion";
 import { DemoEyzii } from "./demo-eyzii/DemoEyzii";
+import { DroneKlcc } from "./drone-klcc/DroneKlcc";
 import { Fakta } from "./fakta/Fakta";
 import { UjianGabungan } from "./ujian-gabungan/UjianGabungan";
 import { UjianRocketbox } from "./ujian-rocketbox/UjianRocketbox";
@@ -14,6 +15,7 @@ const empty: FilmProps = {
 
 const FILMS: Record<string, React.FC<FilmProps>> = {
   DemoEyzii,
+  DroneKlcc,
   Fakta,
   UjianGabungan,
   UjianRocketbox,

@@ -39,22 +39,24 @@ def main(slug):
     add("Imej beku > 1s", not freeze, freeze or 0, "0")
     add("Senyap > 0.7s", not quiet, quiet or 0, "0")
 
-    # captions: on screen in time, inside the frame, readable speed
-    words = json.loads((build / "words.json").read_text())
-    order = [w for l in words for w in l["words"]]
-    add("Masa sari kata", all(w["s"] <= w["e"] for w in order) and all(x["s"] <= y["s"] for x, y in zip(order, order[1:])) and order[-1]["e"] <= want,
-        f"{len(order)} perkataan", "tersusun, dalam tempoh")
-    cps = max(len(" ".join(w["w"] for w in l["words"])) / (l["end"] - l["start"]) for l in words)
-    add("Kelajuan baca", cps <= 21, f"maks {cps:.1f} aksara/s", "≤ 21")
+    heard = ""
+    if p["lines"]:
+        # captions: on screen in time, inside the frame, readable speed
+        words = json.loads((build / "words.json").read_text())
+        order = [w for l in words for w in l["words"]]
+        add("Masa sari kata", all(w["s"] <= w["e"] for w in order) and all(x["s"] <= y["s"] for x, y in zip(order, order[1:])) and order[-1]["e"] <= want,
+            f"{len(order)} perkataan", "tersusun, dalam tempoh")
+        cps = max(len(" ".join(w["w"] for w in l["words"])) / (l["end"] - l["start"]) for l in words)
+        add("Kelajuan baca", cps <= 21, f"maks {cps:.1f} aksara/s", "≤ 21")
 
-    # can a listener still make out the voice under the music? ask Whisper, on the finished file
-    from faster_whisper import WhisperModel
-    m = WhisperModel(str(MODELS / "whisper-base"), device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(load(f, 16000, False), language=p["language"], beam_size=5)
-    norm = lambda s: re.sub(r"[^a-z]", "", s.lower())
-    heard = " ".join(s.text.strip() for s in segs)
-    ratio = difflib.SequenceMatcher(None, norm(" ".join(l["text"] for l in p["lines"])), norm(heard), autojunk=False).ratio()
-    add("Suara jelas dalam mix akhir", ratio >= 0.8, f"{ratio:.0%}", "≥ 80% padanan Whisper")
+        # can a listener still make out the voice under the music? ask Whisper, on the finished file
+        from faster_whisper import WhisperModel
+        m = WhisperModel(str(MODELS / "whisper-base"), device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(load(f, 16000, False), language=p["language"], beam_size=5)
+        norm = lambda s: re.sub(r"[^a-z]", "", s.lower())
+        heard = " ".join(s.text.strip() for s in segs)
+        ratio = difflib.SequenceMatcher(None, norm(" ".join(l["text"] for l in p["lines"])), norm(heard), autojunk=False).ratio()
+        add("Suara jelas dalam mix akhir", ratio >= 0.8, f"{ratio:.0%}", "≥ 80% padanan Whisper")
 
     ffmpeg("-ss", p.get("cover_at", want - 3), "-i", f, "-frames:v", 1, "-q:v", 2, build / "cover.jpg")
     ffmpeg("-i", f, "-vf", f"fps=18/{want},scale=300:-2,tile=6x3:padding=4", "-frames:v", 1, "-q:v", 3, build / "qa-sheet.jpg")
@@ -62,7 +64,7 @@ def main(slug):
     (build / "qa.json").write_text(json.dumps({"passed": passed, "checks": rows, "heard": heard}, ensure_ascii=False, indent=1))
     table = "\n".join(f"| {'LULUS' if r['ok'] else '**GAGAL**'} | {r['check']} | {r['got']} | {r['need']} |" for r in rows)
     (build / "QA.md").write_text(f"# QA: {p['title']}\n\n{'LULUS' if passed else 'GAGAL'}, {f.stat().st_size / 1e6:.1f} MB\n\n"
-                                 f"| | Semakan | Dapat | Perlu |\n|---|---|---|---|\n{table}\n\nWhisper mendengar: {heard}\n")
+                                 f"| | Semakan | Dapat | Perlu |\n|---|---|---|---|\n{table}\n\n{'Whisper mendengar: ' + heard if p['lines'] else 'Tiada suara: semakan suara dan sari kata tidak berkenaan.'}\n")
     print((build / "QA.md").read_text())
     sys.exit(0 if passed else 1)
 

@@ -31,7 +31,7 @@ const PROFILE: Record<string, (k: number) => [number, number]> = {
   onion: (k) => [k < 0.35 ? 0.85 + 0.2 * Math.sin((k / 0.35) * Math.PI * 0.5) : 1.05 * Math.cos(((k - 0.35) / 0.65) * Math.PI * 0.5) ** 0.8, k],
   cone: (k) => [1 - k, k],
 };
-const solid = (b: PetaData["buildings"][number]) => {
+export const solid = (b: PetaData["buildings"][number]) => {
   const low = b.low ?? 0, top = Math.max(low + 1, b.h);
   if (!b.r || !PROFILE[b.r] || b.holes) return new THREE.ExtrudeGeometry(shape(b), { depth: top - low, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, low, 0);
   const xs = b.p.map((q) => q[0]), ys = b.p.map((q) => q[1]);
@@ -42,7 +42,7 @@ const solid = (b: PetaData["buildings"][number]) => {
   if (wall < 0.1) return cap;
   return mergeGeometries([new THREE.ExtrudeGeometry(shape(b), { depth: wall, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, low, 0), cap]);
 };
-const flat = (areas: Area[]) => areas.length ? new THREE.ShapeGeometry(areas.map(shape)).rotateX(-Math.PI / 2) : null;
+export const flat = (areas: Area[]) => areas.length ? new THREE.ShapeGeometry(areas.map(shape)).rotateX(-Math.PI / 2) : null;
 
 /** Flat ribbons with mitred corners. `upTo` 0..1 draws only the first part of the line. */
 export const ribbon = (line: number[][], width: number, upTo = 1) => {

@@ -1,0 +1,34 @@
+{
+  "slug": "drone-klcc",
+  "title": "Drone KLCC waktu senja",
+  "composition": "DroneKlcc",
+  "fps": 30,
+  "seconds": 10,
+  "width": 1080,
+  "height": 1920,
+  "language": "ms",
+  "voice": {
+    "engine": "tiada"
+  },
+  "lines": [],
+  "music": {
+    "url": "https://assets.mixkit.co/music/723/723.mp3",
+    "credit": "\"Other World\" oleh Lily J (Mixkit #723)",
+    "license": "Mixkit Stock Music Free License",
+    "bpm": 140,
+    "start": 5.767,
+    "db": -6,
+    "duck_db": 0,
+    "fade_out": 1.4
+  },
+  "cues": [
+    {
+      "t": 0,
+      "file": "projects/drone-klcc/angin.ogg",
+      "credit": "disintesis dengan projects/drone-klcc/bunyi.py",
+      "license": "CC0",
+      "db": -9
+    }
+  ],
+  "cover_at": 8.2
+}

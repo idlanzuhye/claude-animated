@@ -46,8 +46,12 @@ def stamp(t):
 
 
 def main(slug):
-    from faster_whisper import WhisperModel
     p, build = project(slug)
+    if not p["lines"]:
+        (build / "words.json").write_text("[]")
+        (build / "captions.srt").write_text("")
+        return print("tiada suara, tiada sari kata")
+    from faster_whisper import WhisperModel
     vo = json.loads((build / "vo.json").read_text())
     m = WhisperModel(str(MODELS / "whisper-base"), device="cpu", compute_type="int8")
     lines, srt, scores = [], [], []
