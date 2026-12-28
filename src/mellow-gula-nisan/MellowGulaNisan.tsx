@@ -300,7 +300,7 @@ export const MellowGulaNisan: React.FC<FilmProps> = (props) => {
         <div style={{ marginTop: 22, background: "#fff1cf", color: "#7c3516", fontWeight: 750, fontSize: 50, padding: "12px 34px 18px", borderRadius: 24 }}>Jumpa ke gula nisan tu?</div>
       </AbsoluteFill>}
       <Captions {...props} t={t} />
-      <div style={{ position: "absolute", top: 150, right: 50, fontFamily: FONT, fontWeight: 700, fontSize: 32, color: "#fff", opacity: 0.72, textShadow: "0 2px 6px rgba(0,0,0,.6)" }}>@syifaa_afifah26</div>
+      <div style={{ position: "absolute", top: 150, right: 50, fontFamily: FONT, fontWeight: 700, fontSize: 32, color: "#fff", opacity: 0.85, textShadow: "0 0 3px #000, 0 0 8px rgba(0,0,0,.75), 0 2px 5px rgba(0,0,0,.7)" }}>@syifaa_afifah26</div>
     </AbsoluteFill>
   );
 };
